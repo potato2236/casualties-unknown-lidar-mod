@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+WORKSPACE_DIR="$SCRIPT_DIR"
+if command -v cygpath >/dev/null 2>&1; then
+  WORKSPACE_DIR="$(cygpath -w "$SCRIPT_DIR")"
+elif pwd -W >/dev/null 2>&1; then
+  WORKSPACE_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -W)"
+fi
+PYTHON_EXE='C:/Users/potato2236/AppData/Local/Python/pythoncore-3.14-64/python.exe'
+PALIM_CLI='C:/Dev/agy Projects/Palimpsest-dev/public/palim-unity/cli/palim_unity.py'
+if command -v cygpath >/dev/null 2>&1; then
+  case "$PYTHON_EXE" in
+    [A-Za-z]:/*|[A-Za-z]:\\*) PYTHON_EXE="$(cygpath -u "$PYTHON_EXE")" ;;
+  esac
+fi
+exec "$PYTHON_EXE" "$PALIM_CLI" --workspace "$WORKSPACE_DIR" "$@"

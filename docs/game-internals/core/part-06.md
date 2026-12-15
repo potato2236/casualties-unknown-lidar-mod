@@ -1,0 +1,1082 @@
+# Part 06 (`core/part-06.md`)
+
+> Справочник подсистемы игры.
+>
+> **Примечание по доступу:** члены с пометкой `[non-public, reflection/Harmony only]` недоступны для прямых вызовов и `nameof(...)` в C# — используйте строковые имена в `[HarmonyPatch]` или `AccessTools` / рефлексию.
+
+## Содержание
+
+MenuParallax+ParallaxImage • MenuParallax+ParallaxLayerInfo • MindwipeScript • MineScript • MiniLang • Minigame • Minigame+HandSpriteType • MinigameBase • MoodChangeSounds • Moodle • MoodleManager • MovementCourse • MusicManager • NanoTechScanner • NonDescriptCan • Observer • OilPipeScript • OnLimbWound • Openable • OxygenatedModifier • Painkillers • PantSound • PauseHandler • PistonScript • PlayedSound • PlayerCamera • PlayerCamera+SpeedType • PlayerCamera+UISoundType • PlushScript • PreRunScript • ProsthesisRepairMinigame • PusSackScript • RPCManager • RadiationLine • RadioactiveObject • RainyModifier • RangeF • RangeI • Recipe • RecipeBoxScript
+
+---
+
+### `MenuParallax+ParallaxImage` (`MenuParallax.cs`) [public]
+- **Роль:** Class (: `object`); fields: 1, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `layers` (`List<MenuParallax.ParallaxLayerInfo>`, `MenuParallax+ParallaxImage.layers`) — Field of type `List<MenuParallax.ParallaxLayerInfo>`.
+- **Harmony-точки:**
+  - [public] `MenuParallax+ParallaxImage.#ctor()` -> `void` — Returns `void`.
+
+### `MenuParallax+ParallaxLayerInfo` (`MenuParallax.cs`) [public]
+- **Роль:** Class (: `object`); fields: 3, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `mouseMoveScale` (`float`, `MenuParallax+ParallaxLayerInfo.mouseMoveScale`) — Field of type `float`.
+  - [public] `originalPos` (`Vector2`, `MenuParallax+ParallaxLayerInfo.originalPos`) — Field of type `Vector2`.
+  - [public] `reference` (`RectTransform`, `MenuParallax+ParallaxLayerInfo.reference`) — Field of type `RectTransform`.
+- **Harmony-точки:**
+  - [public] `MenuParallax+ParallaxLayerInfo.#ctor()` -> `void` — Returns `void`.
+
+### `MindwipeScript` (`MindwipeScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 5.
+- **Поля:**
+  - [public] `active` (`bool`, `MindwipeScript.active`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `body` (`Body`, `MindwipeScript.body`) — Field of type `Body`.
+- **Harmony-точки:**
+  - [public] `MindwipeScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MindwipeScript.Awake()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MindwipeScript.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MindwipeScript.Update()` -> `void` — Returns `void`.
+  - [public] `MindwipeScript.WipeRoutine()` -> `IEnumerator` — Returns `IEnumerator`.
+- **Связи:** `Body`, `PlayerCamera`, `Sound`
+
+### `MineScript` (`MineScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 5, properties: 0, methods: 5.
+- **Поля:**
+  - [public] `build` (`BuildingEntity`, `MineScript.build`) — Field of type `BuildingEntity`.
+  - [non-public, reflection/Harmony only] `exploded` (`bool`, `MineScript.exploded`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `pressed` (`bool`, `MineScript.pressed`) — Field of type `bool`.
+  - [public] `pressedSprite` (`Sprite`, `MineScript.pressedSprite`) — Field of type `Sprite`.
+  - [public] `timeSincePressed` (`float`, `MineScript.timeSincePressed`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `MineScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MineScript.Awake()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MineScript.OnCollisionEnter2D(Collision2D)` -> `void` — Returns `void` (Collision2D collision).
+  - [non-public, reflection/Harmony only] `MineScript.OnDestroy()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MineScript.Update()` -> `void` — Returns `void`.
+- **Связи:** `BuildingEntity`, `ExplosionParams`, `PlayerCamera`, `Sound`, `WorldGeneration`
+
+### `MiniLang` (`MiniLang.cs`) [public]
+- **Роль:** Class (: `object`); fields: 3, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `description` (`string`, `MiniLang.description`) — Field of type `string`.
+  - [public] `name` (`string`, `MiniLang.name`) — Field of type `string`.
+  - [public] `reference` (`string`, `MiniLang.reference`) — Field of type `string`.
+- **Harmony-точки:**
+  - [public] `MiniLang.#ctor()` -> `void` — Returns `void`.
+
+### `Minigame` (`Minigame.cs`) [public]
+- **Роль:** Class (: `object`); fields: 0, properties: 1, methods: 11.
+- **Поля:**
+  - [public static] `game` (`MinigameBase { get; }`, `Minigame.game`) — Property of type `MinigameBase`.
+- **Harmony-точки:**
+  - [non-public, reflection/Harmony only] `Minigame.#ctor()` -> `void` — Returns `void`.
+  - [public] `Minigame.CanExit()` -> `bool` — Returns `bool`.
+  - [public] `Minigame.GuideLocaleString()` -> `string` — Returns `string`.
+  - [public] `Minigame.HandRotOffset()` -> `float` — Returns `float`.
+  - [public] `Minigame.HandType()` -> `Minigame.HandSpriteType` — Returns `Minigame.HandSpriteType`.
+  - [public] `Minigame.NeedsItem()` -> `bool` — Returns `bool`.
+  - [public] `Minigame.PhysicsUpdate(float)` -> `void` — Returns `void` (float deltaTime).
+  - [public] `Minigame.Start()` -> `void` — Returns `void`.
+  - [public] `Minigame.Update(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [public static] `Minigame.get_game()` -> `MinigameBase` — Returns `MinigameBase`.
+  - [public static] `Minigame.op_Implicit(Minigame)` -> `bool` — Returns `bool` (Minigame minigame).
+- **Связи:** `MinigameBase`
+
+### `Minigame+HandSpriteType` (`Minigame.cs`) [public]
+- **Роль:** Enum; fields: 8, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Blade` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.Blade`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `Grasp` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.Grasp`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `Lockpick` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.Lockpick`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `Point` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.Point`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `SelfHarm` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.SelfHarm`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `SelfHarmForceOn` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.SelfHarmForceOn`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `Tweezers` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.Tweezers`) — Field of type `Minigame.HandSpriteType`.
+  - [public static] `Wrench` (`Minigame.HandSpriteType`, `Minigame+HandSpriteType.Wrench`) — Field of type `Minigame.HandSpriteType`.
+- **Harmony-точки:** нет.
+
+### `MinigameBase` (`MinigameBase.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 25, properties: 1, methods: 14.
+- **Поля:**
+  - [public static] `PHYSICS_UPDATE_RATE` (`float`, `MinigameBase.PHYSICS_UPDATE_RATE`) — Field of type `float`.
+  - [public] `body` (`Body { get; }`, `MinigameBase.body`) — Property of type `Body`.
+  - [public] `currentItem` (`Item`, `MinigameBase.currentItem`) — Field of type `Item`.
+  - [public] `currentMinigame` (`Minigame`, `MinigameBase.currentMinigame`) — Field of type `Minigame`.
+  - [public] `exitTip` (`GameObject`, `MinigameBase.exitTip`) — Field of type `GameObject`.
+  - [non-public, reflection/Harmony only] `firstFrameForceUngrab` (`bool`, `MinigameBase.firstFrameForceUngrab`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `forceUngrab` (`bool`, `MinigameBase.forceUngrab`) — Field of type `bool`.
+  - [public] `guideText` (`TMPro.TextMeshProUGUI`, `MinigameBase.guideText`) — Field of type `TextMeshProUGUI`.
+  - [public] `handClicking` (`bool`, `MinigameBase.handClicking`) — Field of type `bool`.
+  - [public] `handPos` (`Vector2`, `MinigameBase.handPos`) — Field of type `Vector2`.
+  - [public] `handShakeForce` (`float`, `MinigameBase.handShakeForce`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `handSprite` (`UnityEngine.UI.Image`, `MinigameBase.handSprite`) — Field of type `Image`.
+  - [public] `handSprites` (`Sprite[]`, `MinigameBase.handSprites`) — Field of type `Sprite[]`.
+  - [public] `handSpritesFurless` (`Sprite[]`, `MinigameBase.handSpritesFurless`) — Field of type `Sprite[]`.
+  - [public] `handStartedClicking` (`bool`, `MinigameBase.handStartedClicking`) — Field of type `bool`.
+  - [public] `handStoppedClicking` (`bool`, `MinigameBase.handStoppedClicking`) — Field of type `bool`.
+  - [public] `handTransform` (`RectTransform`, `MinigameBase.handTransform`) — Field of type `RectTransform`.
+  - [public] `handVelocity` (`Vector2`, `MinigameBase.handVelocity`) — Field of type `Vector2`.
+  - [public] `itemImage` (`UnityEngine.UI.Image`, `MinigameBase.itemImage`) — Field of type `Image`.
+  - [public] `itemText` (`TMPro.TextMeshProUGUI`, `MinigameBase.itemText`) — Field of type `TextMeshProUGUI`.
+  - [public static] `main` (`MinigameBase`, `MinigameBase.main`) — Field of type `MinigameBase`.
+  - [public] `minigameScreen` (`RectTransform`, `MinigameBase.minigameScreen`) — Field of type `RectTransform`.
+  - [public] `physicsUpdateTime` (`float`, `MinigameBase.physicsUpdateTime`) — Field of type `float`.
+  - [public] `spawnedMiniGame` (`Transform`, `MinigameBase.spawnedMiniGame`) — Field of type `Transform`.
+  - [public] `textBackgrounds` (`List<GameObject>`, `MinigameBase.textBackgrounds`) — Field of type `List<GameObject>`.
+  - [public static] `windowHalfSize` (`float`, `MinigameBase.windowHalfSize`) — Field of type `float`.
+- **Harmony-точки:**
+  - [non-public static, reflection/Harmony only] `MinigameBase.#cctor()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MinigameBase.ActiveMinigameUpdate()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.CreateScreen(string)` -> `void` — Returns `void` (string resourceId).
+  - [public] `MinigameBase.EndMinigame()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.ForceUngrab()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.GetMousePos()` -> `Vector2` — Returns `Vector2`.
+  - [non-public, reflection/Harmony only] `MinigameBase.Start()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.StartMinigame(Minigame,Item)` -> `void` — Returns `void` (Minigame minigame, Item item).
+  - [non-public, reflection/Harmony only] `MinigameBase.Update()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.UpdateHandPhysics()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.UpdateHandSprite(bool)` -> `void` — Returns `void` (bool reset).
+  - [public] `MinigameBase.UpdateHandVisuals()` -> `void` — Returns `void`.
+  - [public] `MinigameBase.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `Body`, `Item`, `KeyBinds`, `Locale`, `Minigame`, `PlayerCamera`, `Recognition`, `Skills`, `UIUtil`, `Utils`
+
+### `MoodChangeSounds` (`MoodChangeSounds.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 1, methods: 4.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `MoodChangeSounds.body`) — Property of type `Body`.
+  - [non-public, reflection/Harmony only] `lastHunger` (`float`, `MoodChangeSounds.lastHunger`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `lastMood` (`float`, `MoodChangeSounds.lastMood`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `lastThirst` (`float`, `MoodChangeSounds.lastThirst`) — Field of type `float`.
+  - [public] `sounds` (`AudioClip[]`, `MoodChangeSounds.sounds`) — Field of type `AudioClip[]`.
+- **Harmony-точки:**
+  - [public] `MoodChangeSounds.#ctor()` -> `void` — Returns `void`.
+  - [public] `MoodChangeSounds.Play(int)` -> `void` — Returns `void` (int i).
+  - [non-public, reflection/Harmony only] `MoodChangeSounds.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MoodChangeSounds.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `Body`, `PlayerCamera`, `Sound`
+
+### `Moodle` (`Moodle.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 7, properties: 0, methods: 3.
+- **Поля:**
+  - [public] `doWarningFlash` (`bool`, `Moodle.doWarningFlash`) — Field of type `bool`.
+  - [public] `flash` (`UnityEngine.UI.Image`, `Moodle.flash`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `img` (`UnityEngine.UI.Image`, `Moodle.img`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `img2` (`UnityEngine.UI.Image`, `Moodle.img2`) — Field of type `Image`.
+  - [public] `isSide` (`bool`, `Moodle.isSide`) — Field of type `bool`.
+  - [public] `type` (`string`, `Moodle.type`) — Field of type `string`.
+  - [public] `unTransparentTime` (`float`, `Moodle.unTransparentTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `Moodle.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Moodle.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Moodle.Update()` -> `void` — Returns `void`.
+- **Связи:** `MoodleManager`, `PlayerCamera`
+
+### `MoodleManager` (`MoodleManager.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 13, properties: 1, methods: 10.
+- **Поля:**
+  - [public static] `alwaysShowHidden` (`bool`, `MoodleManager.alwaysShowHidden`) — Field of type `bool`.
+  - [public] `backgroundIcons` (`Sprite[]`, `MoodleManager.backgroundIcons`) — Field of type `Sprite[]`.
+  - [non-public, reflection/Harmony only] `body` (`Body`, `MoodleManager.body`) — Field of type `Body`.
+  - [public] `bonusMoodlePrefab` (`GameObject`, `MoodleManager.bonusMoodlePrefab`) — Field of type `GameObject`.
+  - [public] `flashSprite` (`Sprite`, `MoodleManager.flashSprite`) — Field of type `Sprite`.
+  - [public] `icons` (`Dictionary<string,Sprite>`, `MoodleManager.icons`) — Field of type `Dictionary<string,Sprite>`.
+  - [public static] `main` (`MoodleManager`, `MoodleManager.main`) — Field of type `MoodleManager`.
+  - [non-public, reflection/Harmony only] `mainCount` (`int`, `MoodleManager.mainCount`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `moodleCount` (`int`, `MoodleManager.moodleCount`) — Field of type `int`.
+  - [public] `moodles` (`Transform`, `MoodleManager.moodles`) — Field of type `Transform`.
+  - [non-public, reflection/Harmony only] `prevMoodles` (`List<string>`, `MoodleManager.prevMoodles`) — Field of type `List<string>`.
+  - [public static] `showSideMoodles` (`bool { get; }`, `MoodleManager.showSideMoodles`) — Property of type `bool`.
+  - [public] `sideMoodles` (`bool`, `MoodleManager.sideMoodles`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `updateTime` (`float`, `MoodleManager.updateTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `MoodleManager.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MoodleManager.AddAllMoodles()` -> `void` — Returns `void`.
+  - [public] `MoodleManager.AddMoodle(int,string,string,string,bool,bool)` -> `void` — Returns `void` (int intensity, string icon, string name, string desc, bool critical, bool chippedOnly).
+  - [non-public, reflection/Harmony only] `MoodleManager.Awake()` -> `void` — Returns `void`.
+  - [public] `MoodleManager.ClearMoodles()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MoodleManager.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MoodleManager.Update()` -> `void` — Returns `void`.
+  - [public] `MoodleManager.UpdateMoodles()` -> `void` — Returns `void`.
+  - [public] `MoodleManager.UpdatePrevMoodles()` -> `void` — Returns `void`.
+  - [public static] `MoodleManager.get_showSideMoodles()` -> `bool` — Returns `bool`.
+- **Связи:** `Body`, `Limb`, `Locale`, `PlayerCamera`, `Talker`, `WorldGeneration`
+
+### `MovementCourse` (`MovementCourse.cs`) [public]
+- **Роль:** Class (: `TutorialCourse`); fields: 1, properties: 0, methods: 6.
+- **Поля:**
+  - [public] `progress` (`int`, `MovementCourse.progress`) — Field of type `int`.
+- **Harmony-точки:**
+  - [public] `MovementCourse.#ctor()` -> `void` — Returns `void`.
+  - [public] `MovementCourse.ForceItemAlive(Item)` -> `IEnumerator` — Returns `IEnumerator` (Item item).
+  - [public] `MovementCourse.ForceMaxStamina()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `MovementCourse.LocaleName()` -> `string` — Returns `string`.
+  - [public] `MovementCourse.ResetPlayer()` -> `void` — Returns `void`.
+  - [public] `MovementCourse.Sequence()` -> `IEnumerator` — Returns `IEnumerator`.
+- **Связи:** `Body`, `Item`, `PlayerCamera`, `TutorialCourse`
+
+### `MusicManager` (`MusicManager.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 26, properties: 1, methods: 13.
+- **Поля:**
+  - [public] `biomeMusic` (`SongList[]`, `MusicManager.biomeMusic`) — Field of type `SongList[]`.
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `MusicManager.body`) — Property of type `Body`.
+  - [public] `critSource` (`AudioSource`, `MusicManager.critSource`) — Field of type `AudioSource`.
+  - [public] `critSourceUnc` (`AudioSource`, `MusicManager.critSourceUnc`) — Field of type `AudioSource`.
+  - [public] `cutsceneVolMult` (`float`, `MusicManager.cutsceneVolMult`) — Field of type `float`.
+  - [public] `deadClip` (`AudioClip`, `MusicManager.deadClip`) — Field of type `AudioClip`.
+  - [non-public, reflection/Harmony only] `droneSources` (`List<AudioSource>`, `MusicManager.droneSources`) — Field of type `List<AudioSource>`.
+  - [public] `droneTracks` (`List<DroneTrack>`, `MusicManager.droneTracks`) — Field of type `List<DroneTrack>`.
+  - [public] `droneVolume` (`float`, `MusicManager.droneVolume`) — Field of type `float`.
+  - [public] `dyingClip` (`AudioClip`, `MusicManager.dyingClip`) — Field of type `AudioClip`.
+  - [non-public, reflection/Harmony only] `lastSong` (`AudioClip`, `MusicManager.lastSong`) — Field of type `AudioClip`.
+  - [non-public, reflection/Harmony only] `lowCutoff` (`float`, `MusicManager.lowCutoff`) — Field of type `float`.
+  - [public static] `main` (`MusicManager`, `MusicManager.main`) — Field of type `MusicManager`.
+  - [non-public, reflection/Harmony only] `maxDroneAmount` (`float`, `MusicManager.maxDroneAmount`) — Field of type `float`.
+  - [public] `mixer` (`UnityEngine.Audio.AudioMixer`, `MusicManager.mixer`) — Field of type `AudioMixer`.
+  - [public] `origVolume` (`float`, `MusicManager.origVolume`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `playedDead` (`bool`, `MusicManager.playedDead`) — Field of type `bool`.
+  - [public] `sadDistort` (`AnimationCurve`, `MusicManager.sadDistort`) — Field of type `AnimationCurve`.
+  - [public] `sadEchoWet` (`AnimationCurve`, `MusicManager.sadEchoWet`) — Field of type `AnimationCurve`.
+  - [public] `sadFlangeDepth` (`AnimationCurve`, `MusicManager.sadFlangeDepth`) — Field of type `AnimationCurve`.
+  - [public] `sadFlangeDry` (`AnimationCurve`, `MusicManager.sadFlangeDry`) — Field of type `AnimationCurve`.
+  - [public] `sadFlangeWet` (`AnimationCurve`, `MusicManager.sadFlangeWet`) — Field of type `AnimationCurve`.
+  - [public] `sadnessDistortion` (`bool`, `MusicManager.sadnessDistortion`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `source` (`AudioSource`, `MusicManager.source`) — Field of type `AudioSource`.
+  - [public] `specialLoop` (`bool`, `MusicManager.specialLoop`) — Field of type `bool`.
+  - [public] `timeSinceFinishedPlaying` (`float`, `MusicManager.timeSinceFinishedPlaying`) — Field of type `float`.
+  - [public] `trackInterval` (`float`, `MusicManager.trackInterval`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `MusicManager.#ctor()` -> `void` — Returns `void`.
+  - [public] `MusicManager.AscentMusic()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `MusicManager.Awake()` -> `void` — Returns `void`.
+  - [public] `MusicManager.EscapeMusic()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `MusicManager.PlayLayerSong()` -> `void` — Returns `void`.
+  - [public] `MusicManager.PlaySong(AudioClip)` -> `void` — Returns `void` (AudioClip song).
+  - [public] `MusicManager.SkipTime(float)` -> `void` — Returns `void` (float amount).
+  - [non-public, reflection/Harmony only] `MusicManager.Start()` -> `void` — Returns `void`.
+  - [public] `MusicManager.StartDrone(int)` -> `void` — Returns `void` (int index).
+  - [public] `MusicManager.StopDrone(int)` -> `void` — Returns `void` (int index).
+  - [public] `MusicManager.StopSong()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MusicManager.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `MusicManager.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `Body`, `DroneTrack`, `PlayerCamera`, `Settings`, `SettingsMenu`, `SongList`, `Utils`, `WorldGeneration`
+
+### `NanoTechScanner` (`NanoTechScanner.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 3, properties: 0, methods: 4.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `didChipLine` (`bool`, `NanoTechScanner.didChipLine`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `didInitialLine` (`bool`, `NanoTechScanner.didInitialLine`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `talker` (`Talker`, `NanoTechScanner.talker`) — Field of type `Talker`.
+- **Harmony-точки:**
+  - [public] `NanoTechScanner.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `NanoTechScanner.OnDestroy()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `NanoTechScanner.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `NanoTechScanner.Update()` -> `void` — Returns `void`.
+- **Связи:** `Locale`, `PlayerCamera`, `Talker`, `Units`, `WorldGeneration`
+
+### `NonDescriptCan` (`NonDescriptCan.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 8, properties: 0, methods: 3.
+- **Поля:**
+  - [public] `fatValue` (`float`, `NonDescriptCan.fatValue`) — Field of type `float`.
+  - [public] `foodValue` (`float`, `NonDescriptCan.foodValue`) — Field of type `float`.
+  - [public] `happinessValue` (`float`, `NonDescriptCan.happinessValue`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `item` (`Item`, `NonDescriptCan.item`) — Field of type `Item`.
+  - [public] `liquidIds` (`List<string>`, `NonDescriptCan.liquidIds`) — Field of type `List<string>`.
+  - [public] `liquidWeights` (`List<float>`, `NonDescriptCan.liquidWeights`) — Field of type `List<float>`.
+  - [public] `sicknessValue` (`float`, `NonDescriptCan.sicknessValue`) — Field of type `float`.
+  - [public] `waterValue` (`float`, `NonDescriptCan.waterValue`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `NonDescriptCan.#ctor()` -> `void` — Returns `void`.
+  - [public] `NonDescriptCan.Eat(Body)` -> `void` — Returns `void` (Body body).
+  - [non-public, reflection/Harmony only] `NonDescriptCan.Start()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Item`, `LiquidType+OnDrink`, `Sound`, `Utils`
+
+### `Observer` (`Observer.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 1, methods: 7.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `Observer.body`) — Property of type `Body`.
+  - [public] `distance` (`float`, `Observer.distance`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `immortalSnail` (`bool`, `Observer.immortalSnail`) — Field of type `bool`.
+  - [public static] `main` (`Observer`, `Observer.main`) — Field of type `Observer`.
+  - [non-public, reflection/Harmony only] `spr` (`SpriteRenderer`, `Observer.spr`) — Field of type `SpriteRenderer`.
+- **Harmony-точки:**
+  - [public] `Observer.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Observer.Awake()` -> `void` — Returns `void`.
+  - [public] `Observer.GunSuicide()` -> `void` — Returns `void`.
+  - [public] `Observer.RolledLastStand()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Observer.Start()` -> `void` — Returns `void`.
+  - [public] `Observer.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Observer.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `Body`, `Limb`, `PlayerCamera`, `Sound`, `Utils`, `WorldGeneration`
+
+### `OilPipeScript` (`OilPipeScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `coolTime` (`float`, `OilPipeScript.coolTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `lastOilTime` (`float`, `OilPipeScript.lastOilTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `OilPipeScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `OilPipeScript.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `OilPipeScript.Update()` -> `void` — Returns `void`.
+- **Связи:** `FluidManager`, `WorldGeneration`
+
+### `OnLimbWound` (`OnLimbWound.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `cond` (`WoundView.LimbCondition`, `OnLimbWound.cond`) — Field of type `WoundView.LimbCondition`.
+  - [public] `limb` (`Limb`, `OnLimbWound.limb`) — Field of type `Limb`.
+- **Harmony-точки:**
+  - [public] `OnLimbWound.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `OnLimbWound.Update()` -> `void` — Returns `void`.
+- **Связи:** `Limb`, `WoundView+LimbCondition`
+
+### `Openable` (`Openable.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 0, methods: 2.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `code` (`string`, `Openable.code`) — Field of type `string`.
+  - [public] `instantOpen` (`bool`, `Openable.instantOpen`) — Field of type `bool`.
+  - [public] `isKeypad` (`bool`, `Openable.isKeypad`) — Field of type `bool`.
+  - [public] `lockpickAnglePrecision` (`float`, `Openable.lockpickAnglePrecision`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `Openable.#ctor()` -> `void` — Returns `void`.
+  - [public] `Openable.OnUse()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `BuildingEntity`, `KeypadMinigame`, `LockpingMinigame`, `MinigameBase`, `PlayerCamera`, `WorldGeneration`
+
+### `OxygenatedModifier` (`OxygenatedModifier.cs`) [public]
+- **Роль:** Class (: `LayerModifier`); fields: 0, properties: 0, methods: 3.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `OxygenatedModifier.#ctor(int)` -> `void` — Returns `void` (int index).
+  - [public] `OxygenatedModifier.Disable(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+  - [public] `OxygenatedModifier.Initialize(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+- **Связи:** `LayerModifier`, `PlayerCamera`, `WorldGeneration`
+
+### `Painkillers` (`Painkillers.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 7, properties: 1, methods: 4.
+- **Поля:**
+  - [public] `actualOpiateReception` (`float`, `Painkillers.actualOpiateReception`) — Field of type `float`.
+  - [public] `antagonistAmount` (`float`, `Painkillers.antagonistAmount`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `body` (`Body`, `Painkillers.body`) — Field of type `Body`.
+  - [public] `consciousnessReduction` (`float { get; }`, `Painkillers.consciousnessReduction`) — Property of type `float`.
+  - [public] `opiateAmount` (`float`, `Painkillers.opiateAmount`) — Field of type `float`.
+  - [public] `opiateReception` (`float`, `Painkillers.opiateReception`) — Field of type `float`.
+  - [public] `opiateTolerance` (`float`, `Painkillers.opiateTolerance`) — Field of type `float`.
+  - [public] `permanent` (`bool`, `Painkillers.permanent`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `Painkillers.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Painkillers.Awake()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Painkillers.Update()` -> `void` — Returns `void`.
+  - [public] `Painkillers.get_consciousnessReduction()` -> `float` — Returns `float`.
+- **Связи:** `Body`
+
+### `PantSound` (`PantSound.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 7, properties: 0, methods: 5.
+- **Поля:**
+  - [public] `barkSounds` (`AudioClip[]`, `PantSound.barkSounds`) — Field of type `AudioClip[]`.
+  - [non-public, reflection/Harmony only] `body` (`Body`, `PantSound.body`) — Field of type `Body`.
+  - [public] `painSounds` (`AudioClip[]`, `PantSound.painSounds`) — Field of type `AudioClip[]`.
+  - [public] `painTime` (`float`, `PantSound.painTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `source` (`AudioSource`, `PantSound.source`) — Field of type `AudioSource`.
+  - [public] `yawnSounds` (`AudioClip[]`, `PantSound.yawnSounds`) — Field of type `AudioClip[]`.
+  - [public] `yawnTime` (`float`, `PantSound.yawnTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `PantSound.#ctor()` -> `void` — Returns `void`.
+  - [public] `PantSound.Bark()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PantSound.Start()` -> `void` — Returns `void`.
+  - [public] `PantSound.TryGrowl()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PantSound.Update()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Sound`, `Utils`
+
+### `PauseHandler` (`PauseHandler.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 12, properties: 2, methods: 11.
+- **Поля:**
+  - [public] `background` (`UnityEngine.UI.Image`, `PauseHandler.background`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `buttonPos` (`List<Vector2>`, `PauseHandler.buttonPos`) — Field of type `List<Vector2>`.
+  - [public] `buttons` (`List<RectTransform>`, `PauseHandler.buttons`) — Field of type `List<RectTransform>`.
+  - [public] `center` (`RectTransform`, `PauseHandler.center`) — Field of type `RectTransform`.
+  - [public] `disallowPause` (`bool { get; }`, `PauseHandler.disallowPause`) — Property of type `bool`.
+  - [public] `exitSprite` (`Sprite`, `PauseHandler.exitSprite`) — Field of type `Sprite`.
+  - [public] `isPaused` (`bool`, `PauseHandler.isPaused`) — Field of type `bool`.
+  - [public static] `main` (`PauseHandler`, `PauseHandler.main`) — Field of type `PauseHandler`.
+  - [public] `pauseContainer` (`GameObject`, `PauseHandler.pauseContainer`) — Field of type `GameObject`.
+  - [public] `pauseProgress` (`float`, `PauseHandler.pauseProgress`) — Field of type `float`.
+  - [public] `pauseText` (`TMPro.TextMeshProUGUI`, `PauseHandler.pauseText`) — Field of type `TextMeshProUGUI`.
+  - [public static] `paused` (`bool { get; }`, `PauseHandler.paused`) — Property of type `bool`.
+  - [public] `quitButton` (`UnityEngine.UI.Image`, `PauseHandler.quitButton`) — Field of type `Image`.
+  - [public] `timesQuitPressed` (`int`, `PauseHandler.timesQuitPressed`) — Field of type `int`.
+- **Harmony-точки:**
+  - [public] `PauseHandler.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PauseHandler.Awake()` -> `void` — Returns `void`.
+  - [public] `PauseHandler.ResetQuitPressed()` -> `void` — Returns `void`.
+  - [public] `PauseHandler.Settings()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PauseHandler.Start()` -> `void` — Returns `void`.
+  - [public static] `PauseHandler.TogglePause()` -> `void` — Returns `void`.
+  - [public] `PauseHandler.TryQuit()` -> `void` — Returns `void`.
+  - [public] `PauseHandler.TryTogglePause()` -> `void` — Returns `void`.
+  - [public] `PauseHandler.Update()` -> `void` — Returns `void`.
+  - [public] `PauseHandler.get_disallowPause()` -> `bool` — Returns `bool`.
+  - [public static] `PauseHandler.get_paused()` -> `bool` — Returns `bool`.
+- **Связи:** `Body`, `EndLabScript`, `GlobalDark`, `Locale`, `PlayerCamera`, `SettingsMenu`, `Utils`, `WorldGeneration`
+
+### `PistonScript` (`PistonScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 8, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `delay` (`float`, `PistonScript.delay`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `desiredDelay` (`float`, `PistonScript.desiredDelay`) — Field of type `float`.
+  - [non-public static, reflection/Harmony only] `maxUp` (`float`, `PistonScript.maxUp`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `overlap` (`Collider2D`, `PistonScript.overlap`) — Field of type `Collider2D`.
+  - [non-public, reflection/Harmony only] `piston` (`Rigidbody2D`, `PistonScript.piston`) — Field of type `Rigidbody2D`.
+  - [non-public, reflection/Harmony only] `rend` (`SpriteRenderer`, `PistonScript.rend`) — Field of type `SpriteRenderer`.
+  - [non-public, reflection/Harmony only] `up` (`bool`, `PistonScript.up`) — Field of type `bool`.
+  - [non-public static, reflection/Harmony only] `velocity` (`float`, `PistonScript.velocity`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `PistonScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PistonScript.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PistonScript.Update()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `PlayerCamera`, `Sound`
+
+### `PlayedSound` (`PlayedSound.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 0, properties: 0, methods: 2.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `PlayedSound.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayedSound.Update()` -> `void` — Returns `void`.
+
+### `PlayerCamera` (`PlayerCamera.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 210, properties: 4, methods: 136.
+- **Поля:**
+  - [public] `LOSHole` (`GameObject`, `PlayerCamera.LOSHole`) — Field of type `GameObject`.
+  - [public] `alertBack` (`UnityEngine.UI.Image`, `PlayerCamera.alertBack`) — Field of type `Image`.
+  - [public] `alertText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.alertText`) — Field of type `TextMeshProUGUI`.
+  - [non-public, reflection/Harmony only] `alertTime` (`float`, `PlayerCamera.alertTime`) — Field of type `float`.
+  - [public static] `alwaysExpandDescriptions` (`bool`, `PlayerCamera.alwaysExpandDescriptions`) — Field of type `bool`.
+  - [public static] `autoJump` (`bool`, `PlayerCamera.autoJump`) — Field of type `bool`.
+  - [public] `backgroundSnow` (`GameObject`, `PlayerCamera.backgroundSnow`) — Field of type `GameObject`.
+  - [public] `blackAmount` (`float`, `PlayerCamera.blackAmount`) — Field of type `float`.
+  - [public] `blindingImage` (`UnityEngine.UI.Image`, `PlayerCamera.blindingImage`) — Field of type `Image`.
+  - [public] `blockItemUsage` (`bool`, `PlayerCamera.blockItemUsage`) — Field of type `bool`.
+  - [public] `blurPass` (`Material`, `PlayerCamera.blurPass`) — Field of type `Material`.
+  - [public] `body` (`Body`, `PlayerCamera.body`) — Field of type `Body`.
+  - [public] `bonusAbber` (`float`, `PlayerCamera.bonusAbber`) — Field of type `float`.
+  - [public] `bonusActionBarTime` (`float`, `PlayerCamera.bonusActionBarTime`) — Field of type `float`.
+  - [public] `bonusPass` (`Material`, `PlayerCamera.bonusPass`) — Field of type `Material`.
+  - [public] `bonusUseButton` (`GameObject`, `PlayerCamera.bonusUseButton`) — Field of type `GameObject`.
+  - [public] `brainFlash` (`UnityEngine.UI.RawImage`, `PlayerCamera.brainFlash`) — Field of type `RawImage`.
+  - [public static] `brightness` (`float`, `PlayerCamera.brightness`) — Field of type `float`.
+  - [public] `caloriesConsumed` (`int`, `PlayerCamera.caloriesConsumed`) — Field of type `int`.
+  - [public] `charTalkText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.charTalkText`) — Field of type `TextMeshProUGUI`.
+  - [public] `chipHeight` (`Vector2?`, `PlayerCamera.chipHeight`) — Field of type `Vector2?`.
+  - [public] `chipIndicatorImage` (`UnityEngine.UI.Image`, `PlayerCamera.chipIndicatorImage`) — Field of type `Image`.
+  - [public] `chipLeft` (`Sprite`, `PlayerCamera.chipLeft`) — Field of type `Sprite`.
+  - [public] `chipRight` (`Sprite`, `PlayerCamera.chipRight`) — Field of type `Sprite`.
+  - [public static] `clearerRecipes` (`bool`, `PlayerCamera.clearerRecipes`) — Field of type `bool`.
+  - [public] `clickPos` (`Vector2`, `PlayerCamera.clickPos`) — Field of type `Vector2`.
+  - [public] `coldSmooth` (`float`, `PlayerCamera.coldSmooth`) — Field of type `float`.
+  - [public] `colorSwatches` (`List<UnityEngine.UI.Button>`, `PlayerCamera.colorSwatches`) — Field of type `List<Button>`.
+  - [public] `combineButton` (`UnityEngine.UI.Button`, `PlayerCamera.combineButton`) — Field of type `Button`.
+  - [public] `consciousnessECG` (`ECGVisualizer`, `PlayerCamera.consciousnessECG`) — Field of type `ECGVisualizer`.
+  - [public] `consciousnessFade` (`UnityEngine.UI.Image`, `PlayerCamera.consciousnessFade`) — Field of type `Image`.
+  - [public] `consciousnessText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.consciousnessText`) — Field of type `TextMeshProUGUI`.
+  - [public] `consciousnessVignette` (`UnityEngine.UI.Image`, `PlayerCamera.consciousnessVignette`) — Field of type `Image`.
+  - [public] `contPopulate` (`GameObject`, `PlayerCamera.contPopulate`) — Field of type `GameObject`.
+  - [non-public, reflection/Harmony only] `containerChildCount` (`int`, `PlayerCamera.containerChildCount`) — Field of type `int`.
+  - [public] `containerFill` (`UnityEngine.UI.Image`, `PlayerCamera.containerFill`) — Field of type `Image`.
+  - [public] `containerIcon` (`UnityEngine.UI.Image`, `PlayerCamera.containerIcon`) — Field of type `Image`.
+  - [public] `containerLoadButtons` (`List<GameObject>`, `PlayerCamera.containerLoadButtons`) — Field of type `List<GameObject>`.
+  - [public] `containerMenu` (`GameObject`, `PlayerCamera.containerMenu`) — Field of type `GameObject`.
+  - [non-public, reflection/Harmony only] `containerMenuDefaultPos` (`Vector2`, `PlayerCamera.containerMenuDefaultPos`) — Field of type `Vector2`.
+  - [public] `containerText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.containerText`) — Field of type `TextMeshProUGUI`.
+  - [public] `containerUnloadButtons` (`List<GameObject>`, `PlayerCamera.containerUnloadButtons`) — Field of type `List<GameObject>`.
+  - [public] `craftButton` (`GameObject`, `PlayerCamera.craftButton`) — Field of type `GameObject`.
+  - [public] `craftQuestionMark` (`Sprite`, `PlayerCamera.craftQuestionMark`) — Field of type `Sprite`.
+  - [public] `craftingPanel` (`GameObject`, `PlayerCamera.craftingPanel`) — Field of type `GameObject`.
+  - [public] `crouchGuide` (`SpriteRenderer`, `PlayerCamera.crouchGuide`) — Field of type `SpriteRenderer`.
+  - [public] `curTimeScale` (`PlayerCamera.SpeedType`, `PlayerCamera.curTimeScale`) — Field of type `PlayerCamera.SpeedType`.
+  - [public] `currentContainer` (`Container`, `PlayerCamera.currentContainer`) — Field of type `Container`.
+  - [public] `currentThreatTheme` (`int`, `PlayerCamera.currentThreatTheme`) — Field of type `int`.
+  - [public] `currentTrader` (`TraderScript`, `PlayerCamera.currentTrader`) — Field of type `TraderScript`.
+  - [non-public, reflection/Harmony only] `cursor` (`int`, `PlayerCamera.cursor`) — Field of type `int`.
+  - [public] `cursors` (`Texture2D[]`, `PlayerCamera.cursors`) — Field of type `Texture2D[]`.
+  - [public] `customItemLabel` (`TMPro.TMP_InputField`, `PlayerCamera.customItemLabel`) — Field of type `TMP_InputField`.
+  - [public] `customLookPos` (`Vector2?`, `PlayerCamera.customLookPos`) — Field of type `Vector2?`.
+  - [public] `customizeOpenObject` (`GameObject`, `PlayerCamera.customizeOpenObject`) — Field of type `GameObject`.
+  - [non-public, reflection/Harmony only] `customizedItem` (`Item`, `PlayerCamera.customizedItem`) — Field of type `Item`.
+  - [public] `damagePass` (`Material`, `PlayerCamera.damagePass`) — Field of type `Material`.
+  - [public] `darkenedUiNano` (`Sprite`, `PlayerCamera.darkenedUiNano`) — Field of type `Sprite`.
+  - [public] `deathScreenSprites` (`Sprite[]`, `PlayerCamera.deathScreenSprites`) — Field of type `Sprite[]`.
+  - [public] `deathStats` (`RectTransform`, `PlayerCamera.deathStats`) — Field of type `RectTransform`.
+  - [public] `defaultHoverSquareSprite` (`Sprite`, `PlayerCamera.defaultHoverSquareSprite`) — Field of type `Sprite`.
+  - [public] `depthLine` (`RectTransform`, `PlayerCamera.depthLine`) — Field of type `RectTransform`.
+  - [public] `depthMeter` (`GameObject`, `PlayerCamera.depthMeter`) — Field of type `GameObject`.
+  - [public] `didDeathScreen` (`bool`, `PlayerCamera.didDeathScreen`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `dirMultSmooth` (`float`, `PlayerCamera.dirMultSmooth`) — Field of type `float`.
+  - [public] `dirtSmooth` (`float`, `PlayerCamera.dirtSmooth`) — Field of type `float`.
+  - [public] `dragImage` (`UnityEngine.UI.Image`, `PlayerCamera.dragImage`) — Field of type `Image`.
+  - [public] `dragItem` (`Item`, `PlayerCamera.dragItem`) — Field of type `Item`.
+  - [public] `dropletAmount` (`float`, `PlayerCamera.dropletAmount`) — Field of type `float`.
+  - [public] `dropletSmooth` (`float`, `PlayerCamera.dropletSmooth`) — Field of type `float`.
+  - [public] `endScreen` (`UnityEngine.UI.Image`, `PlayerCamera.endScreen`) — Field of type `Image`.
+  - [public static] `fastCam` (`bool`, `PlayerCamera.fastCam`) — Field of type `bool`.
+  - [public] `favedItem` (`Sprite`, `PlayerCamera.favedItem`) — Field of type `Sprite`.
+  - [public] `favouriteButton` (`UnityEngine.UI.Button`, `PlayerCamera.favouriteButton`) — Field of type `Button`.
+  - [public] `favouriteIcon` (`UnityEngine.UI.Image`, `PlayerCamera.favouriteIcon`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `finishCoroutine` (`Coroutine`, `PlayerCamera.finishCoroutine`) — Field of type `Coroutine`.
+  - [public] `focusedItem` (`Item`, `PlayerCamera.focusedItem`) — Field of type `Item`.
+  - [public] `globalMuteTime` (`float`, `PlayerCamera.globalMuteTime`) — Field of type `float`.
+  - [public] `gunBindText` (`TMPro.TextMeshProUGUI[]`, `PlayerCamera.gunBindText`) — Field of type `TextMeshProUGUI[]`.
+  - [public] `gunBulletImage` (`UnityEngine.UI.Image`, `PlayerCamera.gunBulletImage`) — Field of type `Image`.
+  - [public] `gunBulletSprites` (`Sprite[]`, `PlayerCamera.gunBulletSprites`) — Field of type `Sprite[]`.
+  - [public] `gunCrosshair` (`RectTransform`, `PlayerCamera.gunCrosshair`) — Field of type `RectTransform`.
+  - [public] `gunMagButton` (`UnityEngine.UI.Button`, `PlayerCamera.gunMagButton`) — Field of type `Button`.
+  - [public] `gunMenu` (`GameObject`, `PlayerCamera.gunMenu`) — Field of type `GameObject`.
+  - [public] `gunNormalSprite` (`Sprite`, `PlayerCamera.gunNormalSprite`) — Field of type `Sprite`.
+  - [public] `gunRackImage` (`UnityEngine.UI.Image`, `PlayerCamera.gunRackImage`) — Field of type `Image`.
+  - [public] `gunRackedSprite` (`Sprite`, `PlayerCamera.gunRackedSprite`) — Field of type `Sprite`.
+  - [public] `gunSafeImage` (`UnityEngine.UI.Image`, `PlayerCamera.gunSafeImage`) — Field of type `Image`.
+  - [public] `gunSafeSprite` (`Sprite`, `PlayerCamera.gunSafeSprite`) — Field of type `Sprite`.
+  - [public] `gunUnsafeSprite` (`Sprite`, `PlayerCamera.gunUnsafeSprite`) — Field of type `Sprite`.
+  - [public] `handSwapImage` (`UnityEngine.UI.Image`, `PlayerCamera.handSwapImage`) — Field of type `Image`.
+  - [public] `handSwapSprites` (`Sprite[]`, `PlayerCamera.handSwapSprites`) — Field of type `Sprite[]`.
+  - [public] `holdingDescriptionText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.holdingDescriptionText`) — Field of type `TextMeshProUGUI`.
+  - [public] `holdingImage` (`UnityEngine.UI.Image`, `PlayerCamera.holdingImage`) — Field of type `Image`.
+  - [public] `holdingSecondaryText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.holdingSecondaryText`) — Field of type `TextMeshProUGUI`.
+  - [public] `holdingText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.holdingText`) — Field of type `TextMeshProUGUI`.
+  - [public] `hoverSquare` (`SpriteRenderer`, `PlayerCamera.hoverSquare`) — Field of type `SpriteRenderer`.
+  - [public] `hungerSmooth` (`float`, `PlayerCamera.hungerSmooth`) — Field of type `float`.
+  - [public static] `inventoryUseLeniency` (`float`, `PlayerCamera.inventoryUseLeniency`) — Field of type `float`.
+  - [public] `irradiateIntensity` (`float { get; set; }`, `PlayerCamera.irradiateIntensity`) — Property of type `float`.
+  - [public] `isFreecam` (`bool`, `PlayerCamera.isFreecam`) — Field of type `bool`.
+  - [public] `itemConditionGradient` (`Gradient`, `PlayerCamera.itemConditionGradient`) — Field of type `Gradient`.
+  - [public] `itemCustomizer` (`GameObject`, `PlayerCamera.itemCustomizer`) — Field of type `GameObject`.
+  - [public] `lastAttackCool` (`float`, `PlayerCamera.lastAttackCool`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `lastHeartBeating` (`bool`, `PlayerCamera.lastHeartBeating`) — Field of type `bool`.
+  - [public] `lastStandImages` (`Sprite[]`, `PlayerCamera.lastStandImages`) — Field of type `Sprite[]`.
+  - [public] `lastStandPanel` (`GameObject`, `PlayerCamera.lastStandPanel`) — Field of type `GameObject`.
+  - [public] `lastTrader` (`TraderScript`, `PlayerCamera.lastTrader`) — Field of type `TraderScript`.
+  - [public static] `lineOfSightRes` (`int`, `PlayerCamera.lineOfSightRes`) — Field of type `int`.
+  - [public] `liquidDrainObject` (`GameObject`, `PlayerCamera.liquidDrainObject`) — Field of type `GameObject`.
+  - [public static] `main` (`PlayerCamera`, `PlayerCamera.main`) — Field of type `PlayerCamera`.
+  - [public] `mainCanvas` (`Canvas`, `PlayerCamera.mainCanvas`) — Field of type `Canvas`.
+  - [public] `mainScreenPass` (`Material`, `PlayerCamera.mainScreenPass`) — Field of type `Material`.
+  - [public] `mainView` (`GameObject`, `PlayerCamera.mainView`) — Field of type `GameObject`.
+  - [public] `muteTimeVolume` (`float { get; }`, `PlayerCamera.muteTimeVolume`) — Property of type `float`.
+  - [public] `oxySmooth` (`float`, `PlayerCamera.oxySmooth`) — Field of type `float`.
+  - [public] `painSmooth` (`float`, `PlayerCamera.painSmooth`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `painbeatTime` (`float`, `PlayerCamera.painbeatTime`) — Field of type `float`.
+  - [public] `pickupButtons` (`UnityEngine.UI.Button[]`, `PlayerCamera.pickupButtons`) — Field of type `Button[]`.
+  - [public] `pinRecipeImage` (`UnityEngine.UI.Image`, `PlayerCamera.pinRecipeImage`) — Field of type `Image`.
+  - [public] `pinRecipeText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.pinRecipeText`) — Field of type `TextMeshProUGUI`.
+  - [public] `pinnedRecipe` (`int? { get; set; }`, `PlayerCamera.pinnedRecipe`) — Property of type `int?`.
+  - [non-public, reflection/Harmony only] `pinnedRecipeUpdateTime` (`float`, `PlayerCamera.pinnedRecipeUpdateTime`) — Field of type `float`.
+  - [public] `placeSquare` (`SpriteRenderer`, `PlayerCamera.placeSquare`) — Field of type `SpriteRenderer`.
+  - [public] `playerDragIndicator` (`SpriteRenderer`, `PlayerCamera.playerDragIndicator`) — Field of type `SpriteRenderer`.
+  - [public] `playerInventory` (`Transform`, `PlayerCamera.playerInventory`) — Field of type `Transform`.
+  - [public] `playerLiquidRagdollBar` (`UnityEngine.UI.Image`, `PlayerCamera.playerLiquidRagdollBar`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `previousRadialOpen` (`bool`, `PlayerCamera.previousRadialOpen`) — Field of type `bool`.
+  - [public] `radDepthLine` (`RectTransform`, `PlayerCamera.radDepthLine`) — Field of type `RectTransform`.
+  - [public] `radialCircle` (`UnityEngine.UI.Image`, `PlayerCamera.radialCircle`) — Field of type `Image`.
+  - [public] `radialEdgeImages` (`UnityEngine.UI.Image[]`, `PlayerCamera.radialEdgeImages`) — Field of type `Image[]`.
+  - [public] `radialMenu` (`RectTransform`, `PlayerCamera.radialMenu`) — Field of type `RectTransform`.
+  - [public] `radialOpen` (`bool`, `PlayerCamera.radialOpen`) — Field of type `bool`.
+  - [public] `radialText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.radialText`) — Field of type `TextMeshProUGUI`.
+  - [public] `recipeCategorySelectImages` (`UnityEngine.UI.Image[]`, `PlayerCamera.recipeCategorySelectImages`) — Field of type `Image[]`.
+  - [public] `recipeFilter` (`string`, `PlayerCamera.recipeFilter`) — Field of type `string`.
+  - [public] `recipeFilterField` (`TMPro.TMP_InputField`, `PlayerCamera.recipeFilterField`) — Field of type `TMP_InputField`.
+  - [non-public, reflection/Harmony only] `recipeItemFilter` (`Item`, `PlayerCamera.recipeItemFilter`) — Field of type `Item`.
+  - [non-public, reflection/Harmony only] `recipeItemPreviewObjects` (`List<GameObject>`, `PlayerCamera.recipeItemPreviewObjects`) — Field of type `List<GameObject>`.
+  - [public] `recipeListContent` (`RectTransform`, `PlayerCamera.recipeListContent`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `recipeObjects` (`List<GameObject>`, `PlayerCamera.recipeObjects`) — Field of type `List<GameObject>`.
+  - [non-public, reflection/Harmony only] `recipeScrollCoroutine` (`Coroutine`, `PlayerCamera.recipeScrollCoroutine`) — Field of type `Coroutine`.
+  - [public] `recipeScrollRect` (`UnityEngine.UI.ScrollRect`, `PlayerCamera.recipeScrollRect`) — Field of type `ScrollRect`.
+  - [public] `recipesBackToTopButton` (`GameObject`, `PlayerCamera.recipesBackToTopButton`) — Field of type `GameObject`.
+  - [public] `sadSmooth` (`float`, `PlayerCamera.sadSmooth`) — Field of type `float`.
+  - [public] `satSmooth` (`float`, `PlayerCamera.satSmooth`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `screenFlipSmooth` (`float`, `PlayerCamera.screenFlipSmooth`) — Field of type `float`.
+  - [public static] `screenShakeMult` (`float`, `PlayerCamera.screenShakeMult`) — Field of type `float`.
+  - [public] `searchClearButton` (`GameObject`, `PlayerCamera.searchClearButton`) — Field of type `GameObject`.
+  - [public] `selectedContainers` (`List<Container>`, `PlayerCamera.selectedContainers`) — Field of type `List<Container>`.
+  - [public] `selectedItemOverlay` (`UnityEngine.UI.Image`, `PlayerCamera.selectedItemOverlay`) — Field of type `Image`.
+  - [public] `selectedLimb` (`Limb`, `PlayerCamera.selectedLimb`) — Field of type `Limb`.
+  - [public] `selectedRecipe` (`int`, `PlayerCamera.selectedRecipe`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `selectedRecipeCategory` (`Recipes.RecipeCategory?`, `PlayerCamera.selectedRecipeCategory`) — Field of type `Recipes.RecipeCategory?`.
+  - [public] `selfDestructActive` (`bool`, `PlayerCamera.selfDestructActive`) — Field of type `bool`.
+  - [public] `shaker` (`Shaker`, `PlayerCamera.shaker`) — Field of type `Shaker`.
+  - [public] `showInfection` (`bool[]`, `PlayerCamera.showInfection`) — Field of type `bool[]`.
+  - [public] `sickSmooth` (`float`, `PlayerCamera.sickSmooth`) — Field of type `float`.
+  - [public] `sleepFill` (`UnityEngine.UI.Image`, `PlayerCamera.sleepFill`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `soundCannonPos` (`Vector2`, `PlayerCamera.soundCannonPos`) — Field of type `Vector2`.
+  - [public] `soundCannonWarn` (`SpriteRenderer`, `PlayerCamera.soundCannonWarn`) — Field of type `SpriteRenderer`.
+  - [non-public, reflection/Harmony only] `soundCannonWarnTime` (`float`, `PlayerCamera.soundCannonWarnTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `speed` (`float`, `PlayerCamera.speed`) — Field of type `float`.
+  - [public] `speedImages` (`UnityEngine.UI.Image[]`, `PlayerCamera.speedImages`) — Field of type `Image[]`.
+  - [public] `statusText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.statusText`) — Field of type `TextMeshProUGUI`.
+  - [public] `techScannerHeld` (`bool`, `PlayerCamera.techScannerHeld`) — Field of type `bool`.
+  - [public] `thirstSmooth` (`float`, `PlayerCamera.thirstSmooth`) — Field of type `float`.
+  - [public] `threatMusicTime` (`float`, `PlayerCamera.threatMusicTime`) — Field of type `float`.
+  - [public] `throwRenderer` (`LineRenderer`, `PlayerCamera.throwRenderer`) — Field of type `LineRenderer`.
+  - [public] `timeHasBeenBlack` (`float`, `PlayerCamera.timeHasBeenBlack`) — Field of type `float`.
+  - [public] `timeHeldThrow` (`float`, `PlayerCamera.timeHeldThrow`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `timeSinceRadUpdate` (`float`, `PlayerCamera.timeSinceRadUpdate`) — Field of type `float`.
+  - [public] `timescaleText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.timescaleText`) — Field of type `TextMeshProUGUI`.
+  - [public] `tradeGiveObject` (`GameObject`, `PlayerCamera.tradeGiveObject`) — Field of type `GameObject`.
+  - [public] `tradeHaggleButton` (`UnityEngine.UI.Button`, `PlayerCamera.tradeHaggleButton`) — Field of type `Button`.
+  - [public] `tradeHugButton` (`UnityEngine.UI.Button`, `PlayerCamera.tradeHugButton`) — Field of type `Button`.
+  - [public] `tradeMenu` (`GameObject`, `PlayerCamera.tradeMenu`) — Field of type `GameObject`.
+  - [public] `tradeSleepButton` (`UnityEngine.UI.Button`, `PlayerCamera.tradeSleepButton`) — Field of type `Button`.
+  - [public] `tradeThreatenButton` (`UnityEngine.UI.Button`, `PlayerCamera.tradeThreatenButton`) — Field of type `Button`.
+  - [public] `traderContainerClose` (`GameObject`, `PlayerCamera.traderContainerClose`) — Field of type `GameObject`.
+  - [public] `traderHagglebutton` (`UnityEngine.UI.Image`, `PlayerCamera.traderHagglebutton`) — Field of type `Image`.
+  - [public] `traderInventory` (`Transform`, `PlayerCamera.traderInventory`) — Field of type `Transform`.
+  - [public] `traderMoveButon` (`GameObject`, `PlayerCamera.traderMoveButon`) — Field of type `GameObject`.
+  - [public] `traderNameText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.traderNameText`) — Field of type `TextMeshProUGUI`.
+  - [non-public, reflection/Harmony only] `traderPlayerInventoryScootAmount` (`float`, `PlayerCamera.traderPlayerInventoryScootAmount`) — Field of type `float`.
+  - [public] `traderRepBar` (`FilledImagePP`, `PlayerCamera.traderRepBar`) — Field of type `FilledImagePP`.
+  - [public] `traderRepGradient` (`Gradient`, `PlayerCamera.traderRepGradient`) — Field of type `Gradient`.
+  - [public] `traderRepText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.traderRepText`) — Field of type `TextMeshProUGUI`.
+  - [public] `traderTalkText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.traderTalkText`) — Field of type `TextMeshProUGUI`.
+  - [public] `traderValueText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.traderValueText`) — Field of type `TextMeshProUGUI`.
+  - [public] `uiNano` (`Sprite`, `PlayerCamera.uiNano`) — Field of type `Sprite`.
+  - [public static] `uiScale` (`float { get; }`, `PlayerCamera.uiScale`) — Property of type `float`.
+  - [public] `uiSounds` (`AudioClip[]`, `PlayerCamera.uiSounds`) — Field of type `AudioClip[]`.
+  - [public] `underWaterSource` (`AudioSource`, `PlayerCamera.underWaterSource`) — Field of type `AudioSource`.
+  - [public] `unfavedItem` (`Sprite`, `PlayerCamera.unfavedItem`) — Field of type `Sprite`.
+  - [public] `unwearButtons` (`List<GameObject>`, `PlayerCamera.unwearButtons`) — Field of type `List<GameObject>`.
+  - [public] `volume` (`UnityEngine.Rendering.Volume`, `PlayerCamera.volume`) — Field of type `Volume`.
+  - [public] `waitBackImage` (`UnityEngine.UI.Image`, `PlayerCamera.waitBackImage`) — Field of type `Image`.
+  - [public] `waitImage` (`UnityEngine.UI.Image`, `PlayerCamera.waitImage`) — Field of type `Image`.
+  - [public] `wantsJumpInput` (`bool`, `PlayerCamera.wantsJumpInput`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `wasUnconscious` (`bool`, `PlayerCamera.wasUnconscious`) — Field of type `bool`.
+  - [public] `waterSmooth` (`float`, `PlayerCamera.waterSmooth`) — Field of type `float`.
+  - [public] `wearPopulate` (`GameObject`, `PlayerCamera.wearPopulate`) — Field of type `GameObject`.
+  - [public] `weightText` (`TMPro.TextMeshProUGUI`, `PlayerCamera.weightText`) — Field of type `TextMeshProUGUI`.
+  - [public] `windSource` (`AudioSource`, `PlayerCamera.windSource`) — Field of type `AudioSource`.
+  - [non-public, reflection/Harmony only] `windpitch` (`float`, `PlayerCamera.windpitch`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `windvol` (`float`, `PlayerCamera.windvol`) — Field of type `float`.
+  - [public] `worldCanvas` (`Canvas`, `PlayerCamera.worldCanvas`) — Field of type `Canvas`.
+  - [public] `woundButton` (`UnityEngine.UI.Image`, `PlayerCamera.woundButton`) — Field of type `Image`.
+  - [public] `woundButtonFlash` (`Sprite`, `PlayerCamera.woundButtonFlash`) — Field of type `Sprite`.
+  - [public] `woundButtonNormal` (`Sprite`, `PlayerCamera.woundButtonNormal`) — Field of type `Sprite`.
+  - [public] `woundButtonScreen` (`Sprite`, `PlayerCamera.woundButtonScreen`) — Field of type `Sprite`.
+  - [public] `woundView` (`GameObject`, `PlayerCamera.woundView`) — Field of type `GameObject`.
+  - [public] `zoomTime` (`float`, `PlayerCamera.zoomTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `PlayerCamera.#ctor()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.AddComaIfTrue(string,bool)` -> `string` — Returns `string` (string text, bool bl).
+  - [public] `PlayerCamera.ApplyWoundItem(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `PlayerCamera.AutoTimeScaleSet(int)` -> `void` — Returns `void` (int sc).
+  - [non-public, reflection/Harmony only] `PlayerCamera.Awake()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.ClearContainer()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.ClearRecipeFilter()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.ClearTraderInventories()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.CloseContainer()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.CloseItemCustomizer()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.CommenceBlinding()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public static] `PlayerCamera.ConditionToColor(float)` -> `Color` — Returns `Color` (float cond).
+  - [public static] `PlayerCamera.ConditionToColorCode(float)` -> `string` — Returns `string` (float cond).
+  - [public] `PlayerCamera.CopyEndPaperToClipboard()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.DoAchievementDelayed(float,string)` -> `void` — Returns `void` (float time, string ach).
+  - [public] `PlayerCamera.DoAlert(string,bool)` -> `void` — Returns `void` (string text, bool important).
+  - [public] `PlayerCamera.DoAlertDelayed(string,bool,float)` -> `IEnumerator` — Returns `IEnumerator` (string text, bool important, float delay).
+  - [public] `PlayerCamera.DoBodyWorkout(int)` -> `void` — Returns `void` (int index).
+  - [public static] `PlayerCamera.EndColor()` -> `string` — Returns `string`.
+  - [public] `PlayerCamera.EndSequence(int)` -> `IEnumerator` — Returns `IEnumerator` (int type).
+  - [non-public, reflection/Harmony only] `PlayerCamera.FixedUpdate()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.FlashBrain()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `PlayerCamera.FlashBrief()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public static] `PlayerCamera.GetUnconsciousBlack()` -> `float` — Returns `float`.
+  - [public] `PlayerCamera.GunEjectMag()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.GunRack()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.GunToggleSafety()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleAlertPopupOpacity()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleAmbientSound()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleAttacks()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleBlockHover(Collider2D)` -> `void` — Returns `void` (Collider2D hitcol).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleBlockPlaceGhost()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleBuildingHover(BuildingEntity,ref UsableObject)` -> `void` — Returns `void` (BuildingEntity build, ref UsableObject usableObject).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleCameraPosition()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleCurrentlyHeldIcon()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleCursorIcon()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleDeathScreen()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleDepthLine()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleDragging(List<UnityEngine.EventSystems.RaycastResult>,ref UsableObject)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts, ref UsableObject usableObject).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleFluidHover()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleGunMenu()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleHealthPanelButtonSprite()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.HandleInput()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleItemHover(Item)` -> `void` — Returns `void` (Item item).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleLimbInfectionShows()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.HandleLineOfSight()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleMouseOver(List<UnityEngine.EventSystems.RaycastResult>,ref UsableObject)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts, ref UsableObject usableObject).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleOnscreenCharacterTalkText()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandlePlayerHover()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleRadialMenu()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleRadiationOverlay()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleReleaseDragging(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleScreenShaders()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleStartDragging(List<UnityEngine.EventSystems.RaycastResult>,ref UsableObject)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts, ref UsableObject usableObject).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleThrowLine()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleTimescaleIcons()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleTradeMenu()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleTraderOnscreenText()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleUnconsciousScreen()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleVariables()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleWhileDragging(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleWorldHover(ref UsableObject)` -> `void` — Returns `void` (ref UsableObject usableObject).
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleWorldUI()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.HandleWoundView()` -> `void` — Returns `void`.
+  - [public static] `PlayerCamera.ImageSizeDelta(Texture,float,float)` -> `Vector2` — Returns `Vector2` (Texture tex, float pixelSize, float maxSize).
+  - [public] `PlayerCamera.IngredientTextForRecipe(Recipe,List<Item>)` -> `string` — Returns `string` (Recipe recipe, List<Item> its).
+  - [public static] `PlayerCamera.ItemHoverDescription(Item)` -> `ValueTuple<string,string>` — Returns `ValueTuple<string,string>` (Item item).
+  - [public] `PlayerCamera.LastStandSequence()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.LateUpdate()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.LifePodShake()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.OnBecameConscious()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.OnBecameUnconscious()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.OpenContainer(Container)` -> `void` — Returns `void` (Container cont).
+  - [public] `PlayerCamera.OpenCraftScreen()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.OpenItemCustomizer(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `PlayerCamera.PinRecipe()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.PlayBackpackSound()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.PlayUISound(PlayerCamera.UISoundType,float)` -> `void` — Returns `void` (PlayerCamera.UISoundType sound, float pitch).
+  - [public static] `PlayerCamera.PlayUISound(string,float)` -> `void` — Returns `void` (string sound, float pitch).
+  - [public] `PlayerCamera.RecipeINTToColor(int)` -> `Color` — Returns `Color` (int INT).
+  - [public] `PlayerCamera.RecipeScrollBackToTop()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.RecipeSmoothScrollToTop()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `PlayerCamera.RefreshCurrentlySelectedRecipe()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.RefreshRecipeList()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.RefreshTraderInventories()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.RepopulateContainer()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.SeeRecipesWithItem(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `PlayerCamera.SelectRecipe(int)` -> `void` — Returns `void` (int i).
+  - [non-public, reflection/Harmony only] `PlayerCamera.SelfDestructSequence()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `PlayerCamera.SetChipIndicatorPos(Vector2?)` -> `void` — Returns `void` (Vector2? ps).
+  - [public] `PlayerCamera.SetDroplets(Color)` -> `void` — Returns `void` (Color color).
+  - [public] `PlayerCamera.SetIrradiateIntensity(float)` -> `void` — Returns `void` (float rad).
+  - [public] `PlayerCamera.SetRecipeCategory(int)` -> `void` — Returns `void` (int index).
+  - [public] `PlayerCamera.SetTimeScale(PlayerCamera.SpeedType,bool,bool)` -> `void` — Returns `void` (PlayerCamera.SpeedType speed, bool switchSound, bool force).
+  - [public] `PlayerCamera.SetUnchippedUI(bool)` -> `void` — Returns `void` (bool unchipped).
+  - [public] `PlayerCamera.SpawnCharacter(int)` -> `GameObject` — Returns `GameObject` (int chr).
+  - [non-public, reflection/Harmony only] `PlayerCamera.Start()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.StartLiquidTransfer(WaterContainerItem,WaterContainerItem)` -> `void` — Returns `void` (WaterContainerItem wat1, WaterContainerItem wat2).
+  - [public] `PlayerCamera.StartSelfDestruct()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.SwitchHands()` -> `void` — Returns `void`.
+  - [public static] `PlayerCamera.TimeToString(TimeSpan)` -> `string` — Returns `string` (TimeSpan span).
+  - [public] `PlayerCamera.ToMainMenu()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.ToggleTradeMenu()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.ToggleWoundView(bool)` -> `void` — Returns `void` (bool sound).
+  - [public] `PlayerCamera.TraderIndexToLocaleName()` -> `string` — Returns `string`.
+  - [public] `PlayerCamera.TraderToggleCategory(TraderScript.TraderItemPreference)` -> `void` — Returns `void` (TraderScript.TraderItemPreference cat).
+  - [public] `PlayerCamera.TraderTryHaggle()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.TraderTryHug()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.TraderTryMove()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.TraderTryRest()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.TraderTryThreaten()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.TryCraft()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPerformInventoryAction(UnityEngine.EventSystems.RaycastResult,List<UnityEngine.EventSystems.RaycastResult>)` -> `bool` — Возвращает `bool` (UnityEngine.EventSystems.RaycastResult hit, List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPerformRadialAction(UnityEngine.EventSystems.RaycastResult)` -> `bool` — Возвращает `bool` (UnityEngine.EventSystems.RaycastResult hit).
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPerformSpecialUIAction(UnityEngine.EventSystems.RaycastResult)` -> `bool` — Возвращает `bool` (UnityEngine.EventSystems.RaycastResult hit).
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPerformUIActions(List<UnityEngine.EventSystems.RaycastResult>)` -> `bool` — Возвращает `bool` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPerformWorldActions()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPickupFromUI(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [non-public, reflection/Harmony only] `PlayerCamera.TryPickupFromWorld(UsableObject)` -> `void` — Returns `void` (UsableObject usableObject).
+  - [non-public, reflection/Harmony only] `PlayerCamera.Update()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.UpdateContainerInfoText()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.UpdateItemCustomizer()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.UpdateRadialWhileDragging(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [public] `PlayerCamera.UpdateRecipeFilter()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.UpdateTradeTexts()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.UpdateWearables()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.UseFailUnhappiness()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.WarnSoundCannon(Vector2)` -> `void` — Returns `void` (Vector2 pos).
+  - [public] `PlayerCamera.WoundSpecialAction()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.WoundViewButton()` -> `void` — Returns `void`.
+  - [public] `PlayerCamera.get_irradiateIntensity()` -> `float` — Returns `float`.
+  - [public] `PlayerCamera.get_muteTimeVolume()` -> `float` — Returns `float`.
+  - [public] `PlayerCamera.get_pinnedRecipe()` -> `int?` — Returns `int?`.
+  - [public static] `PlayerCamera.get_uiScale()` -> `float` — Returns `float`.
+  - [non-public, reflection/Harmony only] `PlayerCamera.set_irradiateIntensity(float)` -> `void` — Returns `void` (float value).
+  - [non-public, reflection/Harmony only] `PlayerCamera.set_pinnedRecipe(int?)` -> `void` — Returns `void` (int? value).
+- **Связи:** `BatteryItem`, `Body`, `BuildingEntity`, `ConsoleScript`, `Container`, `CraftingQuality`, `DislocationMinigame`, `ECGVisualizer`, `FilledImagePP`, `FluidManager`
+
+### `PlayerCamera+SpeedType` (`PlayerCamera.cs`) [public]
+- **Роль:** Enum; fields: 7, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `DyingFast` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.DyingFast`) — Field of type `PlayerCamera.SpeedType`.
+  - [public static] `Fast` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.Fast`) — Field of type `PlayerCamera.SpeedType`.
+  - [public static] `Normal` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.Normal`) — Field of type `PlayerCamera.SpeedType`.
+  - [public static] `Paused` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.Paused`) — Field of type `PlayerCamera.SpeedType`.
+  - [public static] `Slowmo` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.Slowmo`) — Field of type `PlayerCamera.SpeedType`.
+  - [public static] `SuperFast` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.SuperFast`) — Field of type `PlayerCamera.SpeedType`.
+  - [public static] `UnconsciousFast` (`PlayerCamera.SpeedType`, `PlayerCamera+SpeedType.UnconsciousFast`) — Field of type `PlayerCamera.SpeedType`.
+- **Harmony-точки:** нет.
+
+### `PlayerCamera+UISoundType` (`PlayerCamera.cs`) [public]
+- **Роль:** Enum; fields: 8, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Click` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.Click`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `Close` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.Close`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `Deny` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.Deny`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `HealthPanelOn` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.HealthPanelOn`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `InventoryClose` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.InventoryClose`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `InventoryOpen` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.InventoryOpen`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `MiniClick` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.MiniClick`) — Field of type `PlayerCamera.UISoundType`.
+  - [public static] `Time` (`PlayerCamera.UISoundType`, `PlayerCamera+UISoundType.Time`) — Field of type `PlayerCamera.UISoundType`.
+- **Harmony-точки:** нет.
+
+### `PlushScript` (`PlushScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 0, methods: 4.
+- **Поля:**
+  - [public] `index` (`int`, `PlushScript.index`) — Field of type `int`.
+  - [public] `possibleSounds` (`AudioClip[]`, `PlushScript.possibleSounds`) — Field of type `AudioClip[]`.
+  - [public] `possibleSprites` (`Sprite[]`, `PlushScript.possibleSprites`) — Field of type `Sprite[]`.
+  - [public] `selectedSound` (`AudioClip`, `PlushScript.selectedSound`) — Field of type `AudioClip`.
+- **Harmony-точки:**
+  - [public] `PlushScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlushScript.OnCollisionEnter2D(Collision2D)` -> `void` — Returns `void` (Collision2D collision).
+  - [public] `PlushScript.Squeak()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PlushScript.Start()` -> `void` — Returns `void`.
+- **Связи:** `Sound`
+
+### `PreRunScript` (`PreRunScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 48, properties: 0, methods: 31.
+- **Поля:**
+  - [public] `charImages` (`List<UnityEngine.UI.Image>`, `PreRunScript.charImages`) — Field of type `List<Image>`.
+  - [public] `charInnerImages` (`List<UnityEngine.UI.Image>`, `PreRunScript.charInnerImages`) — Field of type `List<Image>`.
+  - [public] `charPodiums` (`List<UnityEngine.UI.Image>`, `PreRunScript.charPodiums`) — Field of type `List<Image>`.
+  - [public] `charSelectName` (`TMPro.TextMeshProUGUI`, `PreRunScript.charSelectName`) — Field of type `TextMeshProUGUI`.
+  - [public] `charSelectNotes` (`TMPro.TextMeshProUGUI`, `PreRunScript.charSelectNotes`) — Field of type `TextMeshProUGUI`.
+  - [public] `charSelectQuirks` (`TMPro.TextMeshProUGUI`, `PreRunScript.charSelectQuirks`) — Field of type `TextMeshProUGUI`.
+  - [public] `charSelectStats` (`TMPro.TextMeshProUGUI`, `PreRunScript.charSelectStats`) — Field of type `TextMeshProUGUI`.
+  - [public static] `characterSelected` (`int`, `PreRunScript.characterSelected`) — Field of type `int`.
+  - [public] `completionImages` (`List<UnityEngine.UI.Image>`, `PreRunScript.completionImages`) — Field of type `List<Image>`.
+  - [public] `contentWarning` (`GameObject`, `PreRunScript.contentWarning`) — Field of type `GameObject`.
+  - [public] `cover` (`UnityEngine.UI.Image`, `PreRunScript.cover`) — Field of type `Image`.
+  - [public] `creditsScreen` (`GameObject`, `PreRunScript.creditsScreen`) — Field of type `GameObject`.
+  - [public] `currentPreset` (`int`, `PreRunScript.currentPreset`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `customSettingActiveAnim` (`float`, `PreRunScript.customSettingActiveAnim`) — Field of type `float`.
+  - [public] `customSettingContent` (`RectTransform`, `PreRunScript.customSettingContent`) — Field of type `RectTransform`.
+  - [public] `customSettingMenuClosedX` (`float`, `PreRunScript.customSettingMenuClosedX`) — Field of type `float`.
+  - [public] `customSettingMenuOpenX` (`float`, `PreRunScript.customSettingMenuOpenX`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `customSettingsActive` (`bool`, `PreRunScript.customSettingsActive`) — Field of type `bool`.
+  - [public] `customSettingsMenu` (`RectTransform`, `PreRunScript.customSettingsMenu`) — Field of type `RectTransform`.
+  - [non-public static, reflection/Harmony only] `didIntro` (`bool`, `PreRunScript.didIntro`) — Field of type `bool`.
+  - [public] `halloweenLayers` (`GameObject[]`, `PreRunScript.halloweenLayers`) — Field of type `GameObject[]`.
+  - [public] `holidayLayers` (`GameObject[]`, `PreRunScript.holidayLayers`) — Field of type `GameObject[]`.
+  - [public static] `instance` (`PreRunScript`, `PreRunScript.instance`) — Field of type `PreRunScript`.
+  - [public] `introImages` (`List<Sprite>`, `PreRunScript.introImages`) — Field of type `List<Sprite>`.
+  - [public] `loadButton` (`UnityEngine.UI.Button`, `PreRunScript.loadButton`) — Field of type `Button`.
+  - [public] `loadButtonImage` (`UnityEngine.UI.Image`, `PreRunScript.loadButtonImage`) — Field of type `Image`.
+  - [public] `mainCanvas` (`Canvas`, `PreRunScript.mainCanvas`) — Field of type `Canvas`.
+  - [public] `menuSongs` (`List<AudioClip>`, `PreRunScript.menuSongs`) — Field of type `List<AudioClip>`.
+  - [public] `menuSource` (`AudioSource`, `PreRunScript.menuSource`) — Field of type `AudioSource`.
+  - [public] `presetMenuScale` (`float`, `PreRunScript.presetMenuScale`) — Field of type `float`.
+  - [public] `presetMenuScalePushed` (`float`, `PreRunScript.presetMenuScalePushed`) — Field of type `float`.
+  - [public] `presetMenuX` (`float`, `PreRunScript.presetMenuX`) — Field of type `float`.
+  - [public] `presetMenuXPushed` (`float`, `PreRunScript.presetMenuXPushed`) — Field of type `float`.
+  - [public] `presetRects` (`List<RectTransform>`, `PreRunScript.presetRects`) — Field of type `List<RectTransform>`.
+  - [public] `presetSelectImage` (`UnityEngine.UI.Image`, `PreRunScript.presetSelectImage`) — Field of type `Image`.
+  - [public] `presetsMenu` (`RectTransform`, `PreRunScript.presetsMenu`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `quitting` (`bool`, `PreRunScript.quitting`) — Field of type `bool`.
+  - [public] `radioBeep` (`UnityEngine.UI.Image`, `PreRunScript.radioBeep`) — Field of type `Image`.
+  - [public] `runSettingObjects` (`List<RunSettingDisplay>`, `PreRunScript.runSettingObjects`) — Field of type `List<RunSettingDisplay>`.
+  - [public] `runSettings` (`Dictionary<string,object>`, `PreRunScript.runSettings`) — Field of type `Dictionary<string,object>`.
+  - [public] `runSettingsScreen` (`GameObject`, `PreRunScript.runSettingsScreen`) — Field of type `GameObject`.
+  - [public] `saveTimeText` (`TMPro.TextMeshProUGUI`, `PreRunScript.saveTimeText`) — Field of type `TextMeshProUGUI`.
+  - [non-public, reflection/Harmony only] `savedCharacter` (`int`, `PreRunScript.savedCharacter`) — Field of type `int`.
+  - [public] `sidebarArrow` (`RectTransform`, `PreRunScript.sidebarArrow`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `startedLoading` (`bool`, `PreRunScript.startedLoading`) — Field of type `bool`.
+  - [public] `tutorialWarning` (`GameObject`, `PreRunScript.tutorialWarning`) — Field of type `GameObject`.
+  - [public] `versionText` (`TMPro.TextMeshProUGUI`, `PreRunScript.versionText`) — Field of type `TextMeshProUGUI`.
+  - [public] `windSource` (`AudioSource`, `PreRunScript.windSource`) — Field of type `AudioSource`.
+- **Harmony-точки:**
+  - [public] `PreRunScript.#ctor()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.ApplyPreset(string)` -> `void` — Returns `void` (string presetName).
+  - [non-public, reflection/Harmony only] `PreRunScript.Awake()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.BackFromCredits()` -> `void` — Returns `void`.
+  - [public static] `PreRunScript.CompressString(string)` -> `string` — Returns `string` (string input).
+  - [public] `PreRunScript.CopyToClipboard()` -> `void` — Returns `void`.
+  - [public static] `PreRunScript.DecompressString(string)` -> `string` — Returns `string` (string compressedBase64).
+  - [non-public, reflection/Harmony only] `PreRunScript.HandleCharacterSelect()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PreRunScript.HandleRunScreen()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.LoadRun()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.MarkTutorialCompleted()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.OpenCustomMusicFolder()` -> `void` — Returns `void`.
+  - [public static] `PreRunScript.OpenInFileBrowser(string)` -> `void` — Returns `void` (string path).
+  - [public] `PreRunScript.OpenLocaleFolder()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.OpenURL(string)` -> `void` — Returns `void` (string str).
+  - [public] `PreRunScript.PasteFromClipboard()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.Quit()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.QuitCoroutine()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `PreRunScript.SelectCharacter(int)` -> `void` — Returns `void` (int chr).
+  - [non-public, reflection/Harmony only] `PreRunScript.Start()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.StartRun()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.StartTutorial()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.SwitchOffCredits()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `PreRunScript.SwitchToCredits()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `PreRunScript.ToggleCustomSettings()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.TryLore()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PreRunScript.Update()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.UpdateAllSettingDisplays()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PreRunScript.UpdateCharacterText()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.UpdateEndImages()` -> `void` — Returns `void`.
+  - [public] `PreRunScript.WaitLoad()` -> `IEnumerator` — Returns `IEnumerator`.
+- **Связи:** `ConsoleScript`, `GlobalDark`, `Locale`, `PlayerCamera`, `RunSettingDisplay`, `RunSettings`, `SaveSystem`, `ScrollableText`, `SeasonalManager`, `Settings`
+
+### `ProsthesisRepairMinigame` (`ProsthesisRepairMinigame.cs`) [public]
+- **Роль:** Class (: `Minigame`); fields: 16, properties: 0, methods: 8.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `brokeOverlay` (`UnityEngine.UI.Image`, `ProsthesisRepairMinigame.brokeOverlay`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `closeHole` (`RectTransform`, `ProsthesisRepairMinigame.closeHole`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `grabbed` (`RectTransform`, `ProsthesisRepairMinigame.grabbed`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `heldOffset` (`Vector2`, `ProsthesisRepairMinigame.heldOffset`) — Field of type `Vector2`.
+  - [non-public, reflection/Harmony only] `holes` (`List<RectTransform>`, `ProsthesisRepairMinigame.holes`) — Field of type `List<RectTransform>`.
+  - [non-public, reflection/Harmony only] `holesPresent` (`int`, `ProsthesisRepairMinigame.holesPresent`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `lastInsideBroken` (`bool`, `ProsthesisRepairMinigame.lastInsideBroken`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `limb` (`Limb`, `ProsthesisRepairMinigame.limb`) — Field of type `Limb`.
+  - [non-public, reflection/Harmony only] `mask` (`RectTransform`, `ProsthesisRepairMinigame.mask`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `maxHoles` (`int`, `ProsthesisRepairMinigame.maxHoles`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `maxPatches` (`int`, `ProsthesisRepairMinigame.maxPatches`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `patchPitch` (`float`, `ProsthesisRepairMinigame.patchPitch`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `patches` (`List<RectTransform>`, `ProsthesisRepairMinigame.patches`) — Field of type `List<RectTransform>`.
+  - [non-public, reflection/Harmony only] `patchesLeft` (`int`, `ProsthesisRepairMinigame.patchesLeft`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `prosthesis` (`UnityEngine.UI.Image`, `ProsthesisRepairMinigame.prosthesis`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `startedBroken` (`bool`, `ProsthesisRepairMinigame.startedBroken`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `ProsthesisRepairMinigame.#ctor(Limb,int)` -> `void` — Returns `void` (Limb limb, int fillCount).
+  - [non-public, reflection/Harmony only] `ProsthesisRepairMinigame.GrabbedInPos()` -> `bool` — Returns `bool`.
+  - [public] `ProsthesisRepairMinigame.GuideLocaleString()` -> `string` — Returns `string`.
+  - [public] `ProsthesisRepairMinigame.HandType()` -> `Minigame.HandSpriteType` — Returns `Minigame.HandSpriteType`.
+  - [public] `ProsthesisRepairMinigame.NeedsItem()` -> `bool` — Returns `bool`.
+  - [public] `ProsthesisRepairMinigame.PhysicsUpdate(float)` -> `void` — Returns `void` (float deltaTime).
+  - [public] `ProsthesisRepairMinigame.Start()` -> `void` — Returns `void`.
+  - [public] `ProsthesisRepairMinigame.Update(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+- **Связи:** `Limb`, `Minigame`, `MinigameBase`, `Sound`
+
+### `PusSackScript` (`PusSackScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 3, properties: 0, methods: 3.
+- **Поля:**
+  - [public] `breakSprite` (`Sprite`, `PusSackScript.breakSprite`) — Field of type `Sprite`.
+  - [non-public, reflection/Harmony only] `broke` (`bool`, `PusSackScript.broke`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `build` (`BuildingEntity`, `PusSackScript.build`) — Field of type `BuildingEntity`.
+- **Harmony-точки:**
+  - [public] `PusSackScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PusSackScript.OnWillRenderObject()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `PusSackScript.Start()` -> `void` — Returns `void`.
+- **Связи:** `BuildingEntity`, `FluidManager`, `PlayerCamera`, `Sound`, `Utils`
+
+### `RPCManager` (`RPCManager.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 0, methods: 9.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `client` (`DiscordRPC.DiscordRpcClient`, `RPCManager.client`) — Field of type `DiscordRpcClient`.
+  - [public static] `instance` (`RPCManager`, `RPCManager.instance`) — Field of type `RPCManager`.
+  - [non-public, reflection/Harmony only] `timer` (`float`, `RPCManager.timer`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `timest` (`DiscordRPC.Timestamps`, `RPCManager.timest`) — Field of type `Timestamps`.
+- **Harmony-точки:**
+  - [public] `RPCManager.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RPCManager.Awake()` -> `void` — Returns `void`.
+  - [public static] `RPCManager.CheckInstance()` -> `void` — Returns `void`.
+  - [public] `RPCManager.DestroyClient()` -> `void` — Returns `void`.
+  - [public] `RPCManager.GetCurrentRichPresence()` -> `DiscordRPC.RichPresence` — Returns `RichPresence`.
+  - [public] `RPCManager.Initialize()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RPCManager.OnDestroy()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RPCManager.Update()` -> `void` — Returns `void`.
+  - [public] `RPCManager.UpdateRichPresence()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `PlayerCamera`, `PreRunScript`, `Settings`, `WorldGeneration`
+
+### `RadiationLine` (`RadiationLine.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 3, properties: 2, methods: 7.
+- **Поля:**
+  - [public] `active` (`bool`, `RadiationLine.active`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `RadiationLine.body`) — Property of type `Body`.
+  - [public static] `line` (`RadiationLine`, `RadiationLine.line`) — Field of type `RadiationLine`.
+  - [non-public, reflection/Harmony only] `timeGone` (`float`, `RadiationLine.timeGone`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `world` (`WorldGeneration { get; }`, `RadiationLine.world`) — Property of type `WorldGeneration`.
+- **Harmony-точки:**
+  - [public] `RadiationLine.#ctor()` -> `void` — Returns `void`.
+  - [public] `RadiationLine.Activate()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RadiationLine.Awake()` -> `void` — Returns `void`.
+  - [public] `RadiationLine.Deactivate()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RadiationLine.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RadiationLine.get_body()` -> `Body` — Returns `Body`.
+  - [non-public, reflection/Harmony only] `RadiationLine.get_world()` -> `WorldGeneration` — Returns `WorldGeneration`.
+- **Связи:** `Body`, `PlayerCamera`, `WorldGeneration`
+
+### `RadioactiveObject` (`RadioactiveObject.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 1, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `RadioactiveObject.body`) — Property of type `Body`.
+  - [public] `radAtZero` (`float`, `RadioactiveObject.radAtZero`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `RadioactiveObject.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RadioactiveObject.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RadioactiveObject.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `Body`, `PlayerCamera`
+
+### `RainyModifier` (`RainyModifier.cs`) [public]
+- **Роль:** Class (: `LayerModifier`); fields: 0, properties: 0, methods: 3.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `RainyModifier.#ctor(int)` -> `void` — Returns `void` (int index).
+  - [public] `RainyModifier.Disable(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+  - [public] `RainyModifier.Initialize(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+- **Связи:** `LayerModifier`, `WorldGeneration`
+
+### `RangeF` (`RangeF.cs`) [public]
+- **Роль:** Struct; fields: 2, properties: 0, methods: 8.
+- **Поля:**
+  - [public] `max` (`float`, `RangeF.max`) — Field of type `float`.
+  - [public] `min` (`float`, `RangeF.min`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `RangeF.#ctor(float,float)` -> `void` — Returns `void` (float minn, float maxx).
+  - [public] `RangeF.RandomFromRange()` -> `float` — Returns `float`.
+  - [public static] `RangeF.op_Addition(RangeF,RangeF)` -> `RangeF` — Returns `RangeF` (RangeF a, RangeF b).
+  - [public static] `RangeF.op_Addition(RangeF,float)` -> `RangeF` — Returns `RangeF` (RangeF a, float b).
+  - [public static] `RangeF.op_Division(RangeF,float)` -> `RangeF` — Returns `RangeF` (RangeF a, float b).
+  - [public static] `RangeF.op_Multiply(RangeF,float)` -> `RangeF` — Returns `RangeF` (RangeF a, float b).
+  - [public static] `RangeF.op_Subtraction(RangeF,RangeF)` -> `RangeF` — Returns `RangeF` (RangeF a, RangeF b).
+  - [public static] `RangeF.op_Subtraction(RangeF,float)` -> `RangeF` — Returns `RangeF` (RangeF a, float b).
+
+### `RangeI` (`RangeI.cs`) [public]
+- **Роль:** Struct; fields: 2, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `max` (`int`, `RangeI.max`) — Field of type `int`.
+  - [public] `min` (`int`, `RangeI.min`) — Field of type `int`.
+- **Harmony-точки:**
+  - [public] `RangeI.#ctor(int,int)` -> `void` — Returns `void` (int minn, int maxx).
+  - [public] `RangeI.RandomFromRange()` -> `int` — Returns `int`.
+
+### `Recipe` (`Recipe.cs`) [public]
+- **Роль:** Class (: `object`); fields: 8, properties: 5, methods: 9.
+- **Поля:**
+  - [public] `INT` (`int`, `Recipe.INT`) — Field of type `int`.
+  - [public] `category` (`Recipes.RecipeCategory`, `Recipe.category`) — Field of type `Recipes.RecipeCategory`.
+  - [public] `description` (`string { get; }`, `Recipe.description`) — Property of type `string`.
+  - [public] `fullName` (`string { get; }`, `Recipe.fullName`) — Property of type `string`.
+  - [public] `hasMadeBefore` (`bool`, `Recipe.hasMadeBefore`) — Field of type `bool`.
+  - [public] `index` (`int`, `Recipe.index`) — Field of type `int`.
+  - [public] `isRepair` (`bool`, `Recipe.isRepair`) — Field of type `bool`.
+  - [public] `items` (`List<RecipeItem>`, `Recipe.items`) — Field of type `List<RecipeItem>`.
+  - [public] `result` (`RecipeResult`, `Recipe.result`) — Field of type `RecipeResult`.
+  - [public] `resultSprite` (`ValueTuple<Sprite,Color> { get; }`, `Recipe.resultSprite`) — Property of type `ValueTuple<Sprite,Color>`.
+  - [public] `simpleName` (`string { get; }`, `Recipe.simpleName`) — Property of type `string`.
+  - [public] `specialKnown` (`bool`, `Recipe.specialKnown`) — Field of type `bool`.
+  - [public] `visible` (`bool { get; }`, `Recipe.visible`) — Property of type `bool`.
+- **Harmony-точки:**
+  - [public] `Recipe.#ctor()` -> `void` — Returns `void`.
+  - [public] `Recipe.GetItemsForRecipe()` -> `List<Item>` — Returns `List<Item>`.
+  - [public] `Recipe.GetItemsForRecipeThorough()` -> `List<Item>` — Returns `List<Item>`.
+  - [public] `Recipe.TryMake()` -> `void` — Returns `void`.
+  - [public] `Recipe.get_description()` -> `string` — Returns `string`.
+  - [public] `Recipe.get_fullName()` -> `string` — Returns `string`.
+  - [public] `Recipe.get_resultSprite()` -> `ValueTuple<Sprite,Color>` — Returns `ValueTuple<Sprite,Color>`.
+  - [public] `Recipe.get_simpleName()` -> `string` — Returns `string`.
+  - [public] `Recipe.get_visible()` -> `bool` — Returns `bool`.
+- **Связи:** `Body`, `Item`, `Locale`, `PlayerCamera`, `RecipeItem`, `RecipeResult`, `Skills`, `Sound`
+
+### `RecipeBoxScript` (`RecipeBoxScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `timeOffset` (`float`, `RecipeBoxScript.timeOffset`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `RecipeBoxScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `RecipeBoxScript.Update()` -> `void` — Returns `void`.

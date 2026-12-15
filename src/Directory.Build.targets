@@ -1,0 +1,4 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.Palim.targets"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.Palim.targets')" />
+</Project>

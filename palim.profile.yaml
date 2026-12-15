@@ -1,0 +1,48 @@
+# Reference schema of the target game profile (palim.profile.yaml)
+# Note: the absolute path to Palim: Unity is not stored in the profile — the CLI uses PALIM_ROOT or a relative path.
+
+game:
+  name: "CasualtiesUnknown"
+  exe_name: "CasualtiesUnknown.exe"
+  runtime: "mono"           # mono | il2cpp (mono is supported at start)
+  unity_version: "2022.3.62f3"
+  game_dir: null           # null (recommended: set in .palim.local.yaml / PALIM_GAME_DIR) or a relative path
+  decompiled_dir: null                   # optional: relative path to the decompiled sources (or null)
+  bepinex_hide_manager: true # recommended true in BepInEx/config/BepInEx.cfg
+
+mod:
+  project_name: "MyCoolMod69"
+  assembly_name: "MyCoolMod69"
+  plugin_guid: "com.palim.mycoolmod69"
+  target_framework: "netstandard2.1"  # net35 | netstandard2.0 | netstandard2.1
+  src_dir: "src"
+
+dev_mcp:
+  host: "127.0.0.1"
+  port: 27016
+  focus_patch_type: ""                   # optional: game class for anti-pause on focus loss
+  focus_patch_method: "OnApplicationFocus"
+
+indexer:
+  symbols_file: "tools/game-indexer/symbols_raw.json"
+  cache_file: "tools/game-indexer/descriptions_cache.json"
+  taxonomy_file: "tools/game-indexer/taxonomy.yaml"
+  breaking_changes_file: "tools/game-indexer/breaking_changes.md"
+  docs_output_dir: "docs/game-internals"
+  runtime_registries_file: "tools/game-indexer/runtime_registries.json"
+  max_file_size_kb: 55.0
+  lm_studio_url: "http://localhost:1234/v1"
+  enricher_script: null     # optional: path to a custom registries script
+
+testing:
+  start_scene_csharp: null               # optional: C# expression to load the test scene
+  ready_check_csharp: null               # optional: C# condition for world/player readiness
+  test_suites_dir: "tests"
+  window_size: "640x360"                 # viewer window size for --launch
+  window_pos: "bottom-right"             # bottom-right | top-right | bottom-left | top-left
+  mute_audio: true                       # mute audio during automated tests (disabled by --with-audio)
+
+linters:
+  excluded_dirs:
+    - "CasualtiesUnknown_034746"
+    - "decompiled"

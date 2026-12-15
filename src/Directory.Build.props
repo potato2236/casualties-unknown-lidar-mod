@@ -1,0 +1,35 @@
+<Project>
+  <PropertyGroup>
+    <!-- Приоритет: -p:PalimGameDir=... -> env PALIM_GAME_DIR -> Directory.Build.Local.props -> дефолт из профиля -->
+    <_PalimRawGameDir>$(PalimGameDir)</_PalimRawGameDir>
+    <_PalimRawGameDir Condition="'$(_PalimRawGameDir)' == ''">$(PALIM_GAME_DIR)</_PalimRawGameDir>
+    <_PalimDefaultRelGameDir></_PalimDefaultRelGameDir>
+
+    <_PalimBaseDir Condition="'$(MSBuildStartupDirectory)' != ''">$(MSBuildStartupDirectory)</_PalimBaseDir>
+    <_PalimBaseDir Condition="'$(_PalimBaseDir)' == ''">$(MSBuildThisFileDirectory)..</_PalimBaseDir>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.Local.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.Local.props')" />
+
+  <PropertyGroup>
+    <_PalimResolvedSourceDir Condition="'$(_PalimRawGameDir)' != ''">$(_PalimRawGameDir)</_PalimResolvedSourceDir>
+    <_PalimResolvedSourceBase Condition="'$(_PalimRawGameDir)' != ''">$(_PalimBaseDir)</_PalimResolvedSourceBase>
+
+    <_PalimResolvedSourceDir Condition="'$(_PalimResolvedSourceDir)' == '' and '$(PalimGameDir)' != ''">$(PalimGameDir)</_PalimResolvedSourceDir>
+    <_PalimResolvedSourceBase Condition="'$(_PalimResolvedSourceBase)' == '' and '$(PalimGameDir)' != ''">$(MSBuildThisFileDirectory)..</_PalimResolvedSourceBase>
+
+    <_PalimResolvedSourceDir Condition="'$(_PalimResolvedSourceDir)' == '' and '$(_PalimDefaultRelGameDir)' != ''">$(_PalimDefaultRelGameDir)</_PalimResolvedSourceDir>
+    <_PalimResolvedSourceBase Condition="'$(_PalimResolvedSourceBase)' == '' and '$(_PalimDefaultRelGameDir)' != ''">$(MSBuildThisFileDirectory)..</_PalimResolvedSourceBase>
+
+    <_PalimCombinedGameDir Condition="'$(_PalimResolvedSourceDir)' != '' and !$([System.IO.Path]::IsPathRooted('$(_PalimResolvedSourceDir)'))">$([System.IO.Path]::Combine('$(_PalimResolvedSourceBase)', '$(_PalimResolvedSourceDir)'))</_PalimCombinedGameDir>
+    <_PalimCombinedGameDir Condition="'$(_PalimCombinedGameDir)' == ''">$(_PalimResolvedSourceDir)</_PalimCombinedGameDir>
+    <ResolvedPalimGameDir Condition="'$(_PalimCombinedGameDir)' != ''">$([System.IO.Path]::GetFullPath('$(_PalimCombinedGameDir)').TrimEnd('\').TrimEnd('/'))</ResolvedPalimGameDir>
+
+    <ResolvedPalimBepInExCoreDir Condition="'$(ResolvedPalimGameDir)' != '' and Exists('$(ResolvedPalimGameDir)\BepInEx\core')">$(ResolvedPalimGameDir)\BepInEx\core</ResolvedPalimBepInExCoreDir>
+
+    <_PalimDataDirs Condition="'$(ResolvedPalimGameDir)' != '' and Exists('$(ResolvedPalimGameDir)')">$([System.IO.Directory]::GetDirectories('$(ResolvedPalimGameDir)', '*_Data'))</_PalimDataDirs>
+    <_PalimFirstDataDir Condition="'$(_PalimDataDirs)' != ''">$([System.String]::Copy('$(_PalimDataDirs)').Split(';')[0])</_PalimFirstDataDir>
+    <ResolvedPalimManagedDir Condition="'$(_PalimFirstDataDir)' != '' and Exists('$(_PalimFirstDataDir)\Managed')">$(_PalimFirstDataDir)\Managed</ResolvedPalimManagedDir>
+  </PropertyGroup>
+</Project>

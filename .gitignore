@@ -1,0 +1,47 @@
+# Game and decompiled sources
+# The game folder is set in .palim.local.yaml / PALIM_GAME_DIR (CasualtiesUnknown_034746)
+decompiled/
+
+# Local binding of Palim: Unity to this machine
+.palim.local.yaml
+palim.cmd
+*.Local.props
+.mcp.json
+.cursor/
+PALIM_BRIEF.md
+draft.json
+saves_backup/
+saves_backup_meta.json
+
+# .NET / C# build
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosvprovider
+*.sln.docstates
+
+# IDE and editors
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+*.suo
+
+# Logs, reports and test screenshots
+*.log
+LogOutput.log
+crash.dmp
+*.png
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

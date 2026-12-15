@@ -1,0 +1,70 @@
+<Project>
+  <!-- Managed by Palim: Unity (Tier A). Put mod-specific references in src/*.csproj. -->
+
+  <Target Name="ValidateGameDependencies"
+          BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(PalimUseManagedRefs)' == 'true'">
+    <Error Condition="'$(ResolvedPalimBepInExCoreDir)' == '' or !Exists('$(ResolvedPalimBepInExCoreDir)\BepInEx.dll')"
+           Text="Не найден BepInEx.dll. Укажите папку игры через -p:PalimGameDir=&quot;...&quot; или переменную PALIM_GAME_DIR." />
+    <Error Condition="!Exists('$(ResolvedPalimBepInExCoreDir)\0Harmony.dll')"
+           Text="Не найден 0Harmony.dll в BepInEx\core. Проверьте установку BepInEx 5." />
+    <Error Condition="'$(ResolvedPalimManagedDir)' == '' or !Exists('$(ResolvedPalimManagedDir)\Assembly-CSharp.dll')"
+           Text="Не найден Assembly-CSharp.dll в *_Data\Managed. Укажите -p:PalimGameDir=&quot;...&quot; или PALIM_GAME_DIR." />
+    <Error Condition="!Exists('$(ResolvedPalimManagedDir)\UnityEngine.dll') and !Exists('$(ResolvedPalimManagedDir)\UnityEngine.CoreModule.dll')"
+           Text="Не найдены сборки Unity (UnityEngine.dll или UnityEngine.CoreModule.dll) в *_Data\Managed." />
+    <Error Condition="'$(TargetFramework)' == 'net35' and !Exists('$(ResolvedPalimManagedDir)\mscorlib.dll')"
+           Text="Для сборки под net35 не найден mscorlib.dll в *_Data\Managed." />
+  </Target>
+
+  <ItemGroup Condition="'$(PalimUseManagedRefs)' == 'true' and '$(TargetFramework)' == 'net35'">
+    <Reference Include="mscorlib" Condition="Exists('$(ResolvedPalimManagedDir)\mscorlib.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\mscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System" Condition="Exists('$(ResolvedPalimManagedDir)\System.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core" Condition="Exists('$(ResolvedPalimManagedDir)\System.Core.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Xml" Condition="Exists('$(ResolvedPalimManagedDir)\System.Xml.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.Xml.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" Condition="Exists('$(ResolvedPalimManagedDir)\System.Xml.Linq.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.Xml.Linq.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PalimUseManagedRefs)' == 'true'">
+    <Reference Include="BepInEx">
+      <HintPath>$(ResolvedPalimBepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ResolvedPalimBepInExCoreDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ResolvedPalimManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(ResolvedPalimManagedDir)\Assembly-CSharp-firstpass.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(ResolvedPalimManagedDir)\UnityEngine*.dll"
+               Exclude="$(ResolvedPalimManagedDir)\*TestRunner*.dll;$(ResolvedPalimManagedDir)\*TestsRunner*.dll"
+               Condition="'$(ResolvedPalimManagedDir)' != '' and Exists('$(ResolvedPalimManagedDir)')">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(ResolvedPalimManagedDir)\Unity.*.dll"
+               Exclude="$(ResolvedPalimManagedDir)\*TestRunner*.dll;$(ResolvedPalimManagedDir)\*TestsRunner*.dll;$(ResolvedPalimManagedDir)\*Editor*.dll"
+               Condition="'$(ResolvedPalimManagedDir)' != '' and Exists('$(ResolvedPalimManagedDir)')">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

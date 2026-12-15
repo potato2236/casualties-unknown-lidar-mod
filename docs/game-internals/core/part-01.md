@@ -1,0 +1,1008 @@
+# Part 01 (`core/part-01.md`)
+
+> Справочник подсистемы игры.
+>
+> **Примечание по доступу:** члены с пометкой `[non-public, reflection/Harmony only]` недоступны для прямых вызовов и `nameof(...)` в C# — используйте строковые имена в `[HarmonyPatch]` или `AccessTools` / рефлексию.
+
+## Содержание
+
+AEDMinigame • AdaptiveButton • AdaptiveButton+MenuAction • AltHoverScript • AmmoScript • AmmoScript+AmmoItemType • AmputationMinigame • AnimBody • Antidepressants • ArrowGuide • AttackInfo • AutoPump • BananaPlantSlip • BandageMinigame • BandageMinigame+OnBandageUse • BarbedFence • BasicCourse • BatteryInfo • BatteryItem • BatteryItem+BatteryPreset • BatteryRecharger • BearTrap • BeautifulModifier • BioTerminalScript • BleedParticle • BlockDamage • BlockInfo • BloodSuckerScript • BlueHeart • BlueprintScript • Body • Body+LimbNum • Body+SleepQuality • Body+WorkoutType • BonusMoodleShowScript • BoughtItem • BounceShroom • BuildingEntity • BushCol • CactusScript
+
+---
+
+### `AEDMinigame` (`AEDMinigame.cs`) [public]
+- **Роль:** Class (: `Minigame`); fields: 9, properties: 0, methods: 7.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `button` (`RectTransform`, `AEDMinigame.button`) — Field of type `RectTransform`.
+  - [non-public, reflection/Harmony only] `currentlyHeld` (`RectTransform`, `AEDMinigame.currentlyHeld`) — Field of type `RectTransform`.
+  - [non-public static, reflection/Harmony only] `desiredSpots` (`Vector2[]`, `AEDMinigame.desiredSpots`) — Field of type `Vector2[]`.
+  - [non-public, reflection/Harmony only] `heldOffset` (`Vector2`, `AEDMinigame.heldOffset`) — Field of type `Vector2`.
+  - [public] `limb` (`Limb`, `AEDMinigame.limb`) — Field of type `Limb`.
+  - [non-public, reflection/Harmony only] `pads` (`List<RectTransform>`, `AEDMinigame.pads`) — Field of type `List<RectTransform>`.
+  - [non-public, reflection/Harmony only] `state` (`int`, `AEDMinigame.state`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `text` (`TMPro.TextMeshProUGUI`, `AEDMinigame.text`) — Field of type `TextMeshProUGUI`.
+  - [non-public, reflection/Harmony only] `timer` (`float`, `AEDMinigame.timer`) — Field of type `float`.
+- **Harmony-точки:**
+  - [non-public static, reflection/Harmony only] `AEDMinigame.#cctor()` -> `void` — Returns `void`.
+  - [public] `AEDMinigame.#ctor(Limb)` -> `void` — Returns `void` (Limb limb).
+  - [public] `AEDMinigame.GuideLocaleString()` -> `string` — Returns `string`.
+  - [public] `AEDMinigame.HandType()` -> `Minigame.HandSpriteType` — Returns `Minigame.HandSpriteType`.
+  - [public] `AEDMinigame.NeedsItem()` -> `bool` — Returns `bool`.
+  - [public] `AEDMinigame.Start()` -> `void` — Returns `void`.
+  - [public] `AEDMinigame.Update(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+- **Связи:** `BatteryItem`, `Item`, `Item+DefibInfo`, `Limb`, `Locale`, `Minigame`, `MinigameBase`, `Sound`
+
+### `AdaptiveButton` (`AdaptiveButton.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 1, methods: 6.
+- **Поля:**
+  - [public] `action` (`AdaptiveButton.MenuAction`, `AdaptiveButton.action`) — Field of type `AdaptiveButton.MenuAction`.
+  - [public] `overlay` (`UnityEngine.UI.Image`, `AdaptiveButton.overlay`) — Field of type `Image`.
+  - [public] `overlayActive` (`bool { get; }`, `AdaptiveButton.overlayActive`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `rect` (`RectTransform`, `AdaptiveButton.rect`) — Field of type `RectTransform`.
+  - [public] `text` (`TMPro.TextMeshProUGUI`, `AdaptiveButton.text`) — Field of type `TextMeshProUGUI`.
+- **Harmony-точки:**
+  - [public] `AdaptiveButton.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AdaptiveButton.Clicked()` -> `void` — Returns `void`.
+  - [public] `AdaptiveButton.GetDistanceToCursor()` -> `float` — Returns `float`.
+  - [non-public, reflection/Harmony only] `AdaptiveButton.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AdaptiveButton.Update()` -> `void` — Returns `void`.
+  - [public] `AdaptiveButton.get_overlayActive()` -> `bool` — Returns `bool`.
+- **Связи:** `PlayerCamera`, `PreRunScript`, `ScrollableText`, `SettingsMenu`
+
+### `AdaptiveButton+MenuAction` (`AdaptiveButton.cs`) [public]
+- **Роль:** Enum; fields: 5, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Credits` (`AdaptiveButton.MenuAction`, `AdaptiveButton+MenuAction.Credits`) — Field of type `AdaptiveButton.MenuAction`.
+  - [public static] `Play` (`AdaptiveButton.MenuAction`, `AdaptiveButton+MenuAction.Play`) — Field of type `AdaptiveButton.MenuAction`.
+  - [public static] `Quit` (`AdaptiveButton.MenuAction`, `AdaptiveButton+MenuAction.Quit`) — Field of type `AdaptiveButton.MenuAction`.
+  - [public static] `Settings` (`AdaptiveButton.MenuAction`, `AdaptiveButton+MenuAction.Settings`) — Field of type `AdaptiveButton.MenuAction`.
+  - [public static] `Tutorial` (`AdaptiveButton.MenuAction`, `AdaptiveButton+MenuAction.Tutorial`) — Field of type `AdaptiveButton.MenuAction`.
+- **Harmony-точки:** нет.
+
+### `AltHoverScript` (`AltHoverScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 5, properties: 2, methods: 6.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `active` (`bool`, `AltHoverScript.active`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `activeLabels` (`List<ItemLabel>`, `AltHoverScript.activeLabels`) — Field of type `List<ItemLabel>`.
+  - [public static] `allocSize` (`int`, `AltHoverScript.allocSize`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `AltHoverScript.body`) — Property of type `Body`.
+  - [non-public, reflection/Harmony only] `player` (`PlayerCamera { get; }`, `AltHoverScript.player`) — Property of type `PlayerCamera`.
+  - [non-public, reflection/Harmony only] `spawnedLabels` (`List<ItemLabel>`, `AltHoverScript.spawnedLabels`) — Field of type `List<ItemLabel>`.
+  - [public static] `toggleActivated` (`bool`, `AltHoverScript.toggleActivated`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [non-public static, reflection/Harmony only] `AltHoverScript.#cctor()` -> `void` — Returns `void`.
+  - [public] `AltHoverScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AltHoverScript.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AltHoverScript.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AltHoverScript.get_body()` -> `Body` — Returns `Body`.
+  - [non-public, reflection/Harmony only] `AltHoverScript.get_player()` -> `PlayerCamera` — Returns `PlayerCamera`.
+- **Связи:** `Body`, `ItemLabel`, `KeyBinds`, `PlayerCamera`, `Utils`
+
+### `AmmoScript` (`AmmoScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 0, methods: 5.
+- **Поля:**
+  - [public] `ammoType` (`GunScript.AmmoType`, `AmmoScript.ammoType`) — Field of type `GunScript.AmmoType`.
+  - [public] `itemType` (`AmmoScript.AmmoItemType`, `AmmoScript.itemType`) — Field of type `AmmoScript.AmmoItemType`.
+  - [public] `maxRounds` (`int`, `AmmoScript.maxRounds`) — Field of type `int`.
+  - [public] `rounds` (`int`, `AmmoScript.rounds`) — Field of type `int`.
+- **Harmony-точки:**
+  - [public] `AmmoScript.#ctor()` -> `void` — Returns `void`.
+  - [public static] `AmmoScript.AmmoTypeToItem(GunScript.AmmoType)` -> `string` — Returns `string` (GunScript.AmmoType ammo).
+  - [public static] `AmmoScript.AmmoTypeToMagazine(GunScript.AmmoType)` -> `string` — Returns `string` (GunScript.AmmoType ammo).
+  - [public] `AmmoScript.LoadRound(AmmoScript)` -> `void` — Returns `void` (AmmoScript ammo).
+  - [public] `AmmoScript.UnloadRound()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `PlayerCamera`, `Sound`
+
+### `AmmoScript+AmmoItemType` (`AmmoScript.cs`) [public]
+- **Роль:** Enum; fields: 2, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Magazine` (`AmmoScript.AmmoItemType`, `AmmoScript+AmmoItemType.Magazine`) — Field of type `AmmoScript.AmmoItemType`.
+  - [public static] `Round` (`AmmoScript.AmmoItemType`, `AmmoScript+AmmoItemType.Round`) — Field of type `AmmoScript.AmmoItemType`.
+- **Harmony-точки:** нет.
+
+### `AmputationMinigame` (`AmputationMinigame.cs`) [public]
+- **Роль:** Class (: `Minigame`); fields: 4, properties: 2, methods: 10.
+- **Поля:**
+  - [public] `bloodImage` (`UnityEngine.UI.Image`, `AmputationMinigame.bloodImage`) — Field of type `Image`.
+  - [public] `cutProgress` (`float`, `AmputationMinigame.cutProgress`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `cutSource` (`AudioSource`, `AmputationMinigame.cutSource`) — Field of type `AudioSource`.
+  - [non-public, reflection/Harmony only] `cutting` (`bool { get; }`, `AmputationMinigame.cutting`) — Property of type `bool`.
+  - [public] `limb` (`Limb`, `AmputationMinigame.limb`) — Field of type `Limb`.
+  - [public] `maxHandPos` (`float { get; }`, `AmputationMinigame.maxHandPos`) — Property of type `float`.
+- **Harmony-точки:**
+  - [public] `AmputationMinigame.#ctor(Limb)` -> `void` — Returns `void` (Limb limb).
+  - [public] `AmputationMinigame.GuideLocaleString()` -> `string` — Returns `string`.
+  - [public] `AmputationMinigame.HandRotOffset()` -> `float` — Returns `float`.
+  - [public] `AmputationMinigame.HandType()` -> `Minigame.HandSpriteType` — Returns `Minigame.HandSpriteType`.
+  - [public] `AmputationMinigame.NeedsItem()` -> `bool` — Returns `bool`.
+  - [public] `AmputationMinigame.PhysicsUpdate(float)` -> `void` — Returns `void` (float deltaTime).
+  - [public] `AmputationMinigame.Start()` -> `void` — Returns `void`.
+  - [public] `AmputationMinigame.Update(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+  - [non-public, reflection/Harmony only] `AmputationMinigame.get_cutting()` -> `bool` — Returns `bool`.
+  - [public] `AmputationMinigame.get_maxHandPos()` -> `float` — Returns `float`.
+- **Связи:** `Limb`, `Minigame`, `MinigameBase`, `PlayerCamera`
+
+### `AnimBody` (`AnimBody.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 3.
+- **Поля:**
+  - [public] `body` (`Body`, `AnimBody.body`) — Field of type `Body`.
+- **Harmony-точки:**
+  - [public] `AnimBody.#ctor()` -> `void` — Returns `void`.
+  - [public] `AnimBody.Footstep(int)` -> `void` — Returns `void` (int backFoot).
+  - [public] `AnimBody.FootstepForced(int)` -> `void` — Returns `void` (int backFoot).
+- **Связи:** `Body`
+
+### `Antidepressants` (`Antidepressants.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 3, properties: 0, methods: 4.
+- **Поля:**
+  - [public] `amount` (`float`, `Antidepressants.amount`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `body` (`Body`, `Antidepressants.body`) — Field of type `Body`.
+  - [public] `currentAmount` (`float`, `Antidepressants.currentAmount`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `Antidepressants.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Antidepressants.Awake()` -> `void` — Returns `void`.
+  - [public] `Antidepressants.TakeDose(float)` -> `void` — Returns `void` (float amt).
+  - [public] `Antidepressants.Update()` -> `void` — Returns `void`.
+- **Связи:** `Body`
+
+### `ArrowGuide` (`ArrowGuide.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `origPos` (`Vector3`, `ArrowGuide.origPos`) — Field of type `Vector3`.
+  - [non-public, reflection/Harmony only] `spriteRenderer` (`SpriteRenderer`, `ArrowGuide.spriteRenderer`) — Field of type `SpriteRenderer`.
+- **Harmony-точки:**
+  - [public] `ArrowGuide.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `ArrowGuide.Awake()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `ArrowGuide.Update()` -> `void` — Returns `void`.
+
+### `AttackInfo` (`AttackInfo.cs`) [public]
+- **Роль:** Class (: `object`); fields: 16, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `attackAnim` (`GameObject`, `AttackInfo.attackAnim`) — Field of type `GameObject`.
+  - [public] `attackCooldownMult` (`float`, `AttackInfo.attackCooldownMult`) — Field of type `float`.
+  - [public] `cooldown` (`float`, `AttackInfo.cooldown`) — Field of type `float`.
+  - [public] `damage` (`float`, `AttackInfo.damage`) — Field of type `float`.
+  - [public] `distance` (`float`, `AttackInfo.distance`) — Field of type `float`.
+  - [public] `doAttackAnim` (`bool`, `AttackInfo.doAttackAnim`) — Field of type `bool`.
+  - [public] `knockBack` (`float`, `AttackInfo.knockBack`) — Field of type `float`.
+  - [public] `metalMoreDamage` (`bool`, `AttackInfo.metalMoreDamage`) — Field of type `bool`.
+  - [public] `physicalSwing` (`bool`, `AttackInfo.physicalSwing`) — Field of type `bool`.
+  - [public] `piercing` (`bool`, `AttackInfo.piercing`) — Field of type `bool`.
+  - [public] `rotateAmount` (`float`, `AttackInfo.rotateAmount`) — Field of type `float`.
+  - [public] `staminaUse` (`float`, `AttackInfo.staminaUse`) — Field of type `float`.
+  - [public] `structuralDamage` (`float`, `AttackInfo.structuralDamage`) — Field of type `float`.
+  - [public] `swingSounds` (`string[]`, `AttackInfo.swingSounds`) — Field of type `string[]`.
+  - [public] `unarmed` (`bool`, `AttackInfo.unarmed`) — Field of type `bool`.
+  - [public] `volume` (`float`, `AttackInfo.volume`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `AttackInfo.#ctor()` -> `void` — Returns `void`.
+
+### `AutoPump` (`AutoPump.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 1, methods: 4.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `AutoPump.body`) — Property of type `Body`.
+  - [non-public, reflection/Harmony only] `coolDown` (`float`, `AutoPump.coolDown`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `item` (`Item`, `AutoPump.item`) — Field of type `Item`.
+  - [non-public, reflection/Harmony only] `wearCheckTime` (`float`, `AutoPump.wearCheckTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `worn` (`bool`, `AutoPump.worn`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `AutoPump.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AutoPump.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AutoPump.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `AutoPump.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `BatteryItem`, `Body`, `Item`, `PlayerCamera`, `Sound`
+
+### `BananaPlantSlip` (`BananaPlantSlip.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 0, properties: 0, methods: 2.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `BananaPlantSlip.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BananaPlantSlip.OnTriggerEnter2D(Collider2D)` -> `void` — Returns `void` (Collider2D collision).
+- **Связи:** `Body`, `Locale`, `Sound`, `Talker`
+
+### `BandageMinigame` (`BandageMinigame.cs`) [public]
+- **Роль:** Class (: `Minigame`); fields: 12, properties: 0, methods: 11.
+- **Поля:**
+  - [public] `OnUse` (`BandageMinigame.OnBandageUse`, `BandageMinigame.OnUse`) — Field of type `BandageMinigame.OnBandageUse`.
+  - [public] `bandageAngle` (`float`, `BandageMinigame.bandageAngle`) — Field of type `float`.
+  - [public] `bandageGrabReticle` (`Transform`, `BandageMinigame.bandageGrabReticle`) — Field of type `Transform`.
+  - [public] `bandageSprite` (`UnityEngine.UI.Image`, `BandageMinigame.bandageSprite`) — Field of type `Image`.
+  - [public] `bleedSprite` (`UnityEngine.UI.Image`, `BandageMinigame.bleedSprite`) — Field of type `Image`.
+  - [non-public, reflection/Harmony only] `color` (`Color`, `BandageMinigame.color`) — Field of type `Color`.
+  - [public] `didWrap` (`bool`, `BandageMinigame.didWrap`) — Field of type `bool`.
+  - [public] `holdingBandage` (`bool`, `BandageMinigame.holdingBandage`) — Field of type `bool`.
+  - [public] `lastActionAngle` (`int`, `BandageMinigame.lastActionAngle`) — Field of type `int`.
+  - [public] `limb` (`Limb`, `BandageMinigame.limb`) — Field of type `Limb`.
+  - [public] `roll` (`RectTransform`, `BandageMinigame.roll`) — Field of type `RectTransform`.
+  - [public] `sizeMultiplier` (`float`, `BandageMinigame.sizeMultiplier`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BandageMinigame.#ctor(BandageMinigame.OnBandageUse,Color,Limb)` -> `void` — Returns `void` (BandageMinigame.OnBandageUse use, Color clr, Limb limb).
+  - [non-public, reflection/Harmony only] `BandageMinigame.DoBandageAction()` -> `void` — Returns `void`.
+  - [public static] `BandageMinigame.GetAngleFromVector(Vector2)` -> `float` — Returns `float` (Vector2 dir).
+  - [public static] `BandageMinigame.GetVectorFromAngle(float)` -> `Vector2` — Returns `Vector2` (float angle).
+  - [public] `BandageMinigame.GuideLocaleString()` -> `string` — Returns `string`.
+  - [public] `BandageMinigame.HandRotOffset()` -> `float` — Returns `float`.
+  - [public] `BandageMinigame.HandType()` -> `Minigame.HandSpriteType` — Returns `Minigame.HandSpriteType`.
+  - [public] `BandageMinigame.NeedsItem()` -> `bool` — Returns `bool`.
+  - [public] `BandageMinigame.PhysicsUpdate(float)` -> `void` — Returns `void` (float deltaTime).
+  - [public] `BandageMinigame.Start()` -> `void` — Returns `void`.
+  - [public] `BandageMinigame.Update(List<UnityEngine.EventSystems.RaycastResult>)` -> `void` — Возвращает `void` (List<UnityEngine.EventSystems.RaycastResult> uiCasts).
+- **Связи:** `BandageMinigame+OnBandageUse`, `Limb`, `Minigame`, `MinigameBase`, `Sound`, `WoundView`
+
+### `BandageMinigame+OnBandageUse` (`BandageMinigame.cs`) [public]
+- **Роль:** Delegate (: `MulticastDelegate`); fields: 0, properties: 0, methods: 4.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `BandageMinigame+OnBandageUse.#ctor(object,IntPtr)` -> `void` — Returns `void` (object object, IntPtr method).
+  - [public] `BandageMinigame+OnBandageUse.BeginInvoke(float,AsyncCallback,object)` -> `IAsyncResult` — Returns `IAsyncResult` (float normalAngle, AsyncCallback callback, object object).
+  - [public] `BandageMinigame+OnBandageUse.EndInvoke(IAsyncResult)` -> `void` — Returns `void` (IAsyncResult result).
+  - [public] `BandageMinigame+OnBandageUse.Invoke(float)` -> `void` — Returns `void` (float normalAngle).
+
+### `BarbedFence` (`BarbedFence.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 3.
+- **Поля:**
+  - [public] `hitSprite` (`Sprite`, `BarbedFence.hitSprite`) — Field of type `Sprite`.
+  - [non-public, reflection/Harmony only] `soundPlayCooldown` (`float`, `BarbedFence.soundPlayCooldown`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BarbedFence.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BarbedFence.OnTriggerEnter2D(Collider2D)` -> `void` — Returns `void` (Collider2D collision).
+  - [non-public, reflection/Harmony only] `BarbedFence.Update()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Limb`, `Sound`
+
+### `BasicCourse` (`BasicCourse.cs`) [public]
+- **Роль:** Class (: `TutorialCourse`); fields: 0, properties: 0, methods: 5.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `BasicCourse.#ctor()` -> `void` — Returns `void`.
+  - [public] `BasicCourse.ForceItemAlive(Item)` -> `IEnumerator` — Returns `IEnumerator` (Item item).
+  - [public] `BasicCourse.GiveFoliage()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `BasicCourse.LocaleName()` -> `string` — Returns `string`.
+  - [public] `BasicCourse.Sequence()` -> `IEnumerator` — Returns `IEnumerator`.
+- **Связи:** `Item`, `TutorialCourse`
+
+### `BatteryInfo` (`BatteryInfo.cs`) [public]
+- **Роль:** Class (: `ItemInfo`); fields: 1, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `maxCharge` (`float`, `BatteryInfo.maxCharge`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BatteryInfo.#ctor()` -> `void` — Returns `void`.
+- **Связи:** `ItemInfo`
+
+### `BatteryItem` (`BatteryItem.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 7, properties: 2, methods: 10.
+- **Поля:**
+  - [public] `batteryType` (`string`, `BatteryItem.batteryType`) — Field of type `string`.
+  - [public] `batteryWasFavourited` (`bool`, `BatteryItem.batteryWasFavourited`) — Field of type `bool`.
+  - [public] `hasBattery` (`bool { get; }`, `BatteryItem.hasBattery`) — Property of type `bool`.
+  - [public] `hasCharge` (`bool { get; }`, `BatteryItem.hasCharge`) — Property of type `bool`.
+  - [public] `maxAllowedCharge` (`float`, `BatteryItem.maxAllowedCharge`) — Field of type `float`.
+  - [public] `maxCharge` (`float`, `BatteryItem.maxCharge`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `myItem` (`Item`, `BatteryItem.myItem`) — Field of type `Item`.
+  - [public] `notSpawnWithBattery` (`bool`, `BatteryItem.notSpawnWithBattery`) — Field of type `bool`.
+  - [public] `preset` (`BatteryItem.BatteryPreset`, `BatteryItem.preset`) — Field of type `BatteryItem.BatteryPreset`.
+- **Harmony-точки:**
+  - [public] `BatteryItem.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BatteryItem.Awake()` -> `void` — Returns `void`.
+  - [public] `BatteryItem.DrainCharge(float)` -> `void` — Returns `void` (float change).
+  - [public] `BatteryItem.GetBatteryInfo()` -> `string` — Returns `string`.
+  - [public] `BatteryItem.GetCharge()` -> `float` — Returns `float`.
+  - [public] `BatteryItem.LoadBattery(Item)` -> `void` — Returns `void` (Item battery).
+  - [public] `BatteryItem.UnloadBattery(bool)` -> `void` — Returns `void` (bool skipSpawn).
+  - [public] `BatteryItem.Update()` -> `void` — Returns `void`.
+  - [public] `BatteryItem.get_hasBattery()` -> `bool` — Returns `bool`.
+  - [public] `BatteryItem.get_hasCharge()` -> `bool` — Returns `bool`.
+- **Связи:** `Body`, `Item`, `Locale`, `PlayerCamera`, `Sound`
+
+### `BatteryItem+BatteryPreset` (`BatteryItem.cs`) [public]
+- **Роль:** Enum; fields: 3, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Large` (`BatteryItem.BatteryPreset`, `BatteryItem+BatteryPreset.Large`) — Field of type `BatteryItem.BatteryPreset`.
+  - [public static] `Medium` (`BatteryItem.BatteryPreset`, `BatteryItem+BatteryPreset.Medium`) — Field of type `BatteryItem.BatteryPreset`.
+  - [public static] `Small` (`BatteryItem.BatteryPreset`, `BatteryItem+BatteryPreset.Small`) — Field of type `BatteryItem.BatteryPreset`.
+- **Harmony-точки:** нет.
+
+### `BatteryRecharger` (`BatteryRecharger.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 2, methods: 7.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `firstAvailable` (`int { get; }`, `BatteryRecharger.firstAvailable`) — Property of type `int`.
+  - [non-public, reflection/Harmony only] `firstTime` (`bool`, `BatteryRecharger.firstTime`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `isFull` (`bool { get; }`, `BatteryRecharger.isFull`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `items` (`Item[]`, `BatteryRecharger.items`) — Field of type `Item[]`.
+  - [non-public, reflection/Harmony only] `joints` (`FixedJoint2D[]`, `BatteryRecharger.joints`) — Field of type `FixedJoint2D[]`.
+  - [public] `targets` (`Transform[]`, `BatteryRecharger.targets`) — Field of type `Transform[]`.
+- **Harmony-точки:**
+  - [public] `BatteryRecharger.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BatteryRecharger.OnDestroy()` -> `void` — Returns `void`.
+  - [public] `BatteryRecharger.OnUse()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BatteryRecharger.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BatteryRecharger.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BatteryRecharger.get_firstAvailable()` -> `int` — Returns `int`.
+  - [non-public, reflection/Harmony only] `BatteryRecharger.get_isFull()` -> `bool` — Returns `bool`.
+- **Связи:** `BatteryItem`, `Body`, `Item`, `Locale`, `PlayerCamera`, `Sound`, `Talker`, `Utils`
+
+### `BearTrap` (`BearTrap.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 5, properties: 0, methods: 5.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `activated` (`bool`, `BearTrap.activated`) — Field of type `bool`.
+  - [public] `caughtLimb` (`Limb`, `BearTrap.caughtLimb`) — Field of type `Limb`.
+  - [public] `closeSprite` (`Sprite`, `BearTrap.closeSprite`) — Field of type `Sprite`.
+  - [non-public, reflection/Harmony only] `origPos` (`Vector2`, `BearTrap.origPos`) — Field of type `Vector2`.
+  - [non-public, reflection/Harmony only] `origSprite` (`Sprite`, `BearTrap.origSprite`) — Field of type `Sprite`.
+- **Harmony-точки:**
+  - [public] `BearTrap.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BearTrap.OnDestroy()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BearTrap.OnTriggerEnter2D(Collider2D)` -> `void` — Returns `void` (Collider2D other).
+  - [non-public, reflection/Harmony only] `BearTrap.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BearTrap.Update()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Limb`, `PlayerCamera`, `Shaker`, `Sound`
+
+### `BeautifulModifier` (`BeautifulModifier.cs`) [public]
+- **Роль:** Class (: `LayerModifier`); fields: 0, properties: 0, methods: 3.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `BeautifulModifier.#ctor(int)` -> `void` — Returns `void` (int index).
+  - [public] `BeautifulModifier.Disable(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+  - [public] `BeautifulModifier.Initialize(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+- **Связи:** `LayerModifier`, `PlayerCamera`, `WorldGeneration`
+
+### `BioTerminalScript` (`BioTerminalScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `building` (`BuildingEntity`, `BioTerminalScript.building`) — Field of type `BuildingEntity`.
+- **Harmony-точки:**
+  - [public] `BioTerminalScript.#ctor()` -> `void` — Returns `void`.
+  - [public] `BioTerminalScript.OnUse()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BioTerminalScript.Start()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `BuildingEntity`, `PlayerCamera`, `Sound`, `WaterContainerItem`
+
+### `BleedParticle` (`BleedParticle.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 9, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `every` (`int`, `BleedParticle.every`) — Field of type `int`.
+  - [public] `forceOn` (`bool`, `BleedParticle.forceOn`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `groundBleed` (`GameObject`, `BleedParticle.groundBleed`) — Field of type `GameObject`.
+  - [public] `isHuman` (`bool`, `BleedParticle.isHuman`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `part` (`ParticleSystem`, `BleedParticle.part`) — Field of type `ParticleSystem`.
+  - [non-public, reflection/Harmony only] `particles` (`ParticleSystem.Particle[]`, `BleedParticle.particles`) — Field of type `ParticleSystem.Particle[]`.
+  - [non-public, reflection/Harmony only] `spawned` (`byte`, `BleedParticle.spawned`) — Field of type `byte`.
+  - [public] `vomit` (`bool`, `BleedParticle.vomit`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `wallBleed` (`GameObject`, `BleedParticle.wallBleed`) — Field of type `GameObject`.
+- **Harmony-точки:**
+  - [public] `BleedParticle.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BleedParticle.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BleedParticle.Update()` -> `void` — Returns `void`.
+- **Связи:** `Sound`, `WorldGeneration`
+
+### `BlockDamage` (`BlockDamage.cs`) [public]
+- **Роль:** Class (: `object`); fields: 3, properties: 0, methods: 3.
+- **Поля:**
+  - [public] `damage` (`float`, `BlockDamage.damage`) — Field of type `float`.
+  - [public] `pos` (`Vector2Int`, `BlockDamage.pos`) — Field of type `Vector2Int`.
+  - [non-public, reflection/Harmony only] `spr` (`SpriteRenderer`, `BlockDamage.spr`) — Field of type `SpriteRenderer`.
+- **Harmony-точки:**
+  - [public] `BlockDamage.#ctor()` -> `void` — Returns `void`.
+  - [public] `BlockDamage.DestroySprite()` -> `void` — Returns `void`.
+  - [public] `BlockDamage.UpdateSprite()` -> `void` — Returns `void`.
+- **Связи:** `WorldGeneration`
+
+### `BlockInfo` (`BlockInfo.cs`) [public]
+- **Роль:** Class (: `object`); fields: 10, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `health` (`float`, `BlockInfo.health`) — Field of type `float`.
+  - [public] `hitsound` (`string`, `BlockInfo.hitsound`) — Field of type `string`.
+  - [public] `hot` (`bool`, `BlockInfo.hot`) — Field of type `bool`.
+  - [public] `metallic` (`bool`, `BlockInfo.metallic`) — Field of type `bool`.
+  - [public] `name` (`string`, `BlockInfo.name`) — Field of type `string`.
+  - [public] `noVariation` (`bool`, `BlockInfo.noVariation`) — Field of type `bool`.
+  - [public] `sleep` (`Body.SleepQuality`, `BlockInfo.sleep`) — Field of type `Body.SleepQuality`.
+  - [public] `slippery` (`bool`, `BlockInfo.slippery`) — Field of type `bool`.
+  - [public] `stepsound` (`string`, `BlockInfo.stepsound`) — Field of type `string`.
+  - [public] `toxicity` (`float`, `BlockInfo.toxicity`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BlockInfo.#ctor()` -> `void` — Returns `void`.
+
+### `BloodSuckerScript` (`BloodSuckerScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 10, properties: 0, methods: 5.
+- **Поля:**
+  - [non-public static, reflection/Harmony only] `baseWidth` (`float`, `BloodSuckerScript.baseWidth`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `limb` (`Limb`, `BloodSuckerScript.limb`) — Field of type `Limb`.
+  - [non-public, reflection/Harmony only] `line` (`LineRenderer`, `BloodSuckerScript.line`) — Field of type `LineRenderer`.
+  - [non-public, reflection/Harmony only] `linePos` (`Vector2`, `BloodSuckerScript.linePos`) — Field of type `Vector2`.
+  - [non-public static, reflection/Harmony only] `maxRadius` (`float`, `BloodSuckerScript.maxRadius`) — Field of type `float`.
+  - [public] `pulseStrength` (`float`, `BloodSuckerScript.pulseStrength`) — Field of type `float`.
+  - [public] `segments` (`int`, `BloodSuckerScript.segments`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `suckTime` (`float`, `BloodSuckerScript.suckTime`) — Field of type `float`.
+  - [public] `waveFrequency` (`float`, `BloodSuckerScript.waveFrequency`) — Field of type `float`.
+  - [public] `waveSpeed` (`float`, `BloodSuckerScript.waveSpeed`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BloodSuckerScript.#ctor()` -> `void` — Returns `void`.
+  - [public] `BloodSuckerScript.BeginSucc(Limb)` -> `void` — Returns `void` (Limb lm).
+  - [non-public, reflection/Harmony only] `BloodSuckerScript.OnTriggerEnter2D(Collider2D)` -> `void` — Returns `void` (Collider2D collision).
+  - [non-public, reflection/Harmony only] `BloodSuckerScript.OnWillRenderObject()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BloodSuckerScript.Start()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Limb`, `Utils`
+
+### `BlueHeart` (`BlueHeart.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 11, properties: 3, methods: 9.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `BlueHeart.body`) — Property of type `Body`.
+  - [non-public, reflection/Harmony only] `cam` (`PlayerCamera { get; }`, `BlueHeart.cam`) — Property of type `PlayerCamera`.
+  - [non-public, reflection/Harmony only] `canStartCutscene` (`bool { get; }`, `BlueHeart.canStartCutscene`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `cutsceneStarted` (`bool`, `BlueHeart.cutsceneStarted`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `didDepthWarn` (`bool`, `BlueHeart.didDepthWarn`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `didTrapRemoval` (`bool`, `BlueHeart.didTrapRemoval`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `light` (`UnityEngine.Rendering.Universal.Light2D`, `BlueHeart.light`) — Field of type `Light2D`.
+  - [public static] `main` (`BlueHeart`, `BlueHeart.main`) — Field of type `BlueHeart`.
+  - [public] `mat` (`Material`, `BlueHeart.mat`) — Field of type `Material`.
+  - [non-public, reflection/Harmony only] `origPos` (`Vector2`, `BlueHeart.origPos`) — Field of type `Vector2`.
+  - [non-public, reflection/Harmony only] `pulseSpeedAdd` (`float`, `BlueHeart.pulseSpeedAdd`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `pulseTime` (`float`, `BlueHeart.pulseTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `timeSincePulsed` (`float`, `BlueHeart.timeSincePulsed`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `wasClose` (`bool`, `BlueHeart.wasClose`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `BlueHeart.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BlueHeart.Awake()` -> `void` — Returns `void`.
+  - [public] `BlueHeart.Cutscene()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `BlueHeart.Pulse()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BlueHeart.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BlueHeart.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BlueHeart.get_body()` -> `Body` — Returns `Body`.
+  - [non-public, reflection/Harmony only] `BlueHeart.get_cam()` -> `PlayerCamera` — Returns `PlayerCamera`.
+  - [non-public, reflection/Harmony only] `BlueHeart.get_canStartCutscene()` -> `bool` — Returns `bool`.
+- **Связи:** `Body`, `Locale`, `MusicManager`, `PlayerCamera`, `Sound`, `Talker`, `Utils`, `WorldGeneration`
+
+### `BlueprintScript` (`BlueprintScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `recipeIndex` (`int`, `BlueprintScript.recipeIndex`) — Field of type `int`.
+- **Harmony-точки:**
+  - [public] `BlueprintScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BlueprintScript.Awake()` -> `void` — Returns `void`.
+- **Связи:** `Recipes`
+
+### `Body` (`Body.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 226, properties: 37, methods: 163.
+- **Поля:**
+  - [public] `BaseHungerRate` (`float { get; }`, `Body.BaseHungerRate`) — Property of type `float`.
+  - [public] `aboveMedicalCutoff` (`bool { get; }`, `Body.aboveMedicalCutoff`) — Property of type `bool`.
+  - [public] `accelRot` (`float`, `Body.accelRot`) — Field of type `float`.
+  - [public] `actualJumpSpeed` (`float { get; }`, `Body.actualJumpSpeed`) — Property of type `float`.
+  - [public] `actualMaxSpeed` (`float { get; }`, `Body.actualMaxSpeed`) — Property of type `float`.
+  - [public] `actualMoveForce` (`float { get; }`, `Body.actualMoveForce`) — Property of type `float`.
+  - [public] `actualStaminaStrength` (`float { get; }`, `Body.actualStaminaStrength`) — Property of type `float`.
+  - [public] `actualWallSlideSlowdown` (`float { get; }`, `Body.actualWallSlideSlowdown`) — Property of type `float`.
+  - [public] `adrenaline` (`float`, `Body.adrenaline`) — Field of type `float`.
+  - [public] `alive` (`bool { get; }`, `Body.alive`) — Property of type `bool`.
+  - [public] `allowUseItem` (`bool { get; }`, `Body.allowUseItem`) — Property of type `bool`.
+  - [public] `antibioticImmunityTime` (`float`, `Body.antibioticImmunityTime`) — Field of type `float`.
+  - [public] `antidepressantHappiness` (`float`, `Body.antidepressantHappiness`) — Field of type `float`.
+  - [public] `armOffset` (`float`, `Body.armOffset`) — Field of type `float`.
+  - [public] `armsAnimator` (`Animator`, `Body.armsAnimator`) — Field of type `Animator`.
+  - [public] `attackCooldown` (`float`, `Body.attackCooldown`) — Field of type `float`.
+  - [public] `attackRot` (`float`, `Body.attackRot`) — Field of type `float`.
+  - [public] `averagePain` (`float`, `Body.averagePain`) — Field of type `float`.
+  - [public] `badSleepAmount` (`float`, `Body.badSleepAmount`) — Field of type `float`.
+  - [public] `barotrauma` (`float`, `Body.barotrauma`) — Field of type `float`.
+  - [public] `baseLimb` (`Limb`, `Body.baseLimb`) — Field of type `Limb`.
+  - [non-public, reflection/Harmony only] `baseMass` (`float`, `Body.baseMass`) — Field of type `float`.
+  - [public] `baseTemperatureLerpRate` (`float { get; }`, `Body.baseTemperatureLerpRate`) — Property of type `float`.
+  - [public] `bleedClottingSpeed` (`float { get; set; }`, `Body.bleedClottingSpeed`) — Property of type `float`.
+  - [public] `bleedingSpeedMultiplier` (`float { get; set; }`, `Body.bleedingSpeedMultiplier`) — Property of type `float`.
+  - [public] `bloodOxygen` (`float`, `Body.bloodOxygen`) — Field of type `float`.
+  - [public] `bloodPressure` (`float`, `Body.bloodPressure`) — Field of type `float`.
+  - [public] `bloodPressureChangeFromMedicine` (`float`, `Body.bloodPressureChangeFromMedicine`) — Field of type `float`.
+  - [public] `bloodPressureReadout` (`string`, `Body.bloodPressureReadout`) — Field of type `string`.
+  - [public] `bloodRegenSpeed` (`float { get; }`, `Body.bloodRegenSpeed`) — Property of type `float`.
+  - [public] `bloodScale` (`float`, `Body.bloodScale`) — Field of type `float`.
+  - [public] `bloodVesselSize` (`float`, `Body.bloodVesselSize`) — Field of type `float`.
+  - [public] `bloodViscosity` (`float`, `Body.bloodViscosity`) — Field of type `float`.
+  - [public] `bloodVolume` (`float`, `Body.bloodVolume`) — Field of type `float`.
+  - [public] `bloodVolumePercentage` (`float { get; }`, `Body.bloodVolumePercentage`) — Property of type `float`.
+  - [public] `bodyAffect` (`LiquidAffect`, `Body.bodyAffect`) — Field of type `LiquidAffect`.
+  - [public] `bodyAnimationSpeedAdd` (`float`, `Body.bodyAnimationSpeedAdd`) — Field of type `float`.
+  - [public] `bodyAnimator` (`Animator`, `Body.bodyAnimator`) — Field of type `Animator`.
+  - [non-public, reflection/Harmony only] `bodyLerpFromRagdoll` (`bool`, `Body.bodyLerpFromRagdoll`) — Field of type `bool`.
+  - [public] `bonusLimbProtection` (`float`, `Body.bonusLimbProtection`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `bonusMovement` (`float`, `Body.bonusMovement`) — Field of type `float`.
+  - [public] `bonusRot` (`float`, `Body.bonusRot`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `bonusStrength` (`float`, `Body.bonusStrength`) — Field of type `float`.
+  - [public] `bothEyesGone` (`bool`, `Body.bothEyesGone`) — Field of type `bool`.
+  - [public] `bothHandsUnusable` (`bool { get; }`, `Body.bothHandsUnusable`) — Property of type `bool`.
+  - [public] `brainDying` (`bool { get; }`, `Body.brainDying`) — Property of type `bool`.
+  - [public] `brainGrowSickness` (`float`, `Body.brainGrowSickness`) — Field of type `float`.
+  - [public] `brainHealth` (`float`, `Body.brainHealth`) — Field of type `float`.
+  - [public] `brainShakeIntensity` (`float`, `Body.brainShakeIntensity`) — Field of type `float`.
+  - [public] `breathing` (`bool`, `Body.breathing`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `burpTimer` (`float`, `Body.burpTimer`) — Field of type `float`.
+  - [public] `caffeinated` (`float`, `Body.caffeinated`) — Field of type `float`.
+  - [public] `canPlaceBlock` (`bool { get; }`, `Body.canPlaceBlock`) — Property of type `bool`.
+  - [public] `canRead` (`bool { get; }`, `Body.canRead`) — Property of type `bool`.
+  - [public] `canSweat` (`bool`, `Body.canSweat`) — Field of type `bool`.
+  - [public] `canTakeNap` (`bool { get; }`, `Body.canTakeNap`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `canWalljumpLeft` (`bool { get; }`, `Body.canWalljumpLeft`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `canWalljumpRight` (`bool { get; }`, `Body.canWalljumpRight`) — Property of type `bool`.
+  - [public] `cargo` (`GameObject`, `Body.cargo`) — Field of type `GameObject`.
+  - [public static] `censorMood` (`bool`, `Body.censorMood`) — Field of type `bool`.
+  - [public static] `censorPain` (`bool`, `Body.censorPain`) — Field of type `bool`.
+  - [public] `charType` (`int`, `Body.charType`) — Field of type `int`.
+  - [public] `clawDamageCurve` (`AnimationCurve`, `Body.clawDamageCurve`) — Field of type `AnimationCurve`.
+  - [public] `clawGrowthRate` (`float { get; }`, `Body.clawGrowthRate`) — Property of type `float`.
+  - [public] `clawHealth` (`float`, `Body.clawHealth`) — Field of type `float`.
+  - [public] `clawRegrowTime` (`float`, `Body.clawRegrowTime`) — Field of type `float`.
+  - [public] `climbVelocity` (`float`, `Body.climbVelocity`) — Field of type `float`.
+  - [public] `climbableProgress` (`float`, `Body.climbableProgress`) — Field of type `float`.
+  - [public] `clothingTemperature` (`float`, `Body.clothingTemperature`) — Field of type `float`.
+  - [public] `col` (`BoxCollider2D`, `Body.col`) — Field of type `BoxCollider2D`.
+  - [public] `conscious` (`bool { get; }`, `Body.conscious`) — Property of type `bool`.
+  - [public] `consciousness` (`float`, `Body.consciousness`) — Field of type `float`.
+  - [public static] `consciousnessFallRate` (`float`, `Body.consciousnessFallRate`) — Field of type `float`.
+  - [public static] `consciousnessRiseRate` (`float`, `Body.consciousnessRiseRate`) — Field of type `float`.
+  - [public] `corpsesSeen` (`int`, `Body.corpsesSeen`) — Field of type `int`.
+  - [non-public, reflection/Harmony only] `crawlTime` (`float`, `Body.crawlTime`) — Field of type `float`.
+  - [public] `crouchAmount` (`float`, `Body.crouchAmount`) — Field of type `float`.
+  - [public] `crouching` (`bool`, `Body.crouching`) — Field of type `bool`.
+  - [public] `curAdrenaline` (`float`, `Body.curAdrenaline`) — Field of type `float`.
+  - [public] `curImmunityMult` (`float`, `Body.curImmunityMult`) — Field of type `float`.
+  - [public] `curSleep` (`Body.SleepQuality`, `Body.curSleep`) — Field of type `Body.SleepQuality`.
+  - [public] `currentClimbable` (`Climbable`, `Body.currentClimbable`) — Field of type `Climbable`.
+  - [non-public, reflection/Harmony only] `currentLimbCollisionMode` (`CollisionDetectionMode2D`, `Body.currentLimbCollisionMode`) — Field of type `CollisionDetectionMode2D`.
+  - [public] `currentTemperatureMovementMult` (`float { get; set; }`, `Body.currentTemperatureMovementMult`) — Property of type `float`.
+  - [public] `currentWeightMovementMult` (`float { get; set; }`, `Body.currentWeightMovementMult`) — Property of type `float`.
+  - [public] `defibShockedFrames` (`int`, `Body.defibShockedFrames`) — Field of type `int`.
+  - [public] `depressionChanceCurve` (`AnimationCurve`, `Body.depressionChanceCurve`) — Field of type `AnimationCurve`.
+  - [public] `desensitizedMult` (`float`, `Body.desensitizedMult`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `didThump` (`bool`, `Body.didThump`) — Field of type `bool`.
+  - [public] `dirtReduceTime` (`float`, `Body.dirtReduceTime`) — Field of type `float`.
+  - [public] `dirtyness` (`float`, `Body.dirtyness`) — Field of type `float`.
+  - [public] `disfigured` (`bool`, `Body.disfigured`) — Field of type `bool`.
+  - [public] `dogShakeIntensity` (`float`, `Body.dogShakeIntensity`) — Field of type `float`.
+  - [public] `eatTime` (`float`, `Body.eatTime`) — Field of type `float`.
+  - [public] `endedJump` (`bool`, `Body.endedJump`) — Field of type `bool`.
+  - [public] `energy` (`float`, `Body.energy`) — Field of type `float`.
+  - [public] `exercising` (`bool { get; set; }`, `Body.exercising`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `extraCrouchSmooth` (`float`, `Body.extraCrouchSmooth`) — Field of type `float`.
+  - [public] `eyeCloseTime` (`float`, `Body.eyeCloseTime`) — Field of type `float`.
+  - [public] `eyeGone` (`bool`, `Body.eyeGone`) — Field of type `bool`.
+  - [public] `eyePanicTime` (`float`, `Body.eyePanicTime`) — Field of type `float`.
+  - [public] `eyeScareTime` (`float`, `Body.eyeScareTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `fallScreamCooldown` (`float`, `Body.fallScreamCooldown`) — Field of type `float`.
+  - [public] `fallShakeCooldown` (`float`, `Body.fallShakeCooldown`) — Field of type `float`.
+  - [public] `fibrillationForced` (`bool`, `Body.fibrillationForced`) — Field of type `bool`.
+  - [public] `fibrillationProgress` (`float`, `Body.fibrillationProgress`) — Field of type `float`.
+  - [public] `fibrillationRising` (`bool { get; }`, `Body.fibrillationRising`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `firstWallJump` (`bool`, `Body.firstWallJump`) — Field of type `bool`.
+  - [public] `focusedLevel` (`float`, `Body.focusedLevel`) — Field of type `float`.
+  - [public] `foodMovementCurve` (`AnimationCurve`, `Body.foodMovementCurve`) — Field of type `AnimationCurve`.
+  - [public] `forceNoMovement` (`bool`, `Body.forceNoMovement`) — Field of type `bool`.
+  - [public] `forceWalk` (`bool`, `Body.forceWalk`) — Field of type `bool`.
+  - [public] `forcedSleepQuality` (`Body.SleepQuality?`, `Body.forcedSleepQuality`) — Field of type `Body.SleepQuality?`.
+  - [public] `furColors` (`Gradient`, `Body.furColors`) — Field of type `Gradient`.
+  - [public] `goodSleepTime` (`float`, `Body.goodSleepTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `groundNormalDir` (`Vector2`, `Body.groundNormalDir`) — Field of type `Vector2`.
+  - [public] `grounded` (`bool`, `Body.grounded`) — Field of type `bool`.
+  - [public] `halfMinuteCheckTime` (`float`, `Body.halfMinuteCheckTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `halfSecondCheckTime` (`float`, `Body.halfSecondCheckTime`) — Field of type `float`.
+  - [public] `handSlot` (`int`, `Body.handSlot`) — Field of type `int`.
+  - [public] `happiness` (`float`, `Body.happiness`) — Field of type `float`.
+  - [public] `harmer` (`SelfHarmer`, `Body.harmer`) — Field of type `SelfHarmer`.
+  - [public] `hasCargo` (`bool`, `Body.hasCargo`) — Field of type `bool`.
+  - [public] `hasFur` (`bool`, `Body.hasFur`) — Field of type `bool`.
+  - [public] `hasGills` (`bool`, `Body.hasGills`) — Field of type `bool`.
+  - [public] `hasLegs` (`bool`, `Body.hasLegs`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `hasLooseScrews` (`bool`, `Body.hasLooseScrews`) — Field of type `bool`.
+  - [public] `hasPulmonaryEmbolism` (`bool`, `Body.hasPulmonaryEmbolism`) — Field of type `bool`.
+  - [public] `hasScubaGear` (`bool`, `Body.hasScubaGear`) — Field of type `bool`.
+  - [public] `hearingLoss` (`float`, `Body.hearingLoss`) — Field of type `float`.
+  - [public] `heartCurveArrythmia` (`AnimationCurve`, `Body.heartCurveArrythmia`) — Field of type `AnimationCurve`.
+  - [public] `heartCurveNormal` (`AnimationCurve`, `Body.heartCurveNormal`) — Field of type `AnimationCurve`.
+  - [public] `heartProg` (`float`, `Body.heartProg`) — Field of type `float`.
+  - [public] `heartRate` (`float`, `Body.heartRate`) — Field of type `float`.
+  - [public] `heartRatePressureOffset` (`float`, `Body.heartRatePressureOffset`) — Field of type `float`.
+  - [public] `heightMultiplier` (`float`, `Body.heightMultiplier`) — Field of type `float`.
+  - [public] `hemothorax` (`float`, `Body.hemothorax`) — Field of type `float`.
+  - [public] `horrifiedLevel` (`float`, `Body.horrifiedLevel`) — Field of type `float`.
+  - [public] `hunger` (`float`, `Body.hunger`) — Field of type `float`.
+  - [public] `hungerLimbHeal` (`AnimationCurve`, `Body.hungerLimbHeal`) — Field of type `AnimationCurve`.
+  - [public] `hungerLimbHealCurrent` (`float { get; set; }`, `Body.hungerLimbHealCurrent`) — Property of type `float`.
+  - [public] `idleClip` (`AnimationClip`, `Body.idleClip`) — Field of type `AnimationClip`.
+  - [public] `idleTime` (`float`, `Body.idleTime`) — Field of type `float`.
+  - [public] `immunity` (`float`, `Body.immunity`) — Field of type `float`.
+  - [public] `immunityInfectionSpeed` (`AnimationCurve`, `Body.immunityInfectionSpeed`) — Field of type `AnimationCurve`.
+  - [public] `impactLarge` (`AudioClip[]`, `Body.impactLarge`) — Field of type `AudioClip[]`.
+  - [public] `impactMedium` (`AudioClip[]`, `Body.impactMedium`) — Field of type `AudioClip[]`.
+  - [public] `impactSmall` (`AudioClip[]`, `Body.impactSmall`) — Field of type `AudioClip[]`.
+  - [public] `inCardiacArrest` (`bool { get; }`, `Body.inCardiacArrest`) — Property of type `bool`.
+  - [public] `inWater` (`bool`, `Body.inWater`) — Field of type `bool`.
+  - [public] `infectionChanceMultiplier` (`float`, `Body.infectionChanceMultiplier`) — Field of type `float`.
+  - [public static] `interactionRange` (`float`, `Body.interactionRange`) — Field of type `float`.
+  - [public] `internalBleeding` (`float`, `Body.internalBleeding`) — Field of type `float`.
+  - [public] `isCriticallyDying` (`bool { get; }`, `Body.isCriticallyDying`) — Property of type `bool`.
+  - [public] `isDying` (`bool { get; }`, `Body.isDying`) — Property of type `bool`.
+  - [public] `isRight` (`bool`, `Body.isRight`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `jumpCooldown` (`float`, `Body.jumpCooldown`) — Field of type `float`.
+  - [public] `jumpSpeed` (`float`, `Body.jumpSpeed`) — Field of type `float`.
+  - [public] `lastHappiness` (`float[]`, `Body.lastHappiness`) — Field of type `float[]`.
+  - [non-public, reflection/Harmony only] `lastHeadAngle` (`float`, `Body.lastHeadAngle`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `lastJumpedOnRightWall` (`bool`, `Body.lastJumpedOnRightWall`) — Field of type `bool`.
+  - [public] `lastLastChanceHappiness` (`AnimationCurve`, `Body.lastLastChanceHappiness`) — Field of type `AnimationCurve`.
+  - [non-public, reflection/Harmony only] `lastLiquidColor` (`Color`, `Body.lastLiquidColor`) — Field of type `Color`.
+  - [public] `lastStandTime` (`float`, `Body.lastStandTime`) — Field of type `float`.
+  - [public] `lastTimeStepVelocity` (`Vector2`, `Body.lastTimeStepVelocity`) — Field of type `Vector2`.
+  - [public] `layerModifierHappiness` (`float`, `Body.layerModifierHappiness`) — Field of type `float`.
+  - [public] `legLimbs` (`Limb[]`, `Body.legLimbs`) — Field of type `Limb[]`.
+  - [public] `legSpeedMult` (`float { get; }`, `Body.legSpeedMult`) — Property of type `float`.
+  - [public] `limbBloodUpdateTimer` (`float`, `Body.limbBloodUpdateTimer`) — Field of type `float`.
+  - [public] `limbs` (`Limb[]`, `Body.limbs`) — Field of type `Limb[]`.
+  - [public] `limpAnimatorSpeed` (`float`, `Body.limpAnimatorSpeed`) — Field of type `float`.
+  - [public] `liquidDrinkTime` (`float`, `Body.liquidDrinkTime`) — Field of type `float`.
+  - [public] `liquidRagdollBar` (`float`, `Body.liquidRagdollBar`) — Field of type `float`.
+  - [public] `liquidSlipTime` (`float`, `Body.liquidSlipTime`) — Field of type `float`.
+  - [public] `maxEncumberance` (`float`, `Body.maxEncumberance`) — Field of type `float`.
+  - [public] `maxSpeed` (`float`, `Body.maxSpeed`) — Field of type `float`.
+  - [public] `mindWipe` (`MindwipeScript`, `Body.mindWipe`) — Field of type `MindwipeScript`.
+  - [public] `minuteCheckTime` (`float`, `Body.minuteCheckTime`) — Field of type `float`.
+  - [public] `miscShakeIntensity` (`float`, `Body.miscShakeIntensity`) — Field of type `float`.
+  - [public] `moveDir` (`Vector2`, `Body.moveDir`) — Field of type `Vector2`.
+  - [public] `moveForce` (`float`, `Body.moveForce`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `movingAllowed` (`bool`, `Body.movingAllowed`) — Field of type `bool`.
+  - [public] `onHardStimulants` (`bool`, `Body.onHardStimulants`) — Field of type `bool`.
+  - [public] `opiateHappiness` (`float`, `Body.opiateHappiness`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `origColSize` (`Vector2`, `Body.origColSize`) — Field of type `Vector2`.
+  - [public] `overEncumberance` (`float`, `Body.overEncumberance`) — Field of type `float`.
+  - [public] `overdoseIndex` (`int`, `Body.overdoseIndex`) — Field of type `int`.
+  - [public] `overrideLookPos` (`Vector2`, `Body.overrideLookPos`) — Field of type `Vector2`.
+  - [public] `overrideLookTime` (`float`, `Body.overrideLookTime`) — Field of type `float`.
+  - [public] `painShock` (`float`, `Body.painShock`) — Field of type `float`.
+  - [public] `peekingBehind` (`bool { get; }`, `Body.peekingBehind`) — Property of type `bool`.
+  - [public] `radGlow` (`UnityEngine.Rendering.Universal.Light2D`, `Body.radGlow`) — Field of type `Light2D`.
+  - [public] `radiationSickness` (`float`, `Body.radiationSickness`) — Field of type `float`.
+  - [public] `randomFibrillationVariation` (`float`, `Body.randomFibrillationVariation`) — Field of type `float`.
+  - [public] `rb` (`Rigidbody2D`, `Body.rb`) — Field of type `Rigidbody2D`.
+  - [public] `respiratoryRate` (`float`, `Body.respiratoryRate`) — Field of type `float`.
+  - [public] `respiratoryRateReadout` (`string { get; set; }`, `Body.respiratoryRateReadout`) — Property of type `string`.
+  - [public] `reversedControls` (`bool`, `Body.reversedControls`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `scaldSoundCooldown` (`float`, `Body.scaldSoundCooldown`) — Field of type `float`.
+  - [public] `screwsSource` (`AudioSource`, `Body.screwsSource`) — Field of type `AudioSource`.
+  - [non-public, reflection/Harmony only] `secondCheckTime` (`float`, `Body.secondCheckTime`) — Field of type `float`.
+  - [public] `septicShock` (`float`, `Body.septicShock`) — Field of type `float`.
+  - [public] `shock` (`float`, `Body.shock`) — Field of type `float`.
+  - [public] `shouldCheckHealthPanel` (`bool { get; }`, `Body.shouldCheckHealthPanel`) — Property of type `bool`.
+  - [public] `sicknessAmount` (`float`, `Body.sicknessAmount`) — Field of type `float`.
+  - [public] `skills` (`Skills`, `Body.skills`) — Field of type `Skills`.
+  - [public] `sleepCycleSpeed` (`float`, `Body.sleepCycleSpeed`) — Field of type `float`.
+  - [public] `sleeping` (`bool`, `Body.sleeping`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `slideSource` (`AudioSource`, `Body.slideSource`) — Field of type `AudioSource`.
+  - [non-public, reflection/Harmony only] `slidingLeft` (`bool`, `Body.slidingLeft`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `slidingRight` (`bool`, `Body.slidingRight`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `slippery` (`bool`, `Body.slippery`) — Field of type `bool`.
+  - [public] `slots` (`InventorySlot[]`, `Body.slots`) — Field of type `InventorySlot[]`.
+  - [public] `slowdownAmount` (`float`, `Body.slowdownAmount`) — Field of type `float`.
+  - [public] `snowAmount` (`float`, `Body.snowAmount`) — Field of type `float`.
+  - [public] `soundCooldown` (`float`, `Body.soundCooldown`) — Field of type `float`.
+  - [public] `specialCrying` (`bool`, `Body.specialCrying`) — Field of type `bool`.
+  - [public] `stamina` (`float`, `Body.stamina`) — Field of type `float`.
+  - [public] `staminaGainMultiplier` (`float`, `Body.staminaGainMultiplier`) — Field of type `float`.
+  - [public] `staminaStrength` (`AnimationCurve`, `Body.staminaStrength`) — Field of type `AnimationCurve`.
+  - [public] `standLerpTime` (`float`, `Body.standLerpTime`) — Field of type `float`.
+  - [public] `standing` (`bool`, `Body.standing`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `standingOn` (`BlockInfo`, `Body.standingOn`) — Field of type `BlockInfo`.
+  - [public] `stimulantMultiplier` (`float`, `Body.stimulantMultiplier`) — Field of type `float`.
+  - [public] `strokeAmount` (`float`, `Body.strokeAmount`) — Field of type `float`.
+  - [public] `succesfullyRolledLastStand` (`bool`, `Body.succesfullyRolledLastStand`) — Field of type `bool`.
+  - [public] `tail` (`Transform`, `Body.tail`) — Field of type `Transform`.
+  - [public] `talker` (`Talker`, `Body.talker`) — Field of type `Talker`.
+  - [public] `targetLookPos` (`Vector3`, `Body.targetLookPos`) — Field of type `Vector3`.
+  - [public] `tempCheckTime` (`float`, `Body.tempCheckTime`) — Field of type `float`.
+  - [public] `tempDiffFromNormal` (`float`, `Body.tempDiffFromNormal`) — Field of type `float`.
+  - [public] `temperature` (`float`, `Body.temperature`) — Field of type `float`.
+  - [public] `temperatureMovementCurve` (`AnimationCurve`, `Body.temperatureMovementCurve`) — Field of type `AnimationCurve`.
+  - [public] `temporarySlowdown` (`float`, `Body.temporarySlowdown`) — Field of type `float`.
+  - [public] `thirst` (`float`, `Body.thirst`) — Field of type `float`.
+  - [public] `thirstBloodPressure` (`float { get; set; }`, `Body.thirstBloodPressure`) — Property of type `float`.
+  - [public] `thirstBloodPressureCurve` (`AnimationCurve`, `Body.thirstBloodPressureCurve`) — Field of type `AnimationCurve`.
+  - [non-public, reflection/Harmony only] `timeRagdolled` (`float`, `Body.timeRagdolled`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `timeSinceGrounded` (`float`, `Body.timeSinceGrounded`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `timeSinceSlidLeft` (`float`, `Body.timeSinceSlidLeft`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `timeSinceSlidRight` (`float`, `Body.timeSinceSlidRight`) — Field of type `float`.
+  - [public] `timeSlidfor` (`float`, `Body.timeSlidfor`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `torsoLookSmooth` (`float`, `Body.torsoLookSmooth`) — Field of type `float`.
+  - [public] `totalBleedSpeed` (`float`, `Body.totalBleedSpeed`) — Field of type `float`.
+  - [public] `totalEncumberance` (`float`, `Body.totalEncumberance`) — Field of type `float`.
+  - [public] `totalHappiness` (`float { get; }`, `Body.totalHappiness`) — Property of type `float`.
+  - [public] `traumaAmount` (`float`, `Body.traumaAmount`) — Field of type `float`.
+  - [public] `triedRollingLastStand` (`bool`, `Body.triedRollingLastStand`) — Field of type `bool`.
+  - [public] `usedNeuralBooster` (`bool`, `Body.usedNeuralBooster`) — Field of type `bool`.
+  - [public] `usingSleepingBag` (`bool`, `Body.usingSleepingBag`) — Field of type `bool`.
+  - [public] `venomCurrent` (`float`, `Body.venomCurrent`) — Field of type `float`.
+  - [public] `venomFake` (`float`, `Body.venomFake`) — Field of type `float`.
+  - [public] `venomTotal` (`float`, `Body.venomTotal`) — Field of type `float`.
+  - [public] `visualBodyOffset` (`Vector2`, `Body.visualBodyOffset`) — Field of type `Vector2`.
+  - [public] `voicePitch` (`float`, `Body.voicePitch`) — Field of type `float`.
+  - [public] `vomiter` (`Vomiter`, `Body.vomiter`) — Field of type `Vomiter`.
+  - [public] `wallSlideParticle` (`ParticleSystem`, `Body.wallSlideParticle`) — Field of type `ParticleSystem`.
+  - [public] `wallSlideSlowdown` (`float`, `Body.wallSlideSlowdown`) — Field of type `float`.
+  - [public] `weightMovementCurve` (`AnimationCurve`, `Body.weightMovementCurve`) — Field of type `AnimationCurve`.
+  - [public] `weightOffset` (`float`, `Body.weightOffset`) — Field of type `float`.
+  - [public] `weightVisualOffset` (`float`, `Body.weightVisualOffset`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `wetShakeTime` (`float`, `Body.wetShakeTime`) — Field of type `float`.
+  - [public] `wetness` (`float`, `Body.wetness`) — Field of type `float`.
+- **Harmony-точки:**
+  - [non-public static, reflection/Harmony only] `Body.#cctor()` -> `void` — Returns `void`.
+  - [public] `Body.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.AltNapCoroutine()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.Attack(AttackInfo,int)` -> `bool` — Returns `bool` (AttackInfo atk, int slot).
+  - [public] `Body.AutoPickUpItem(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `Body.AverageHappiness()` -> `float` — Returns `float`.
+  - [non-public, reflection/Harmony only] `Body.Awake()` -> `void` — Returns `void`.
+  - [public] `Body.BaseThirstRate(float)` -> `float` — Returns `float` (float tempDiff).
+  - [public] `Body.BrainControlReverse()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `Body.BrainDamageRagdoll()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.BrainQuake()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public static] `Body.BumpUpSleepQuality(Body.SleepQuality)` -> `Body.SleepQuality` — Returns `Body.SleepQuality` (Body.SleepQuality qual).
+  - [public] `Body.Burp()` -> `void` — Returns `void`.
+  - [public] `Body.CanCombine(Item,Item)` -> `bool` — Returns `bool` (Item it1, Item it2).
+  - [public] `Body.CombineItems(Item,Item)` -> `void` — Returns `void` (Item it1, Item it2).
+  - [public] `Body.CombineLiquids(WaterContainerItem,WaterContainerItem,float)` -> `void` — Returns `void` (WaterContainerItem wat1, WaterContainerItem wat2, float amt).
+  - [non-public, reflection/Harmony only] `Body.Crawl()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.CreateCloudBig(Vector2,Vector2?)` -> `void` — Returns `void` (Vector2 pos, Vector2? vel).
+  - [public] `Body.CreateCloudMini(Vector2,Vector2?)` -> `void` — Returns `void` (Vector2 pos, Vector2? vel).
+  - [public] `Body.CreateCloudSmall(Vector2,Vector2?)` -> `void` — Returns `void` (Vector2 pos, Vector2? vel).
+  - [public] `Body.Cry()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.Disfigure()` -> `void` — Returns `void`.
+  - [public] `Body.DoFurTuft()` -> `void` — Returns `void`.
+  - [public] `Body.DoGoreSound()` -> `void` — Returns `void`.
+  - [public] `Body.DoPickupCheck(Item,bool)` -> `bool` — Returns `bool` (Item item, bool noAlerts).
+  - [non-public, reflection/Harmony only] `Body.DoUnarmedAttack()` -> `void` — Returns `void`.
+  - [public] `Body.DoWorkout(Body.WorkoutType)` -> `IEnumerator` — Returns `IEnumerator` (Body.WorkoutType type).
+  - [public] `Body.Drink(float)` -> `void` — Returns `void` (float amt).
+  - [public] `Body.DropItem(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `Body.DropItem(int)` -> `void` — Returns `void` (int slot).
+  - [public] `Body.DropWearable(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `Body.Eat(float,float)` -> `void` — Returns `void` (float hungerAmount, float weightGain).
+  - [public] `Body.Eat(float,float,int)` -> `void` — Returns `void` (float hungerAmount, float weightGain, int foodType).
+  - [public] `Body.EmbedCargo()` -> `void` — Returns `void`.
+  - [public] `Body.FindByIdSurface(string,out Item)` -> `bool` — Returns `bool` (string id, out Item it).
+  - [public] `Body.FindByIdThorough(string,out Item)` -> `bool` — Returns `bool` (string id, out Item it).
+  - [public] `Body.FindByTagThorough(string,out Item)` -> `bool` — Returns `bool` (string tag, out Item it).
+  - [public] `Body.FirstEmptySlot()` -> `int?` — Returns `int?`.
+  - [non-public, reflection/Harmony only] `Body.FixedUpdate()` -> `void` — Returns `void`.
+  - [public] `Body.FootStep(float)` -> `void` — Returns `void` (float vol).
+  - [public] `Body.GetAllItems()` -> `List<Item>` — Returns `List<Item>`.
+  - [public] `Body.GetAllItemsThorough()` -> `List<Item>` — Returns `List<Item>`.
+  - [public] `Body.GetAllWearables()` -> `List<Item>` — Returns `List<Item>`.
+  - [public] `Body.GetAttackingLimb()` -> `Limb` — Returns `Limb`.
+  - [public] `Body.GetClosestLimb(Vector2)` -> `Limb` — Returns `Limb` (Vector2 pos).
+  - [public] `Body.GetECGHeight(float)` -> `float` — Returns `float` (float offset).
+  - [public] `Body.GetItem(int)` -> `Item` — Returns `Item` (int slot).
+  - [public] `Body.GetSurfaceInventoryItems()` -> `List<Item>` — Returns `List<Item>`.
+  - [public] `Body.GetTopOfExtremity(Limb)` -> `Limb` — Returns `Limb` (Limb limb).
+  - [public] `Body.GetTotalEncumberance()` -> `float` — Returns `float`.
+  - [public] `Body.GetTotalInsulation()` -> `float` — Returns `float`.
+  - [public] `Body.GetWearable(string)` -> `Item` — Returns `Item` (string itemid).
+  - [public] `Body.GetWearableBySlotID(string)` -> `Item` — Returns `Item` (string id).
+  - [public] `Body.GetWearableBySlotID(string,Limb)` -> `Item` — Returns `Item` (string id, Limb limb).
+  - [non-public, reflection/Harmony only] `Body.HandleBody(Painkillers)` -> `void` — Returns `void` (Painkillers pnk).
+  - [non-public, reflection/Harmony only] `Body.HandleBodyTemperature(Painkillers)` -> `void` — Returns `void` (Painkillers pnk).
+  - [public] `Body.HandleCirculation(Painkillers)` -> `void` — Returns `void` (Painkillers painkillers).
+  - [non-public, reflection/Harmony only] `Body.HandleClimbing()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandleDogWaterShaking()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandleGroundedState()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandlePeriodicChecks()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandlePhysics()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandleRadiationSickness()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandleSounds()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandleVariableUpdates()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.HandleVisuals(Painkillers)` -> `void` — Returns `void` (Painkillers pnk).
+  - [public] `Body.HasHearingProtection()` -> `bool` — Returns `bool`.
+  - [public] `Body.HasWearable(Item)` -> `bool` — Returns `bool` (Item item).
+  - [public] `Body.HasWearable(string)` -> `bool` — Returns `bool` (string itemid).
+  - [public] `Body.Heal(bool)` -> `void` — Returns `void` (bool ignoreDismembered).
+  - [public] `Body.HoldingItem(Item)` -> `bool` — Returns `bool` (Item item).
+  - [public] `Body.HoldingItem(int)` -> `bool` — Returns `bool` (int slot).
+  - [public] `Body.HoldingItem(string)` -> `bool` — Returns `bool` (string id).
+  - [public static] `Body.InOutSine(float)` -> `float` — Returns `float` (float t).
+  - [non-public, reflection/Harmony only] `Body.IntBleedingClamped()` -> `float` — Returns `float`.
+  - [public] `Body.Jump()` -> `void` — Returns `void`.
+  - [public] `Body.LastHappinessUpdater()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.LimbByName(string)` -> `Limb` — Returns `Limb` (string nm).
+  - [public static] `Body.LimbFromObject(GameObject,Vector2)` -> `Limb` — Returns `Limb` (GameObject obj, Vector2 pos).
+  - [non-public, reflection/Harmony only] `Body.NapCoroutine()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `Body.OnCollisionEnter2D(Collision2D)` -> `void` — Returns `void` (Collision2D collision).
+  - [non-public, reflection/Harmony only] `Body.OnDrawGizmos()` -> `void` — Returns `void`.
+  - [public] `Body.PickUpItem(Item,int,bool)` -> `void` — Returns `void` (Item item, int slot, bool force).
+  - [public] `Body.PlaceBody()` -> `void` — Returns `void`.
+  - [public] `Body.PromptTalk()` -> `void` — Returns `void`.
+  - [public] `Body.Ragdoll()` -> `void` — Returns `void`.
+  - [public static] `Body.Remap(float,float,float,float,float)` -> `float` — Returns `float` (float value, float from1, float to1, float from2, float to2).
+  - [public] `Body.RemoveCargo()` -> `void` — Returns `void`.
+  - [public] `Body.RemoveEye()` -> `void` — Returns `void`.
+  - [public] `Body.ScaldSound()` -> `void` — Returns `void`.
+  - [public] `Body.Scream()` -> `void` — Returns `void`.
+  - [public] `Body.SetLimbCollisionType(CollisionDetectionMode2D)` -> `void` — Returns `void` (CollisionDetectionMode2D col).
+  - [public] `Body.SetVelocity(Vector2)` -> `void` — Returns `void` (Vector2 vel).
+  - [public] `Body.SleepQualityToRegen(Body.SleepQuality)` -> `float` — Returns `float` (Body.SleepQuality q).
+  - [public] `Body.SlotOf(Item)` -> `int` — Returns `int` (Item item).
+  - [public] `Body.Stand(bool)` -> `void` — Returns `void` (bool force).
+  - [non-public, reflection/Harmony only] `Body.Start()` -> `void` — Returns `void`.
+  - [public] `Body.StartClimbing(Climbable)` -> `void` — Returns `void` (Climbable climbable).
+  - [public] `Body.StopClimbing()` -> `void` — Returns `void`.
+  - [public] `Body.SwapSlots(int,int)` -> `void` — Returns `void` (int slot1, int slot2).
+  - [public] `Body.SwitchDir()` -> `void` — Returns `void`.
+  - [public] `Body.SwitchHands()` -> `void` — Returns `void`.
+  - [public] `Body.TakeANap()` -> `void` — Returns `void`.
+  - [public] `Body.TheCoroutineThatMakesYouShitYourselfWhenUnconscious()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.ThrowItem(float)` -> `void` — Returns `void` (float force).
+  - [public] `Body.ThrowVelocity(Item,float)` -> `Vector2` — Returns `Vector2` (Item item, float force).
+  - [public] `Body.TryExertSound(float,float)` -> `void` — Returns `void` (float chance, float volume).
+  - [public] `Body.TryLastStand()` -> `void` — Returns `void`.
+  - [public] `Body.TryStartFibrillation(bool)` -> `void` — Returns `void` (bool forced).
+  - [public] `Body.TryStepUp()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.Update()` -> `void` — Returns `void`.
+  - [public] `Body.UseItem(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `Body.UseItemInHand()` -> `void` — Returns `void`.
+  - [public] `Body.WakeUp()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Body.WaterShake()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `Body.WearWearable(Item)` -> `void` — Returns `void` (Item item).
+  - [public] `Body.bloodToLiters(float)` -> `float` — Returns `float` (float amount).
+  - [public] `Body.bloodToLitersBody(float)` -> `float` — Returns `float` (float amount).
+  - [public] `Body.get_BaseHungerRate()` -> `float` — Returns `float`.
+  - [public] `Body.get_aboveMedicalCutoff()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_actualJumpSpeed()` -> `float` — Returns `float`.
+  - [public] `Body.get_actualMaxSpeed()` -> `float` — Returns `float`.
+  - [public] `Body.get_actualMoveForce()` -> `float` — Returns `float`.
+  - [public] `Body.get_actualStaminaStrength()` -> `float` — Returns `float`.
+  - [public] `Body.get_actualWallSlideSlowdown()` -> `float` — Returns `float`.
+  - [public] `Body.get_alive()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_allowUseItem()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_baseTemperatureLerpRate()` -> `float` — Returns `float`.
+  - [public] `Body.get_bleedClottingSpeed()` -> `float` — Returns `float`.
+  - [public] `Body.get_bleedingSpeedMultiplier()` -> `float` — Returns `float`.
+  - [public] `Body.get_bloodRegenSpeed()` -> `float` — Returns `float`.
+  - [public] `Body.get_bloodVolumePercentage()` -> `float` — Returns `float`.
+  - [public] `Body.get_bothHandsUnusable()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_brainDying()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_canPlaceBlock()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_canRead()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_canTakeNap()` -> `bool` — Returns `bool`.
+  - [non-public, reflection/Harmony only] `Body.get_canWalljumpLeft()` -> `bool` — Returns `bool`.
+  - [non-public, reflection/Harmony only] `Body.get_canWalljumpRight()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_clawGrowthRate()` -> `float` — Returns `float`.
+  - [public] `Body.get_conscious()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_currentTemperatureMovementMult()` -> `float` — Returns `float`.
+  - [public] `Body.get_currentWeightMovementMult()` -> `float` — Returns `float`.
+  - [public] `Body.get_exercising()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_fibrillationRising()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_hungerLimbHealCurrent()` -> `float` — Returns `float`.
+  - [public] `Body.get_inCardiacArrest()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_isCriticallyDying()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_isDying()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_legSpeedMult()` -> `float` — Returns `float`.
+  - [public] `Body.get_peekingBehind()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_respiratoryRateReadout()` -> `string` — Returns `string`.
+  - [public] `Body.get_shouldCheckHealthPanel()` -> `bool` — Returns `bool`.
+  - [public] `Body.get_thirstBloodPressure()` -> `float` — Returns `float`.
+  - [public] `Body.get_totalHappiness()` -> `float` — Returns `float`.
+  - [non-public, reflection/Harmony only] `Body.set_bleedClottingSpeed(float)` -> `void` — Returns `void` (float value).
+  - [non-public, reflection/Harmony only] `Body.set_bleedingSpeedMultiplier(float)` -> `void` — Returns `void` (float value).
+  - [non-public, reflection/Harmony only] `Body.set_currentTemperatureMovementMult(float)` -> `void` — Returns `void` (float value).
+  - [non-public, reflection/Harmony only] `Body.set_currentWeightMovementMult(float)` -> `void` — Returns `void` (float value).
+  - [non-public, reflection/Harmony only] `Body.set_exercising(bool)` -> `void` — Returns `void` (bool value).
+  - [non-public, reflection/Harmony only] `Body.set_hungerLimbHealCurrent(float)` -> `void` — Returns `void` (float value).
+  - [non-public, reflection/Harmony only] `Body.set_respiratoryRateReadout(string)` -> `void` — Returns `void` (string value).
+  - [non-public, reflection/Harmony only] `Body.set_thirstBloodPressure(float)` -> `void` — Returns `void` (float value).
+- **Связи:** `AmmoScript`, `AttackInfo`, `BlockInfo`, `BuildingEntity`, `Climbable`, `CoUtils`, `CoilScript`, `Container`, `FluidManager`, `GunScript`
+
+### `Body+LimbNum` (`Body.cs`) [public]
+- **Роль:** Enum; fields: 7, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `ArmB` (`Body.LimbNum`, `Body+LimbNum.ArmB`) — Field of type `Body.LimbNum`.
+  - [public static] `ArmF` (`Body.LimbNum`, `Body+LimbNum.ArmF`) — Field of type `Body.LimbNum`.
+  - [public static] `DownTorso` (`Body.LimbNum`, `Body+LimbNum.DownTorso`) — Field of type `Body.LimbNum`.
+  - [public static] `Head` (`Body.LimbNum`, `Body+LimbNum.Head`) — Field of type `Body.LimbNum`.
+  - [public static] `LegB` (`Body.LimbNum`, `Body+LimbNum.LegB`) — Field of type `Body.LimbNum`.
+  - [public static] `LegF` (`Body.LimbNum`, `Body+LimbNum.LegF`) — Field of type `Body.LimbNum`.
+  - [public static] `UpTorso` (`Body.LimbNum`, `Body+LimbNum.UpTorso`) — Field of type `Body.LimbNum`.
+- **Harmony-точки:** нет.
+
+### `Body+SleepQuality` (`Body.cs`) [public]
+- **Роль:** Enum; fields: 4, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Bad` (`Body.SleepQuality`, `Body+SleepQuality.Bad`) — Field of type `Body.SleepQuality`.
+  - [public static] `Good` (`Body.SleepQuality`, `Body+SleepQuality.Good`) — Field of type `Body.SleepQuality`.
+  - [public static] `Mediocre` (`Body.SleepQuality`, `Body+SleepQuality.Mediocre`) — Field of type `Body.SleepQuality`.
+  - [public static] `Okay` (`Body.SleepQuality`, `Body+SleepQuality.Okay`) — Field of type `Body.SleepQuality`.
+- **Harmony-точки:** нет.
+
+### `Body+WorkoutType` (`Body.cs`) [public]
+- **Роль:** Enum; fields: 3, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Plank` (`Body.WorkoutType`, `Body+WorkoutType.Plank`) — Field of type `Body.WorkoutType`.
+  - [public static] `Pushups` (`Body.WorkoutType`, `Body+WorkoutType.Pushups`) — Field of type `Body.WorkoutType`.
+  - [public static] `Squats` (`Body.WorkoutType`, `Body+WorkoutType.Squats`) — Field of type `Body.WorkoutType`.
+- **Harmony-точки:** нет.
+
+### `BonusMoodleShowScript` (`BonusMoodleShowScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 0, properties: 0, methods: 3.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `BonusMoodleShowScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BonusMoodleShowScript.Awake()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BonusMoodleShowScript.Update()` -> `void` — Returns `void`.
+- **Связи:** `MoodleManager`
+
+### `BoughtItem` (`BoughtItem.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `time` (`float`, `BoughtItem.time`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BoughtItem.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BoughtItem.Update()` -> `void` — Returns `void`.
+
+### `BounceShroom` (`BounceShroom.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `bounceTime` (`float`, `BounceShroom.bounceTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BounceShroom.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BounceShroom.OnTriggerEnter2D(Collider2D)` -> `void` — Returns `void` (Collider2D collision).
+  - [non-public, reflection/Harmony only] `BounceShroom.OnWillRenderObject()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Sound`
+
+### `BuildingEntity` (`BuildingEntity.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 21, properties: 2, methods: 12.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `_health` (`float`, `BuildingEntity._health`) — Field of type `float`.
+  - [public] `alwaysDrop` (`ItemDrop[]`, `BuildingEntity.alwaysDrop`) — Field of type `ItemDrop[]`.
+  - [public] `animal` (`bool`, `BuildingEntity.animal`) — Field of type `bool`.
+  - [public] `blockFootstepSoundId` (`ushort`, `BuildingEntity.blockFootstepSoundId`) — Field of type `ushort`.
+  - [public] `blockPlacedOn` (`Vector2Int`, `BuildingEntity.blockPlacedOn`) — Field of type `Vector2Int`.
+  - [public] `cantHit` (`bool`, `BuildingEntity.cantHit`) — Field of type `bool`.
+  - [public] `description` (`string`, `BuildingEntity.description`) — Field of type `string`.
+  - [non-public, reflection/Harmony only] `didDestroyRoutine` (`bool`, `BuildingEntity.didDestroyRoutine`) — Field of type `bool`.
+  - [public] `dropChanceMultiplier` (`float`, `BuildingEntity.dropChanceMultiplier`) — Field of type `float`.
+  - [public] `fullName` (`string`, `BuildingEntity.fullName`) — Field of type `string`.
+  - [public] `fullNameDisplay` (`string { get; }`, `BuildingEntity.fullNameDisplay`) — Property of type `string`.
+  - [public] `guaranteedDropAmount` (`int`, `BuildingEntity.guaranteedDropAmount`) — Field of type `int`.
+  - [public] `health` (`float { get; set; }`, `BuildingEntity.health`) — Property of type `float`.
+  - [public] `hitSound` (`AudioClip`, `BuildingEntity.hitSound`) — Field of type `AudioClip`.
+  - [public] `id` (`string`, `BuildingEntity.id`) — Field of type `string`.
+  - [public] `ignoreBodyOptimize` (`bool`, `BuildingEntity.ignoreBodyOptimize`) — Field of type `bool`.
+  - [public] `indestructible` (`bool`, `BuildingEntity.indestructible`) — Field of type `bool`.
+  - [public] `itemCategoriesToAdd` (`string[]`, `BuildingEntity.itemCategoriesToAdd`) — Field of type `string[]`.
+  - [public] `itemsDropOnDestroy` (`ItemDrop[]`, `BuildingEntity.itemsDropOnDestroy`) — Field of type `ItemDrop[]`.
+  - [public] `metallic` (`bool`, `BuildingEntity.metallic`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `rb` (`Rigidbody2D`, `BuildingEntity.rb`) — Field of type `Rigidbody2D`.
+  - [public] `requireGround` (`bool`, `BuildingEntity.requireGround`) — Field of type `bool`.
+  - [public] `skipDescriptionSet` (`bool`, `BuildingEntity.skipDescriptionSet`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `BuildingEntity.#ctor()` -> `void` — Returns `void`.
+  - [public] `BuildingEntity.Backgroundify()` -> `void` — Returns `void`.
+  - [public] `BuildingEntity.CheckDamage()` -> `void` — Returns `void`.
+  - [public] `BuildingEntity.CheckSeating()` -> `void` — Returns `void`.
+  - [public static] `BuildingEntity.CreateBreakParticle(SpriteRenderer)` -> `void` — Returns `void` (SpriteRenderer spr).
+  - [non-public, reflection/Harmony only] `BuildingEntity.OnBecameVisible()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BuildingEntity.OnCollisionEnter2D(Collision2D)` -> `void` — Returns `void` (Collision2D collision).
+  - [non-public, reflection/Harmony only] `BuildingEntity.Start()` -> `void` — Returns `void`.
+  - [public] `BuildingEntity.Update()` -> `void` — Returns `void`.
+  - [public] `BuildingEntity.get_fullNameDisplay()` -> `string` — Returns `string`.
+  - [public] `BuildingEntity.get_health()` -> `float` — Returns `float`.
+  - [public] `BuildingEntity.set_health(float)` -> `void` — Returns `void` (float value).
+- **Связи:** `Item`, `ItemDrop`, `Locale`, `PlayerCamera`, `Sound`, `WorldGeneration`
+
+### `BushCol` (`BushCol.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `time` (`float`, `BushCol.time`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `BushCol.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `BushCol.OnTriggerEnter2D(Collider2D)` -> `void` — Returns `void` (Collider2D collision).
+  - [non-public, reflection/Harmony only] `BushCol.Update()` -> `void` — Returns `void`.
+- **Связи:** `Sound`
+
+### `CactusScript` (`CactusScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 0, properties: 0, methods: 2.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `CactusScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `CactusScript.OnCollisionEnter2D(Collision2D)` -> `void` — Returns `void` (Collision2D collision).
+- **Связи:** `Body`, `BuildingEntity`, `Utils`

@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>MyCoolMod69</AssemblyName>
+    <RootNamespace>MyCoolMod69</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net35'">
+    <FrameworkPathOverride>$(ResolvedPalimManagedDir)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+  </PropertyGroup>
+
+  <Target Name="ValidateGameDependencies" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(ResolvedPalimBepInExCoreDir)' == '' or !Exists('$(ResolvedPalimBepInExCoreDir)\BepInEx.dll')"
+           Text="BepInEx.dll not found. Specify the game folder via -p:PalimGameDir=&quot;...&quot; or the PALIM_GAME_DIR variable." />
+    <Error Condition="!Exists('$(ResolvedPalimBepInExCoreDir)\0Harmony.dll')"
+           Text="0Harmony.dll not found in BepInEx\core. Check the BepInEx 5 installation." />
+    <Error Condition="'$(ResolvedPalimManagedDir)' == '' or !Exists('$(ResolvedPalimManagedDir)\Assembly-CSharp.dll')"
+           Text="Assembly-CSharp.dll not found in *_Data\Managed. Specify -p:PalimGameDir=&quot;...&quot; or PALIM_GAME_DIR." />
+    <Error Condition="!Exists('$(ResolvedPalimManagedDir)\UnityEngine.dll') and !Exists('$(ResolvedPalimManagedDir)\UnityEngine.CoreModule.dll')"
+           Text="Unity assemblies (UnityEngine.dll or UnityEngine.CoreModule.dll) not found in *_Data\Managed." />
+    <Error Condition="'$(TargetFramework)' == 'net35' and !Exists('$(ResolvedPalimManagedDir)\mscorlib.dll')"
+           Text="mscorlib.dll not found in *_Data\Managed for a net35 build." />
+  </Target>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net35'">
+    <Reference Include="mscorlib" Condition="Exists('$(ResolvedPalimManagedDir)\mscorlib.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\mscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System" Condition="Exists('$(ResolvedPalimManagedDir)\System.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core" Condition="Exists('$(ResolvedPalimManagedDir)\System.Core.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Xml" Condition="Exists('$(ResolvedPalimManagedDir)\System.Xml.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.Xml.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" Condition="Exists('$(ResolvedPalimManagedDir)\System.Xml.Linq.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\System.Xml.Linq.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(ResolvedPalimBepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ResolvedPalimBepInExCoreDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ResolvedPalimManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(ResolvedPalimManagedDir)\Assembly-CSharp-firstpass.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(ResolvedPalimManagedDir)\UnityEngine*.dll"
+               Exclude="$(ResolvedPalimManagedDir)\*TestRunner*.dll;$(ResolvedPalimManagedDir)\*TestsRunner*.dll"
+               Condition="'$(ResolvedPalimManagedDir)' != '' and Exists('$(ResolvedPalimManagedDir)')">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime"
+               Condition="Exists('$(ResolvedPalimManagedDir)\Unity.RenderPipelines.Universal.Runtime.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"
+               Condition="Exists('$(ResolvedPalimManagedDir)\Unity.RenderPipelines.Core.Runtime.dll')">
+      <HintPath>$(ResolvedPalimManagedDir)\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

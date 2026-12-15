@@ -1,0 +1,708 @@
+# Part 09 (`core/part-09.md`)
+
+> Справочник подсистемы игры.
+>
+> **Примечание по доступу:** члены с пометкой `[non-public, reflection/Harmony only]` недоступны для прямых вызовов и `nameof(...)` в C# — используйте строковые имена в `[HarmonyPatch]` или `AccessTools` / рефлексию.
+
+## Содержание
+
+UIUtil • UnWearer • UnchippedModifier • Units • UnsightlyModifier • UsableObject • Utils • VisionMask • Vomiter • WWMRLight • WarmModifier • WatchScript • WaterContainerItem • WaterPusher • Wearable • WearableExtension • WearableSpriteSwap • WorldGeneration • WorldGeneration+OverrideSceneType • WorldGeneration+PlaceCheckDelegate • WorldSaveData • WoundView • WoundView+LimbCondition • WoundViewLimb • XalorisScript
+
+---
+
+### `UIUtil` (`UIUtil.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 0, properties: 0, methods: 8.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `UIUtil.#ctor()` -> `void` — Returns `void`.
+  - [public static] `UIUtil.GetEventSystemRaycastResults(Vector2?)` -> `List<UnityEngine.EventSystems.RaycastResult>` — Returns `List<RaycastResult>` (Vector2? pos).
+  - [non-public static, reflection/Harmony only] `UIUtil.GetEventSystemRaycastResultsContext()` -> `List<UnityEngine.EventSystems.RaycastResult>` — Returns `List<RaycastResult>`.
+  - [public static] `UIUtil.GetUITooltip(List<UnityEngine.EventSystems.RaycastResult>)` -> `ValueTuple<string,string>` — Возвращает `ValueTuple<string,string>` (List<UnityEngine.EventSystems.RaycastResult> UICasts).
+  - [public static] `UIUtil.IsPointerOverContextMenu()` -> `bool` — Returns `bool`.
+  - [public static] `UIUtil.IsPointerOverUIElement()` -> `bool` — Returns `bool`.
+  - [public static] `UIUtil.IsPointerOverUIElement(List<UnityEngine.EventSystems.RaycastResult>)` -> `bool` — Возвращает `bool` (List<UnityEngine.EventSystems.RaycastResult> eventSystemRaysastResults).
+  - [non-public static, reflection/Harmony only] `UIUtil.IsPointerOverUIElementContext(List<UnityEngine.EventSystems.RaycastResult>)` -> `bool` — Возвращает `bool` (List<UnityEngine.EventSystems.RaycastResult> eventSystemRaysastResults).
+
+### `UnWearer` (`UnWearer.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `item` (`Item`, `UnWearer.item`) — Field of type `Item`.
+- **Harmony-точки:**
+  - [public] `UnWearer.#ctor()` -> `void` — Returns `void`.
+  - [public] `UnWearer.Clicked()` -> `void` — Returns `void`.
+- **Связи:** `Item`
+
+### `UnchippedModifier` (`UnchippedModifier.cs`) [public]
+- **Роль:** Class (: `LayerModifier`); fields: 1, properties: 0, methods: 3.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `initiallyChipped` (`bool`, `UnchippedModifier.initiallyChipped`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `UnchippedModifier.#ctor(int)` -> `void` — Returns `void` (int index).
+  - [public] `UnchippedModifier.Disable(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+  - [public] `UnchippedModifier.Initialize(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+- **Связи:** `LayerModifier`, `WorldGeneration`
+
+### `Units` (`Units.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 0, properties: 0, methods: 7.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `Units.#ctor()` -> `void` — Returns `void`.
+  - [public static] `Units.ConvertDistance(float)` -> `float` — Returns `float` (float distance).
+  - [public static] `Units.ConvertTemperature(float)` -> `float` — Returns `float` (float temp).
+  - [public static] `Units.ConvertWeight(float)` -> `float` — Returns `float` (float weight).
+  - [public static] `Units.DistanceUnit(bool)` -> `string` — Returns `string` (bool lower).
+  - [public static] `Units.TemperatureUnit(bool)` -> `string` — Returns `string` (bool lower).
+  - [public static] `Units.WeightUnit(bool)` -> `string` — Returns `string` (bool lower).
+- **Связи:** `Settings`
+
+### `UnsightlyModifier` (`UnsightlyModifier.cs`) [public]
+- **Роль:** Class (: `LayerModifier`); fields: 0, properties: 0, methods: 3.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `UnsightlyModifier.#ctor(int)` -> `void` — Returns `void` (int index).
+  - [public] `UnsightlyModifier.Disable(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+  - [public] `UnsightlyModifier.Initialize(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+- **Связи:** `LayerModifier`, `PlayerCamera`, `WorldGeneration`
+
+### `UsableObject` (`UsableObject.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 4, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `didLangString` (`bool`, `UsableObject.didLangString`) — Field of type `bool`.
+  - [public] `langToggleString` (`string`, `UsableObject.langToggleString`) — Field of type `string`.
+  - [public] `rangeMultiplier` (`float`, `UsableObject.rangeMultiplier`) — Field of type `float`.
+  - [public] `toggleString` (`string`, `UsableObject.toggleString`) — Field of type `string`.
+- **Harmony-точки:**
+  - [public] `UsableObject.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `UsableObject.Start()` -> `void` — Returns `void`.
+- **Связи:** `Locale`
+
+### `Utils` (`Utils.cs`) [public static]
+- **Роль:** Static class (: `object`); fields: 0, properties: 0, methods: 40.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public static] `Utils.Create(string,Transform)` -> `GameObject` — Returns `GameObject` (string id, Transform trans).
+  - [public static] `Utils.Create(string,Vector2,float)` -> `GameObject` — Returns `GameObject` (string id, Vector2 pos, float rot).
+  - [public static] `Utils.GetBody(GameObject,out Body)` -> `bool` — Returns `bool` (GameObject g, out Body body).
+  - [public static] `Utils.ImageSizeDelta(Texture,float,float)` -> `Vector2` — Returns `Vector2` (Texture tex, float pixelSize, float maxSize).
+  - [public static] `Utils.InBack(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InBounce(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InCirc(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InCubic(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InElastic(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InExpo(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutBack(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutBounce(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutCirc(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutCubic(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutElastic(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutExpo(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutQuad(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutQuart(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutQuint(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InOutSine(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InQuad(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InQuart(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InQuint(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.InSine(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutBack(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutBounce(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutCirc(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutCubic(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutElastic(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutExpo(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutQuad(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutQuart(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutQuint(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.OutSine(float)` -> `float` — Returns `float` (float t).
+  - [public static] `Utils.PickRandom(Dictionary<TKey,TValue>)` -> `KeyValuePair<TKey,TValue>` — Returns `KeyValuePair<TKey,TValue>` (Dictionary<TKey,TValue> source).
+  - [public static] `Utils.PickRandom(List<T>)` -> `T` — Returns `T` (List<T> source).
+  - [public static] `Utils.PickRandom(T[])` -> `T` — Returns `T` (T[] source).
+  - [public static] `Utils.Remap(float,float,float,float,float)` -> `float` — Returns `float` (float value, float from1, float to1, float from2, float to2).
+  - [public static] `Utils.Shuffle(List<T>,int)` -> `void` — Returns `void` (List<T> list, int seed).
+  - [public static] `Utils.WithAlpha(Color,float)` -> `Color` — Returns `Color` (Color color, float alpha).
+- **Связи:** `Body`
+
+### `VisionMask` (`VisionMask.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 4.
+- **Поля:**
+  - [public] `farDistance` (`float`, `VisionMask.farDistance`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `mesh` (`Mesh`, `VisionMask.mesh`) — Field of type `Mesh`.
+- **Harmony-точки:**
+  - [public] `VisionMask.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `VisionMask.Awake()` -> `void` — Returns `void`.
+  - [public] `VisionMask.ClearMask()` -> `void` — Returns `void`.
+  - [public] `VisionMask.UpdateMask(Vector2,List<Vector2>)` -> `void` — Returns `void` (Vector2 playerPos, List<Vector2> hitPoints).
+
+### `Vomiter` (`Vomiter.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 6, properties: 0, methods: 7.
+- **Поля:**
+  - [public] `badLookAmount` (`float`, `Vomiter.badLookAmount`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `bloodVomitTime` (`float`, `Vomiter.bloodVomitTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `body` (`Body`, `Vomiter.body`) — Field of type `Body`.
+  - [non-public, reflection/Harmony only] `vomitPower` (`float`, `Vomiter.vomitPower`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `vomitTime` (`float`, `Vomiter.vomitTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `vomiting` (`bool`, `Vomiter.vomiting`) — Field of type `bool`.
+- **Harmony-точки:**
+  - [public] `Vomiter.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Vomiter.DoBloodVomit()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `Vomiter.DoVomit()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `Vomiter.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Vomiter.Update()` -> `void` — Returns `void`.
+  - [public] `Vomiter.Vomit()` -> `void` — Returns `void`.
+  - [public] `Vomiter.VomitBlood()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Sound`
+
+### `WWMRLight` (`WWMRLight.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 1, methods: 5.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `cam` (`PlayerCamera { get; }`, `WWMRLight.cam`) — Property of type `PlayerCamera`.
+  - [public static] `inst` (`WWMRLight`, `WWMRLight.inst`) — Field of type `WWMRLight`.
+  - [public] `light` (`UnityEngine.Rendering.Universal.Light2D`, `WWMRLight.light`) — Field of type `Light2D`.
+- **Harmony-точки:**
+  - [public] `WWMRLight.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WWMRLight.Awake()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WWMRLight.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WWMRLight.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WWMRLight.get_cam()` -> `PlayerCamera` — Returns `PlayerCamera`.
+- **Связи:** `PlayerCamera`
+
+### `WarmModifier` (`WarmModifier.cs`) [public]
+- **Роль:** Class (: `LayerModifier`); fields: 0, properties: 0, methods: 3.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `WarmModifier.#ctor(int)` -> `void` — Returns `void` (int index).
+  - [public] `WarmModifier.Disable(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+  - [public] `WarmModifier.Initialize(WorldGeneration)` -> `void` — Returns `void` (WorldGeneration world).
+- **Связи:** `LayerModifier`, `WorldGeneration`
+
+### `WatchScript` (`WatchScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 8, properties: 1, methods: 5.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `batt` (`BatteryItem`, `WatchScript.batt`) — Field of type `BatteryItem`.
+  - [public] `bleedCooldown` (`float`, `WatchScript.bleedCooldown`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `WatchScript.body`) — Property of type `Body`.
+  - [non-public, reflection/Harmony only] `didline` (`bool`, `WatchScript.didline`) — Field of type `bool`.
+  - [public] `fibrillationCheckTime` (`float`, `WatchScript.fibrillationCheckTime`) — Field of type `float`.
+  - [public] `genericMessageTime` (`float`, `WatchScript.genericMessageTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `lastWeight` (`float`, `WatchScript.lastWeight`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `talker` (`Talker`, `WatchScript.talker`) — Field of type `Talker`.
+  - [public] `weightChangeTime` (`float`, `WatchScript.weightChangeTime`) — Field of type `float`.
+- **Harmony-точки:**
+  - [public] `WatchScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WatchScript.Awake()` -> `void` — Returns `void`.
+  - [public] `WatchScript.ExpLine()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WatchScript.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WatchScript.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `BatteryItem`, `Body`, `Locale`, `PlayerCamera`, `Talker`
+
+### `WaterContainerItem` (`WaterContainerItem.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 6, properties: 5, methods: 24.
+- **Поля:**
+  - [public] `AutoFill` (`bool { get; }`, `WaterContainerItem.AutoFill`) — Property of type `bool`.
+  - [public] `Capacity` (`float { get; }`, `WaterContainerItem.Capacity`) — Property of type `float`.
+  - [public] `CurrentTotal` (`float { get; }`, `WaterContainerItem.CurrentTotal`) — Property of type `float`.
+  - [public] `SpaceLeft` (`float { get; }`, `WaterContainerItem.SpaceLeft`) — Property of type `float`.
+  - [non-public, reflection/Harmony only] `_renderer` (`SpriteRenderer`, `WaterContainerItem._renderer`) — Field of type `SpriteRenderer`.
+  - [non-public, reflection/Harmony only] `fillMaterial` (`Material`, `WaterContainerItem.fillMaterial`) — Field of type `Material`.
+  - [non-public, reflection/Harmony only] `fillRenderer` (`SpriteRenderer`, `WaterContainerItem.fillRenderer`) — Field of type `SpriteRenderer`.
+  - [public] `fillSprite` (`Sprite`, `WaterContainerItem.fillSprite`) — Field of type `Sprite`.
+  - [public] `hasSprite` (`bool { get; set; }`, `WaterContainerItem.hasSprite`) — Property of type `bool`.
+  - [non-public, reflection/Harmony only] `item` (`Item`, `WaterContainerItem.item`) — Field of type `Item`.
+  - [public] `stack` (`List<LiquidStack>`, `WaterContainerItem.stack`) — Field of type `List<LiquidStack>`.
+- **Harmony-точки:**
+  - [public] `WaterContainerItem.#ctor()` -> `void` — Returns `void`.
+  - [public] `WaterContainerItem.AddLiquid(string,float)` -> `float` — Returns `float` (string liquidId, float amount).
+  - [public] `WaterContainerItem.AmountOf(string)` -> `float` — Returns `float` (string liquid).
+  - [public] `WaterContainerItem.ApplyToLimb(Limb,float)` -> `void` — Returns `void` (Limb limb, float amount).
+  - [public] `WaterContainerItem.AverageColor()` -> `Color` — Returns `Color`.
+  - [non-public, reflection/Harmony only] `WaterContainerItem.Awake()` -> `void` — Returns `void`.
+  - [public] `WaterContainerItem.CalculateDrain(float)` -> `List<float>` — Returns `List<float>` (float amount).
+  - [public] `WaterContainerItem.CalculateDrainSingleLiquid(string,float)` -> `List<float>` — Returns `List<float>` (string id, float max).
+  - [public] `WaterContainerItem.Drain(List<float>)` -> `void` — Returns `void` (List<float> toRemove).
+  - [public] `WaterContainerItem.DrainAll()` -> `void` — Returns `void`.
+  - [public] `WaterContainerItem.Drink(Body,float,string)` -> `void` — Returns `void` (Body body, float amount, string sound).
+  - [public] `WaterContainerItem.HasLiquid(string)` -> `bool` — Returns `bool` (string id).
+  - [public] `WaterContainerItem.Inject(Limb,float)` -> `void` — Returns `void` (Limb limb, float amount).
+  - [non-public, reflection/Harmony only] `WaterContainerItem.OnDestroy()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WaterContainerItem.OnWillRenderObject()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WaterContainerItem.Start()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WaterContainerItem.Update()` -> `void` — Returns `void`.
+  - [public] `WaterContainerItem.UpdateCondition()` -> `void` — Returns `void`.
+  - [public] `WaterContainerItem.get_AutoFill()` -> `bool` — Returns `bool`.
+  - [public] `WaterContainerItem.get_Capacity()` -> `float` — Returns `float`.
+  - [public] `WaterContainerItem.get_CurrentTotal()` -> `float` — Returns `float`.
+  - [public] `WaterContainerItem.get_SpaceLeft()` -> `float` — Returns `float`.
+  - [public] `WaterContainerItem.get_hasSprite()` -> `bool` — Returns `bool`.
+  - [non-public, reflection/Harmony only] `WaterContainerItem.set_hasSprite(bool)` -> `void` — Returns `void` (bool value).
+- **Связи:** `Body`, `FluidManager`, `Item`, `Limb`, `LiquidStack`, `LiquidType+OnDrink`, `LiquidType+OnHealthUse`, `Sound`, `WorldGeneration`
+
+### `WaterPusher` (`WaterPusher.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 1, methods: 4.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `WaterPusher.body`) — Property of type `Body`.
+  - [non-public static, reflection/Harmony only] `desiredSpeed` (`float`, `WaterPusher.desiredSpeed`) — Field of type `float`.
+  - [public] `direction` (`Vector2`, `WaterPusher.direction`) — Field of type `Vector2`.
+- **Harmony-точки:**
+  - [non-public static, reflection/Harmony only] `WaterPusher.#cctor()` -> `void` — Returns `void`.
+  - [public] `WaterPusher.#ctor()` -> `void` — Returns `void`.
+  - [public] `WaterPusher.OnTriggerStay2D(Collider2D)` -> `void` — Returns `void` (Collider2D collision).
+  - [non-public, reflection/Harmony only] `WaterPusher.get_body()` -> `Body` — Returns `Body`.
+- **Связи:** `Body`, `PlayerCamera`
+
+### `Wearable` (`Wearable.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 3, properties: 0, methods: 5.
+- **Поля:**
+  - [public] `secondaryLimbSprites` (`Sprite[]`, `Wearable.secondaryLimbSprites`) — Field of type `Sprite[]`.
+  - [public] `secondaryLimbs` (`string[]`, `Wearable.secondaryLimbs`) — Field of type `string[]`.
+  - [public] `secondaryObjects` (`GameObject[]`, `Wearable.secondaryObjects`) — Field of type `GameObject[]`.
+- **Harmony-точки:**
+  - [public] `Wearable.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `Wearable.Awake()` -> `void` — Returns `void`.
+  - [public] `Wearable.ClearSprites()` -> `void` — Returns `void`.
+  - [public] `Wearable.CreateSprites(Body,WearableSpriteSwap)` -> `void` — Returns `void` (Body body, WearableSpriteSwap swap).
+  - [non-public, reflection/Harmony only] `Wearable.OnDestroy()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `Item`, `WearableSpriteSwap`
+
+### `WearableExtension` (`WearableExtension.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 1, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `reference` (`Item`, `WearableExtension.reference`) — Field of type `Item`.
+- **Harmony-точки:**
+  - [public] `WearableExtension.#ctor()` -> `void` — Returns `void`.
+- **Связи:** `Item`
+
+### `WearableSpriteSwap` (`WearableSpriteSwap.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `customScale` (`List<float>`, `WearableSpriteSwap.customScale`) — Field of type `List<float>`.
+  - [public] `sprites` (`List<Sprite>`, `WearableSpriteSwap.sprites`) — Field of type `List<Sprite>`.
+- **Harmony-точки:**
+  - [public] `WearableSpriteSwap.#ctor()` -> `void` — Returns `void`.
+
+### `WorldGeneration` (`WorldGeneration.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 105, properties: 9, methods: 114.
+- **Поля:**
+  - [public static] `CHUNKSIZE` (`int`, `WorldGeneration.CHUNKSIZE`) — Field of type `int`.
+  - [public] `ChunkUpdated` (`UnityEngine.Events.UnityEvent[,]`, `WorldGeneration.ChunkUpdated`) — Field of type `UnityEvent[,]`.
+  - [public] `HALFCHUNKSIZE` (`int { get; }`, `WorldGeneration.HALFCHUNKSIZE`) — Property of type `int`.
+  - [public] `allowEarthquakes` (`bool`, `WorldGeneration.allowEarthquakes`) — Field of type `bool`.
+  - [public] `ambientLight` (`UnityEngine.Rendering.Universal.Light2D`, `WorldGeneration.ambientLight`) — Field of type `Light2D`.
+  - [public] `ambientTemperature` (`float`, `WorldGeneration.ambientTemperature`) — Field of type `float`.
+  - [public] `amountOfLayers` (`int`, `WorldGeneration.amountOfLayers`) — Field of type `int`.
+  - [public] `backgroundDrones` (`AudioClip[]`, `WorldGeneration.backgroundDrones`) — Field of type `AudioClip[]`.
+  - [public] `backgrounds` (`List<GameObject>`, `WorldGeneration.backgrounds`) — Field of type `List<GameObject>`.
+  - [public] `biomeDepth` (`int`, `WorldGeneration.biomeDepth`) — Field of type `int`.
+  - [public] `biomeOverride` (`WorldGeneration.OverrideSceneType`, `WorldGeneration.biomeOverride`) — Field of type `WorldGeneration.OverrideSceneType`.
+  - [non-public static, reflection/Harmony only] `biomeProfileNoise` (`float[]`, `WorldGeneration.biomeProfileNoise`) — Field of type `float[]`.
+  - [public] `biomeProfiles` (`UnityEngine.Rendering.VolumeProfile[]`, `WorldGeneration.biomeProfiles`) — Field of type `VolumeProfile[]`.
+  - [public] `biomeTitle` (`TMPro.TextMeshProUGUI`, `WorldGeneration.biomeTitle`) — Field of type `TextMeshProUGUI`.
+  - [public] `biomeTitles` (`string[]`, `WorldGeneration.biomeTitles`) — Field of type `string[]`.
+  - [public] `blockBreakPrefab` (`GameObject`, `WorldGeneration.blockBreakPrefab`) — Field of type `GameObject`.
+  - [public] `blockDamageSprites` (`Sprite[]`, `WorldGeneration.blockDamageSprites`) — Field of type `Sprite[]`.
+  - [public] `blockDamages` (`List<BlockDamage>`, `WorldGeneration.blockDamages`) — Field of type `List<BlockDamage>`.
+  - [non-public, reflection/Harmony only] `body` (`Body { get; }`, `WorldGeneration.body`) — Property of type `Body`.
+  - [non-public, reflection/Harmony only] `bonusTemperatureOffset` (`float`, `WorldGeneration.bonusTemperatureOffset`) — Field of type `float`.
+  - [public] `canStartMercRun` (`bool`, `WorldGeneration.canStartMercRun`) — Field of type `bool`.
+  - [public] `caveAudio` (`AudioSource`, `WorldGeneration.caveAudio`) — Field of type `AudioSource`.
+  - [non-public, reflection/Harmony only] `chip` (`Transform`, `WorldGeneration.chip`) — Field of type `Transform`.
+  - [public] `chunkHeight` (`uint`, `WorldGeneration.chunkHeight`) — Field of type `uint`.
+  - [non-public, reflection/Harmony only] `chunkScripts` (`ChunkScript[,]`, `WorldGeneration.chunkScripts`) — Field of type `ChunkScript[,]`.
+  - [public] `chunkWidth` (`uint`, `WorldGeneration.chunkWidth`) — Field of type `uint`.
+  - [non-public, reflection/Harmony only] `chunks` (`UnityEngine.Tilemaps.Tilemap[,]`, `WorldGeneration.chunks`) — Field of type `Tilemap[,]`.
+  - [public] `crimsonParticle` (`GameObject`, `WorldGeneration.crimsonParticle`) — Field of type `GameObject`.
+  - [public] `currentCurveProgress` (`float`, `WorldGeneration.currentCurveProgress`) — Field of type `float`.
+  - [public] `currentTempCurve` (`int`, `WorldGeneration.currentTempCurve`) — Field of type `int`.
+  - [public] `cutsceneActive` (`bool`, `WorldGeneration.cutsceneActive`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `cutsceneCoroutine` (`Coroutine`, `WorldGeneration.cutsceneCoroutine`) — Field of type `Coroutine`.
+  - [public] `cutsceneImages` (`Sprite[]`, `WorldGeneration.cutsceneImages`) — Field of type `Sprite[]`.
+  - [public] `cutsceneOver` (`UnityEngine.UI.Image`, `WorldGeneration.cutsceneOver`) — Field of type `Image`.
+  - [public] `cutsceneUnder` (`UnityEngine.UI.Image`, `WorldGeneration.cutsceneUnder`) — Field of type `Image`.
+  - [public] `debugStartDepth` (`int`, `WorldGeneration.debugStartDepth`) — Field of type `int`.
+  - [public] `defaultMat` (`Material`, `WorldGeneration.defaultMat`) — Field of type `Material`.
+  - [public] `doPod` (`bool`, `WorldGeneration.doPod`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `doingRegen` (`bool`, `WorldGeneration.doingRegen`) — Field of type `bool`.
+  - [public] `earthquakeDelay` (`float`, `WorldGeneration.earthquakeDelay`) — Field of type `float`.
+  - [public] `earthquakeIntensity` (`float`, `WorldGeneration.earthquakeIntensity`) — Field of type `float`.
+  - [public] `earthquakeSource` (`AudioSource`, `WorldGeneration.earthquakeSource`) — Field of type `AudioSource`.
+  - [public] `earthquakeTime` (`float`, `WorldGeneration.earthquakeTime`) — Field of type `float`.
+  - [public] `endlessLoops` (`int`, `WorldGeneration.endlessLoops`) — Field of type `int`.
+  - [public] `fogAmount` (`float`, `WorldGeneration.fogAmount`) — Field of type `float`.
+  - [public] `fogMat` (`Material`, `WorldGeneration.fogMat`) — Field of type `Material`.
+  - [public] `fogSprite` (`SpriteRenderer`, `WorldGeneration.fogSprite`) — Field of type `SpriteRenderer`.
+  - [public] `footstepDict` (`Dictionary<string,AudioClip[]>`, `WorldGeneration.footstepDict`) — Field of type `Dictionary<string,AudioClip[]>`.
+  - [public] `forceRain` (`bool`, `WorldGeneration.forceRain`) — Field of type `bool`.
+  - [public] `fungalRainMap` (`Texture2D`, `WorldGeneration.fungalRainMap`) — Field of type `Texture2D`.
+  - [public] `fungusRainIntensity` (`float`, `WorldGeneration.fungusRainIntensity`) — Field of type `float`.
+  - [public] `genPodSource` (`AudioSource`, `WorldGeneration.genPodSource`) — Field of type `AudioSource`.
+  - [public] `genRects` (`RectTransform[]`, `WorldGeneration.genRects`) — Field of type `RectTransform[]`.
+  - [public] `genTimePassed` (`float`, `WorldGeneration.genTimePassed`) — Field of type `float`.
+  - [public] `generatingWorld` (`bool`, `WorldGeneration.generatingWorld`) — Field of type `bool`.
+  - [public static] `globalDecayRate` (`float`, `WorldGeneration.globalDecayRate`) — Field of type `float`.
+  - [public] `glowMat` (`Material`, `WorldGeneration.glowMat`) — Field of type `Material`.
+  - [public] `halfHeight` (`uint { get; }`, `WorldGeneration.halfHeight`) — Property of type `uint`.
+  - [public] `halfWidth` (`uint { get; }`, `WorldGeneration.halfWidth`) — Property of type `uint`.
+  - [public] `hasRagdolled` (`bool`, `WorldGeneration.hasRagdolled`) — Field of type `bool`.
+  - [public] `height` (`uint`, `WorldGeneration.height`) — Field of type `uint`.
+  - [public] `iceGenCurve` (`AnimationCurve`, `WorldGeneration.iceGenCurve`) — Field of type `AnimationCurve`.
+  - [public] `iceMap` (`Texture2D`, `WorldGeneration.iceMap`) — Field of type `Texture2D`.
+  - [public] `iceMinGenCurve` (`AnimationCurve`, `WorldGeneration.iceMinGenCurve`) — Field of type `AnimationCurve`.
+  - [non-public, reflection/Harmony only] `instantiatingWorld` (`bool`, `WorldGeneration.instantiatingWorld`) — Field of type `bool`.
+  - [public] `isMercRun` (`bool`, `WorldGeneration.isMercRun`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `lastCameraPos` (`Vector3`, `WorldGeneration.lastCameraPos`) — Field of type `Vector3`.
+  - [non-public, reflection/Harmony only] `layerDescription` (`string`, `WorldGeneration.layerDescription`) — Field of type `string`.
+  - [public] `layerGenerationCharColors` (`Color[]`, `WorldGeneration.layerGenerationCharColors`) — Field of type `Color[]`.
+  - [public] `layerGenerationImages` (`Sprite[]`, `WorldGeneration.layerGenerationImages`) — Field of type `Sprite[]`.
+  - [non-public, reflection/Harmony only] `layerPrefix` (`string`, `WorldGeneration.layerPrefix`) — Field of type `string`.
+  - [public] `layerTimeSpent` (`float`, `WorldGeneration.layerTimeSpent`) — Field of type `float`.
+  - [public] `lineOfSight` (`bool`, `WorldGeneration.lineOfSight`) — Field of type `bool`.
+  - [public static] `lineOfSightEnabled` (`bool { get; }`, `WorldGeneration.lineOfSightEnabled`) — Property of type `bool`.
+  - [public] `loadingObject` (`GameObject`, `WorldGeneration.loadingObject`) — Field of type `GameObject`.
+  - [public] `loadingText` (`TMPro.TextMeshProUGUI`, `WorldGeneration.loadingText`) — Field of type `TextMeshProUGUI`.
+  - [public] `lootRarityMultiplier` (`float`, `WorldGeneration.lootRarityMultiplier`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `mainCam` (`Camera`, `WorldGeneration.mainCam`) — Field of type `Camera`.
+  - [public] `maxTimePerLayer` (`float`, `WorldGeneration.maxTimePerLayer`) — Field of type `float`.
+  - [public] `podImages` (`Sprite[]`, `WorldGeneration.podImages`) — Field of type `Sprite[]`.
+  - [public] `possibleFootSteps` (`string[]`, `WorldGeneration.possibleFootSteps`) — Field of type `string[]`.
+  - [public] `rainLoopSource` (`AudioSource`, `WorldGeneration.rainLoopSource`) — Field of type `AudioSource`.
+  - [public] `rainSprite` (`SpriteRenderer`, `WorldGeneration.rainSprite`) — Field of type `SpriteRenderer`.
+  - [public] `realTimeElapsed` (`float`, `WorldGeneration.realTimeElapsed`) — Field of type `float`.
+  - [public] `renderChunks` (`UnityEngine.Tilemaps.TilemapRenderer[,]`, `WorldGeneration.renderChunks`) — Field of type `TilemapRenderer[,]`.
+  - [public static] `runSettings` (`Dictionary<string,object>`, `WorldGeneration.runSettings`) — Field of type `Dictionary<string,object>`.
+  - [public] `savePanel` (`GameObject`, `WorldGeneration.savePanel`) — Field of type `GameObject`.
+  - [non-public, reflection/Harmony only] `skyColor` (`Color`, `WorldGeneration.skyColor`) — Field of type `Color`.
+  - [public] `skyColors` (`Gradient`, `WorldGeneration.skyColors`) — Field of type `Gradient`.
+  - [public] `skyMaterial` (`Material`, `WorldGeneration.skyMaterial`) — Field of type `Material`.
+  - [public] `soundMixerGroup` (`UnityEngine.Audio.AudioMixerGroup`, `WorldGeneration.soundMixerGroup`) — Field of type `AudioMixerGroup`.
+  - [public] `spawnableMagazines` (`string[]`, `WorldGeneration.spawnableMagazines`) — Field of type `string[]`.
+  - [non-public, reflection/Harmony only] `spawnedMercBall` (`bool`, `WorldGeneration.spawnedMercBall`) — Field of type `bool`.
+  - [public] `specialLightEnable` (`bool`, `WorldGeneration.specialLightEnable`) — Field of type `bool`.
+  - [public] `specialNullTile` (`UnityEngine.Tilemaps.Tile`, `WorldGeneration.specialNullTile`) — Field of type `Tile`.
+  - [non-public, reflection/Harmony only] `square` (`GameObject`, `WorldGeneration.square`) — Field of type `GameObject`.
+  - [public] `structureDamageGrad` (`Gradient`, `WorldGeneration.structureDamageGrad`) — Field of type `Gradient`.
+  - [public] `temperatureCurves` (`AnimationCurve[]`, `WorldGeneration.temperatureCurves`) — Field of type `AnimationCurve[]`.
+  - [public] `temperatureOffset` (`float`, `WorldGeneration.temperatureOffset`) — Field of type `float`.
+  - [public] `tileColors` (`Color[]`, `WorldGeneration.tileColors`) — Field of type `Color[]`.
+  - [public] `tiles` (`UnityEngine.Tilemaps.TileBase[]`, `WorldGeneration.tiles`) — Field of type `TileBase[]`.
+  - [public] `timeSinceFinishedGeneration` (`float`, `WorldGeneration.timeSinceFinishedGeneration`) — Field of type `float`.
+  - [public] `totalLootRarity` (`float { get; }`, `WorldGeneration.totalLootRarity`) — Property of type `float`.
+  - [public] `totalTrapRarity` (`float { get; }`, `WorldGeneration.totalTrapRarity`) — Property of type `float`.
+  - [public] `totalTraveled` (`int`, `WorldGeneration.totalTraveled`) — Field of type `int`.
+  - [public] `trapRarityMultiplier` (`float`, `WorldGeneration.trapRarityMultiplier`) — Field of type `float`.
+  - [public] `tutorialProfile` (`UnityEngine.Rendering.VolumeProfile`, `WorldGeneration.tutorialProfile`) — Field of type `VolumeProfile`.
+  - [public static] `unchipped` (`bool { get; }`, `WorldGeneration.unchipped`) — Property of type `bool`.
+  - [public] `unchippedMode` (`bool`, `WorldGeneration.unchippedMode`) — Field of type `bool`.
+  - [public] `width` (`uint`, `WorldGeneration.width`) — Field of type `uint`.
+  - [public static] `world` (`WorldGeneration`, `WorldGeneration.world`) — Field of type `WorldGeneration`.
+  - [non-public, reflection/Harmony only] `worldBlocks` (`ushort[,]`, `WorldGeneration.worldBlocks`) — Field of type `ushort[,]`.
+  - [public] `worldExists` (`bool { get; }`, `WorldGeneration.worldExists`) — Property of type `bool`.
+  - [public] `worldGrid` (`Grid`, `WorldGeneration.worldGrid`) — Field of type `Grid`.
+- **Harmony-точки:**
+  - [non-public static, reflection/Harmony only] `WorldGeneration.#cctor()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.#ctor()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.ApplyLayerModifiers()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.ApplySpecificModifier(int)` -> `void` — Returns `void` (int index).
+  - [non-public, reflection/Harmony only] `WorldGeneration.Awake()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.BiopodEnding()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.BiopodEndingAlt()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.BiopodEndingAlt2()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.BlockToChunkPos(Vector2Int)` -> `Vector2Int` — Returns `Vector2Int` (Vector2Int pos).
+  - [public] `WorldGeneration.BlockToWorldPos(Vector2Int)` -> `Vector2` — Returns `Vector2` (Vector2Int pos).
+  - [public] `WorldGeneration.Clear()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.ClearBlockDamages()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.ContinueRun()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.CreateBackground(string,UnityEngine.Tilemaps.Tilemap,int,bool)` -> `void` — Возвращает `void` (string path, UnityEngine.Tilemaps.Tilemap chunk, int sortOffset, bool glow).
+  - [public static] `WorldGeneration.CreateDamageNumber(Vector2,int)` -> `void` — Returns `void` (Vector2 pos, int num).
+  - [public static] `WorldGeneration.CreateExplosion(ExplosionParams)` -> `void` — Returns `void` (ExplosionParams param).
+  - [public] `WorldGeneration.CreateHitFlash(Sprite,Vector2,Quaternion,Color,Transform)` -> `void` — Returns `void` (Sprite sprite, Vector2 pos, Quaternion rot, Color clr, Transform follow).
+  - [public] `WorldGeneration.DamageBlock(Vector2,float,bool,bool)` -> `void` — Returns `void` (Vector2 pos, float dmg, bool hitSound, bool bonusMetal).
+  - [public] `WorldGeneration.DamageBlock(Vector2Int,float,bool,bool,bool)` -> `void` — Returns `void` (Vector2Int pos, float dmg, bool hitSound, bool bonusMetal, bool ignoreLoot).
+  - [public] `WorldGeneration.DisableAllChunks()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.DistributeEntities(GameObject,float,float,float,float,float,bool,bool,WorldGeneration.PlaceCheckDelegate,bool,Vector2,bool)` -> `void` — Returns `void` (GameObject basObj, float minPerChunk, float maxPerChunk, float spawnYOffset, float randomRotation, float spawnYOffsetDeviation, bool spawnInGround, bool randomFlip, WorldGeneration.PlaceCheckDelegate checkFunc, bool isTrap, Vector2 dir, bool forceFlip).
+  - [public] `WorldGeneration.DistributeMiniBarrels()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.DrawEmptyLine(ref Vector2Int,ref Vector2Int,int)` -> `void` — Returns `void` (ref Vector2Int a, ref Vector2Int b, int thickness).
+  - [public] `WorldGeneration.DrawLine(ref Vector2Int,ref Vector2Int,int,ushort)` -> `void` — Returns `void` (ref Vector2Int a, ref Vector2Int b, int thickness, ushort block).
+  - [public] `WorldGeneration.EscapeEnding()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.FinishWorldGeneration()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.GenerateBigMushroom(Vector2Int)` -> `void` — Returns `void` (Vector2Int pos).
+  - [public] `WorldGeneration.GenerateBlockCircle(Vector2,int,ushort,float,float,bool,bool,bool)` -> `void` — Returns `void` (Vector2 pos, int size, ushort block, float chance, float chanceEnd, bool autoUpdateChunk, bool force, bool ignoreInfinirock).
+  - [non-public, reflection/Harmony only] `WorldGeneration.GenerateCollapsedPods(float)` -> `void` — Returns `void` (float amt).
+  - [non-public, reflection/Harmony only] `WorldGeneration.GenerateDropCapsules(float)` -> `void` — Returns `void` (float amt).
+  - [public] `WorldGeneration.GenerateEntityAtPos(Vector2,GameObject)` -> `void` — Returns `void` (Vector2 pos, GameObject basObj).
+  - [non-public, reflection/Harmony only] `WorldGeneration.GenerateLifePods(float)` -> `void` — Returns `void` (float amt).
+  - [public] `WorldGeneration.GenerateObjectAtPos(Vector2Int,UnityEngine.Tilemaps.Tilemap,float,bool)` -> `void` — Возвращает `void` (Vector2Int pos, UnityEngine.Tilemaps.Tilemap tilemap, float blockChance, bool genMode).
+  - [public] `WorldGeneration.GenerateObjectAtPosFast(Vector2Int,UnityEngine.Tilemaps.Tilemap)` -> `void` — Возвращает `void` (Vector2Int pos, UnityEngine.Tilemaps.Tilemap tilemap).
+  - [public] `WorldGeneration.GenerateOres(bool)` -> `void` — Returns `void` (bool forceTitanium).
+  - [public] `WorldGeneration.GenerateTree(Vector2Int)` -> `void` — Returns `void` (Vector2Int pos).
+  - [non-public, reflection/Harmony only] `WorldGeneration.GenerateWorld()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.GeothermalLavaCool()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.GetBackgroundColor()` -> `Color` — Returns `Color`.
+  - [public] `WorldGeneration.GetBlock(Vector2)` -> `ushort` — Returns `ushort` (Vector2 pos).
+  - [public] `WorldGeneration.GetBlock(Vector2Int)` -> `ushort` — Returns `ushort` (Vector2Int pos).
+  - [public] `WorldGeneration.GetBlockDamage(Vector2Int)` -> `BlockDamage` — Returns `BlockDamage` (Vector2Int pos).
+  - [public] `WorldGeneration.GetBlockInfo(ushort)` -> `BlockInfo` — Returns `BlockInfo` (ushort block).
+  - [public] `WorldGeneration.GetClosestChunk(Vector2Int)` -> `UnityEngine.Tilemaps.Tilemap` — Returns `Tilemap` (Vector2Int pos).
+  - [public] `WorldGeneration.GetClosestChunkRenderer(Vector2Int)` -> `UnityEngine.Tilemaps.TilemapRenderer` — Returns `TilemapRenderer` (Vector2Int pos).
+  - [public] `WorldGeneration.GetClosestChunkScript(Vector2)` -> `ChunkScript` — Returns `ChunkScript` (Vector2 poss).
+  - [public] `WorldGeneration.GetClosestChunkScript(Vector2Int)` -> `ChunkScript` — Returns `ChunkScript` (Vector2Int pos).
+  - [public static] `WorldGeneration.GetRunSettingBool(string)` -> `bool` — Returns `bool` (string name).
+  - [public static] `WorldGeneration.GetRunSettingFloat(string)` -> `float` — Returns `float` (string name).
+  - [public static] `WorldGeneration.GetRunSettingInt(string)` -> `int` — Returns `int` (string name).
+  - [public] `WorldGeneration.IncreaseDepthByLayer()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.InstantiateWorld(bool)` -> `IEnumerator` — Returns `IEnumerator` (bool generate).
+  - [public] `WorldGeneration.Linecast(Vector2,Vector2,out Vector2,out float)` -> `bool` — Returns `bool` (Vector2 startWorld, Vector2 endWorld, out Vector2 hitEntryPosition, out float distance).
+  - [public] `WorldGeneration.MercEnding()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.OnDestroy()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.PlaceCrystals()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.PlaceLiquids(float,byte,int)` -> `void` — Returns `void` (float perChunk, byte type, int maxFill).
+  - [public] `WorldGeneration.PlayerLayerDepthMeters()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.PlayerLayerDepthUnits()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.PlayerTotalDepthMeters()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.PlayerTotalDepthUnits()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.RadlineLayerDepthMeters()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.RadlineLayerDepthUnits()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.RadlineTotalDepthMeters()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.RadlineTotalDepthString()` -> `string` — Returns `string`.
+  - [public] `WorldGeneration.RandomStepSound(string)` -> `AudioClip` — Returns `AudioClip` (string step).
+  - [public] `WorldGeneration.RandomizeTileTransforms()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.RegenerateWorld(bool)` -> `IEnumerator` — Returns `IEnumerator` (bool twice).
+  - [non-public, reflection/Harmony only] `WorldGeneration.ReloadScene()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.ResetLayerModifiers()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.SaveAndExit()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.SetBlock(Vector2,ushort)` -> `void` — Returns `void` (Vector2 pos, ushort block).
+  - [public] `WorldGeneration.SetBlock(Vector2Int,ushort)` -> `void` — Returns `void` (Vector2Int pos, ushort block).
+  - [public] `WorldGeneration.SetBlock(int,int,ushort)` -> `void` — Returns `void` (int x, int y, ushort block).
+  - [public] `WorldGeneration.SetBlockNoUpdate(Vector2Int,ushort)` -> `void` — Returns `void` (Vector2Int pos, ushort block).
+  - [public] `WorldGeneration.SetFog(float)` -> `void` — Returns `void` (float fog).
+  - [non-public, reflection/Harmony only] `WorldGeneration.SetGameWon()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.SetLoadingText(string)` -> `void` — Returns `void` (string localetext).
+  - [public] `WorldGeneration.SetLoadingTextNoLocale(string)` -> `void` — Returns `void` (string text).
+  - [public] `WorldGeneration.SetUnchipped(bool)` -> `void` — Returns `void` (bool unchipped).
+  - [public] `WorldGeneration.SimpleBlockCircle(Vector2Int,int,ushort)` -> `void` — Returns `void` (Vector2Int pos, int size, ushort block).
+  - [non-public, reflection/Harmony only] `WorldGeneration.Start()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.SurfaceBreachCutscene()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.TotalDepthString()` -> `string` — Returns `string`.
+  - [public static] `WorldGeneration.TotalRunTime()` -> `float` — Returns `float`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.Update()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.UpdateAllBackgroundColors()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.UpdateAmbientLight()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.UpdateBiomePostProcess()` -> `void` — Returns `void`.
+  - [public] `WorldGeneration.UpdateChunk(Vector2Int)` -> `void` — Returns `void` (Vector2Int chunk).
+  - [public] `WorldGeneration.UpdateChunkClosest(Vector2Int)` -> `void` — Returns `void` (Vector2Int pos).
+  - [public] `WorldGeneration.UpdateChunkVisibility()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.UpdateTile(Vector2Int)` -> `void` — Returns `void` (Vector2Int pos).
+  - [public] `WorldGeneration.UpdateWorld()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldCreateBackground()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldGenerateStructures()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldGenerateTerrain()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldGenerateWorldBorders()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.WorldPlaceChip()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldPlaceEntities()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldPlacePlayer()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.WorldPreprocess()` -> `IEnumerator` — Returns `IEnumerator`.
+  - [public] `WorldGeneration.WorldToBlockPos(Vector2)` -> `Vector2Int` — Returns `Vector2Int` (Vector2 pos).
+  - [public] `WorldGeneration.get_HALFCHUNKSIZE()` -> `int` — Returns `int`.
+  - [non-public, reflection/Harmony only] `WorldGeneration.get_body()` -> `Body` — Returns `Body`.
+  - [public] `WorldGeneration.get_halfHeight()` -> `uint` — Returns `uint`.
+  - [public] `WorldGeneration.get_halfWidth()` -> `uint` — Returns `uint`.
+  - [public static] `WorldGeneration.get_lineOfSightEnabled()` -> `bool` — Returns `bool`.
+  - [public] `WorldGeneration.get_totalLootRarity()` -> `float` — Returns `float`.
+  - [public] `WorldGeneration.get_totalTrapRarity()` -> `float` — Returns `float`.
+  - [public static] `WorldGeneration.get_unchipped()` -> `bool` — Returns `bool`.
+  - [public] `WorldGeneration.get_worldExists()` -> `bool` — Returns `bool`.
+  - [public] `WorldGeneration.isSoil(Vector2Int)` -> `bool` — Returns `bool` (Vector2Int pos).
+  - [public static] `WorldGeneration.lehmer64(ulong)` -> `ulong` — Returns `ulong` (ulong state).
+- **Связи:** `BatteryItem`, `BlockDamage`, `BlockInfo`, `Body`, `BuildingEntity`, `ChunkScript`, `ConsoleScript`, `ExplosionParams`, `FluidManager`, `GlobalDark`
+
+### `WorldGeneration+OverrideSceneType` (`WorldGeneration.cs`) [public]
+- **Роль:** Enum; fields: 3, properties: 0, methods: 0.
+- **Поля:**
+  - [public static] `Debug` (`WorldGeneration.OverrideSceneType`, `WorldGeneration+OverrideSceneType.Debug`) — Field of type `WorldGeneration.OverrideSceneType`.
+  - [public static] `None` (`WorldGeneration.OverrideSceneType`, `WorldGeneration+OverrideSceneType.None`) — Field of type `WorldGeneration.OverrideSceneType`.
+  - [public static] `Tutorial` (`WorldGeneration.OverrideSceneType`, `WorldGeneration+OverrideSceneType.Tutorial`) — Field of type `WorldGeneration.OverrideSceneType`.
+- **Harmony-точки:** нет.
+
+### `WorldGeneration+PlaceCheckDelegate` (`WorldGeneration.cs`) [public]
+- **Роль:** Delegate (: `MulticastDelegate`); fields: 0, properties: 0, methods: 4.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `WorldGeneration+PlaceCheckDelegate.#ctor(object,IntPtr)` -> `void` — Returns `void` (object object, IntPtr method).
+  - [public] `WorldGeneration+PlaceCheckDelegate.BeginInvoke(Vector2Int,AsyncCallback,object)` -> `IAsyncResult` — Returns `IAsyncResult` (Vector2Int pos, AsyncCallback callback, object object).
+  - [public] `WorldGeneration+PlaceCheckDelegate.EndInvoke(IAsyncResult)` -> `bool` — Returns `bool` (IAsyncResult result).
+  - [public] `WorldGeneration+PlaceCheckDelegate.Invoke(Vector2Int)` -> `bool` — Returns `bool` (Vector2Int pos).
+
+### `WorldSaveData` (`WorldSaveData.cs`) [public]
+- **Роль:** Class (: `object`); fields: 2, properties: 0, methods: 1.
+- **Поля:**
+  - [public] `chunkHeight` (`uint`, `WorldSaveData.chunkHeight`) — Field of type `uint`.
+  - [public] `chunkWidth` (`uint`, `WorldSaveData.chunkWidth`) — Field of type `uint`.
+- **Harmony-точки:**
+  - [public] `WorldSaveData.#ctor()` -> `void` — Returns `void`.
+
+### `WoundView` (`WoundView.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 117, properties: 0, methods: 14.
+- **Поля:**
+  - [public] `armorMode` (`bool`, `WoundView.armorMode`) — Field of type `bool`.
+  - [non-public, reflection/Harmony only] `audio` (`AudioSource`, `WoundView.audio`) — Field of type `AudioSource`.
+  - [public] `bigLimbTitle` (`TMPro.TextMeshProUGUI`, `WoundView.bigLimbTitle`) — Field of type `TextMeshProUGUI`.
+  - [public] `bleedGradient` (`Gradient`, `WoundView.bleedGradient`) — Field of type `Gradient`.
+  - [public] `bleedImage` (`UnityEngine.UI.Image`, `WoundView.bleedImage`) — Field of type `Image`.
+  - [public] `bleedText` (`TMPro.TextMeshProUGUI`, `WoundView.bleedText`) — Field of type `TextMeshProUGUI`.
+  - [public] `bloodFill` (`UnityEngine.UI.Image`, `WoundView.bloodFill`) — Field of type `Image`.
+  - [public] `bloodText` (`TMPro.TextMeshProUGUI`, `WoundView.bloodText`) — Field of type `TextMeshProUGUI`.
+  - [public] `body` (`Body`, `WoundView.body`) — Field of type `Body`.
+  - [public] `bodyStatText` (`TMPro.TextMeshProUGUI`, `WoundView.bodyStatText`) — Field of type `TextMeshProUGUI`.
+  - [public] `bothEyesGoneImage` (`UnityEngine.UI.Image`, `WoundView.bothEyesGoneImage`) — Field of type `Image`.
+  - [public] `bpmText` (`TMPro.TextMeshProUGUI`, `WoundView.bpmText`) — Field of type `TextMeshProUGUI`.
+  - [public] `brainFill` (`UnityEngine.UI.Image`, `WoundView.brainFill`) — Field of type `Image`.
+  - [public] `brainHealthText` (`TMPro.TextMeshProUGUI`, `WoundView.brainHealthText`) — Field of type `TextMeshProUGUI`.
+  - [public] `cInfo` (`int[]`, `WoundView.cInfo`) — Field of type `int[]`.
+  - [public] `cargoImage` (`UnityEngine.UI.Image`, `WoundView.cargoImage`) — Field of type `Image`.
+  - [public] `checkTime` (`float`, `WoundView.checkTime`) — Field of type `float`.
+  - [public] `conscText` (`TMPro.TextMeshProUGUI`, `WoundView.conscText`) — Field of type `TextMeshProUGUI`.
+  - [public] `critTextColor` (`Color`, `WoundView.critTextColor`) — Field of type `Color`.
+  - [public] `criticalPanel` (`GameObject`, `WoundView.criticalPanel`) — Field of type `GameObject`.
+  - [non-public, reflection/Harmony only] `criticalText` (`TMPro.TextMeshProUGUI`, `WoundView.criticalText`) — Field of type `TextMeshProUGUI`.
+  - [non-public, reflection/Harmony only] `didThump` (`bool`, `WoundView.didThump`) — Field of type `bool`.
+  - [public] `disableWhenUnchipped` (`List<GameObject>`, `WoundView.disableWhenUnchipped`) — Field of type `List<GameObject>`.
+  - [public] `disfiguredIcon` (`UnityEngine.UI.Image`, `WoundView.disfiguredIcon`) — Field of type `Image`.
+  - [public] `disfiguredImage` (`UnityEngine.UI.Image`, `WoundView.disfiguredImage`) — Field of type `Image`.
+  - [public] `energyText` (`TMPro.TextMeshProUGUI`, `WoundView.energyText`) — Field of type `TextMeshProUGUI`.
+  - [public] `eyeGoneImage` (`UnityEngine.UI.Image`, `WoundView.eyeGoneImage`) — Field of type `Image`.
+  - [public] `eyeIcon` (`UnityEngine.UI.Image`, `WoundView.eyeIcon`) — Field of type `Image`.
+  - [public static] `firmwareVer` (`string`, `WoundView.firmwareVer`) — Field of type `string`.
+  - [public] `flaskBroken` (`Sprite`, `WoundView.flaskBroken`) — Field of type `Sprite`.
+  - [public] `flaskGood` (`Sprite`, `WoundView.flaskGood`) — Field of type `Sprite`.
+  - [public] `foodFill` (`UnityEngine.UI.Image`, `WoundView.foodFill`) — Field of type `Image`.
+  - [public] `happinessIcon` (`UnityEngine.UI.Image`, `WoundView.happinessIcon`) — Field of type `Image`.
+  - [public] `happyText` (`TMPro.TextMeshProUGUI`, `WoundView.happyText`) — Field of type `TextMeshProUGUI`.
+  - [public] `headCharSprites` (`Sprite[]`, `WoundView.headCharSprites`) — Field of type `Sprite[]`.
+  - [public] `heartGradient` (`RectTransform`, `WoundView.heartGradient`) — Field of type `RectTransform`.
+  - [public] `heartMask` (`UnityEngine.UI.Image`, `WoundView.heartMask`) — Field of type `Image`.
+  - [public] `heartNormal` (`Sprite`, `WoundView.heartNormal`) — Field of type `Sprite`.
+  - [non-public, reflection/Harmony only] `heartProg` (`float`, `WoundView.heartProg`) — Field of type `float`.
+  - [public] `heartStopped` (`Sprite`, `WoundView.heartStopped`) — Field of type `Sprite`.
+  - [public] `hemothoraxFill` (`FilledImagePP`, `WoundView.hemothoraxFill`) — Field of type `FilledImagePP`.
+  - [public] `hungerText` (`TMPro.TextMeshProUGUI`, `WoundView.hungerText`) — Field of type `TextMeshProUGUI`.
+  - [non-public, reflection/Harmony only] `iconObj` (`List<GameObject>`, `WoundView.iconObj`) — Field of type `List<GameObject>`.
+  - [public] `icons` (`Sprite[]`, `WoundView.icons`) — Field of type `Sprite[]`.
+  - [public] `immunityText` (`TMPro.TextMeshProUGUI`, `WoundView.immunityText`) — Field of type `TextMeshProUGUI`.
+  - [public] `infecText` (`TMPro.TextMeshProUGUI`, `WoundView.infecText`) — Field of type `TextMeshProUGUI`.
+  - [public] `limbArmorGradient` (`Gradient`, `WoundView.limbArmorGradient`) — Field of type `Gradient`.
+  - [public] `limbBleedFill` (`FilledImagePP`, `WoundView.limbBleedFill`) — Field of type `FilledImagePP`.
+  - [public] `limbBleedOuterImage` (`UnityEngine.UI.Image`, `WoundView.limbBleedOuterImage`) — Field of type `Image`.
+  - [public] `limbBleedText` (`TMPro.TextMeshProUGUI`, `WoundView.limbBleedText`) — Field of type `TextMeshProUGUI`.
+  - [public] `limbDislocatedSprite` (`Sprite`, `WoundView.limbDislocatedSprite`) — Field of type `Sprite`.
+  - [public] `limbForceFill` (`FilledImagePP`, `WoundView.limbForceFill`) — Field of type `FilledImagePP`.
+  - [public] `limbForceText` (`TMPro.TextMeshProUGUI`, `WoundView.limbForceText`) — Field of type `TextMeshProUGUI`.
+  - [public] `limbFractureImage` (`UnityEngine.UI.Image`, `WoundView.limbFractureImage`) — Field of type `Image`.
+  - [public] `limbFracturedSprite` (`Sprite`, `WoundView.limbFracturedSprite`) — Field of type `Sprite`.
+  - [public] `limbHealTimeText` (`TMPro.TextMeshProUGUI`, `WoundView.limbHealTimeText`) — Field of type `TextMeshProUGUI`.
+  - [public] `limbImageFlash` (`float[]`, `WoundView.limbImageFlash`) — Field of type `float[]`.
+  - [public] `limbImageLerp` (`float[]`, `WoundView.limbImageLerp`) — Field of type `float[]`.
+  - [public] `limbImages` (`UnityEngine.UI.Image[]`, `WoundView.limbImages`) — Field of type `Image[]`.
+  - [public] `limbLookingAt` (`int`, `WoundView.limbLookingAt`) — Field of type `int`.
+  - [public] `limbNameText` (`TMPro.TextMeshProUGUI`, `WoundView.limbNameText`) — Field of type `TextMeshProUGUI`.
+  - [public] `limbPainText` (`TMPro.TextMeshProUGUI`, `WoundView.limbPainText`) — Field of type `TextMeshProUGUI`.
+  - [public] `limbTooltips` (`UITooltip[]`, `WoundView.limbTooltips`) — Field of type `UITooltip[]`.
+  - [public] `limbTransforms` (`Transform[]`, `WoundView.limbTransforms`) — Field of type `Transform[]`.
+  - [public] `lungFill1` (`FilledImagePP`, `WoundView.lungFill1`) — Field of type `FilledImagePP`.
+  - [public] `lungFill2` (`FilledImagePP`, `WoundView.lungFill2`) — Field of type `FilledImagePP`.
+  - [public] `mainStatsTrans` (`Transform`, `WoundView.mainStatsTrans`) — Field of type `Transform`.
+  - [public] `miseryText` (`TMPro.TextMeshProUGUI`, `WoundView.miseryText`) — Field of type `TextMeshProUGUI`.
+  - [public] `modeToggleArmor` (`Sprite`, `WoundView.modeToggleArmor`) — Field of type `Sprite`.
+  - [public] `modeToggleHealth` (`Sprite`, `WoundView.modeToggleHealth`) — Field of type `Sprite`.
+  - [public] `modeToggleImage` (`UnityEngine.UI.Image`, `WoundView.modeToggleImage`) — Field of type `Image`.
+  - [public] `moodIcons` (`Sprite[]`, `WoundView.moodIcons`) — Field of type `Sprite[]`.
+  - [public] `muscleFill` (`UnityEngine.UI.Image`, `WoundView.muscleFill`) — Field of type `Image`.
+  - [public] `muscleText` (`TMPro.TextMeshProUGUI`, `WoundView.muscleText`) — Field of type `TextMeshProUGUI`.
+  - [public] `nameText` (`TMPro.TextMeshProUGUI`, `WoundView.nameText`) — Field of type `TextMeshProUGUI`.
+  - [public] `napbutton` (`UnityEngine.UI.Button`, `WoundView.napbutton`) — Field of type `Button`.
+  - [public] `noBleed` (`Sprite`, `WoundView.noBleed`) — Field of type `Sprite`.
+  - [public] `normalTextColor` (`Color`, `WoundView.normalTextColor`) — Field of type `Color`.
+  - [public] `opiumBack` (`UnityEngine.UI.Image`, `WoundView.opiumBack`) — Field of type `Image`.
+  - [public] `opiumFill` (`FilledImagePP`, `WoundView.opiumFill`) — Field of type `FilledImagePP`.
+  - [public] `opiumText` (`TMPro.TextMeshProUGUI`, `WoundView.opiumText`) — Field of type `TextMeshProUGUI`.
+  - [public] `origPositions` (`Vector2[]`, `WoundView.origPositions`) — Field of type `Vector2[]`.
+  - [public] `overfeedFill` (`UnityEngine.UI.Image`, `WoundView.overfeedFill`) — Field of type `Image`.
+  - [public] `overhydrateFill` (`UnityEngine.UI.Image`, `WoundView.overhydrateFill`) — Field of type `Image`.
+  - [public] `oxyText` (`TMPro.TextMeshProUGUI`, `WoundView.oxyText`) — Field of type `TextMeshProUGUI`.
+  - [public] `painText` (`TMPro.TextMeshProUGUI`, `WoundView.painText`) — Field of type `TextMeshProUGUI`.
+  - [public] `radFill` (`FilledImagePP`, `WoundView.radFill`) — Field of type `FilledImagePP`.
+  - [public] `radText` (`TMPro.TextMeshProUGUI`, `WoundView.radText`) — Field of type `TextMeshProUGUI`.
+  - [public] `respiratoryText` (`TMPro.TextMeshProUGUI`, `WoundView.respiratoryText`) — Field of type `TextMeshProUGUI`.
+  - [public] `sickText` (`TMPro.TextMeshProUGUI`, `WoundView.sickText`) — Field of type `TextMeshProUGUI`.
+  - [public] `skillBars` (`FilledImagePP[]`, `WoundView.skillBars`) — Field of type `FilledImagePP[]`.
+  - [public] `skillTexts` (`TMPro.TextMeshProUGUI[]`, `WoundView.skillTexts`) — Field of type `TextMeshProUGUI[]`.
+  - [public] `skinFill` (`UnityEngine.UI.Image`, `WoundView.skinFill`) — Field of type `Image`.
+  - [public] `skinText` (`TMPro.TextMeshProUGUI`, `WoundView.skinText`) — Field of type `TextMeshProUGUI`.
+  - [public] `sleepImage` (`UnityEngine.UI.Image`, `WoundView.sleepImage`) — Field of type `Image`.
+  - [public] `sleepTip` (`UITooltip`, `WoundView.sleepTip`) — Field of type `UITooltip`.
+  - [public] `specialUseButton` (`GameObject`, `WoundView.specialUseButton`) — Field of type `GameObject`.
+  - [public] `specialUseText` (`TMPro.TextMeshProUGUI`, `WoundView.specialUseText`) — Field of type `TextMeshProUGUI`.
+  - [public] `specialUseTip` (`UITooltip`, `WoundView.specialUseTip`) — Field of type `UITooltip`.
+  - [public] `speciesText` (`TMPro.TextMeshProUGUI`, `WoundView.speciesText`) — Field of type `TextMeshProUGUI`.
+  - [public static] `specimenId` (`int`, `WoundView.specimenId`) — Field of type `int`.
+  - [public] `tempFill` (`UnityEngine.UI.Image`, `WoundView.tempFill`) — Field of type `Image`.
+  - [public] `tempText` (`TMPro.TextMeshProUGUI`, `WoundView.tempText`) — Field of type `TextMeshProUGUI`.
+  - [public] `thirstFill` (`UnityEngine.UI.Image`, `WoundView.thirstFill`) — Field of type `Image`.
+  - [public] `thirstText` (`TMPro.TextMeshProUGUI`, `WoundView.thirstText`) — Field of type `TextMeshProUGUI`.
+  - [public] `timeOpen` (`float`, `WoundView.timeOpen`) — Field of type `float`.
+  - [public] `timeTextBar` (`TMPro.TextMeshProUGUI`, `WoundView.timeTextBar`) — Field of type `TextMeshProUGUI`.
+  - [public] `timeTextBottom` (`TMPro.TextMeshProUGUI`, `WoundView.timeTextBottom`) — Field of type `TextMeshProUGUI`.
+  - [public] `toxinBack` (`UnityEngine.UI.Image`, `WoundView.toxinBack`) — Field of type `Image`.
+  - [public] `toxinFill` (`FilledImagePP`, `WoundView.toxinFill`) — Field of type `FilledImagePP`.
+  - [public] `toxinText` (`TMPro.TextMeshProUGUI`, `WoundView.toxinText`) — Field of type `TextMeshProUGUI`.
+  - [public] `versionText` (`TMPro.TextMeshProUGUI`, `WoundView.versionText`) — Field of type `TextMeshProUGUI`.
+  - [public static] `view` (`WoundView`, `WoundView.view`) — Field of type `WoundView`.
+  - [public] `warningSymbol` (`UnityEngine.UI.Image`, `WoundView.warningSymbol`) — Field of type `Image`.
+  - [public] `weightText` (`TMPro.TextMeshProUGUI`, `WoundView.weightText`) — Field of type `TextMeshProUGUI`.
+  - [public] `workoutList` (`GameObject`, `WoundView.workoutList`) — Field of type `GameObject`.
+  - [public] `yesBleed` (`Sprite`, `WoundView.yesBleed`) — Field of type `Sprite`.
+- **Harmony-точки:**
+  - [public] `WoundView.#ctor()` -> `void` — Returns `void`.
+  - [public] `WoundView.AddImageToLimb(Limb,Sprite,bool,WoundView.LimbCondition)` -> `UnityEngine.UI.Image` — Returns `Image` (Limb limb, Sprite sprite, bool flip, WoundView.LimbCondition removeCondition).
+  - [non-public, reflection/Harmony only] `WoundView.Awake()` -> `void` — Returns `void`.
+  - [public] `WoundView.BleedImageFromLimb(Limb)` -> `ValueTuple<Sprite,Color>` — Returns `ValueTuple<Sprite,Color>` (Limb limb).
+  - [public] `WoundView.FlashText(TMPro.TextMeshProUGUI,bool)` -> `void` — Возвращает `void` (TMPro.TextMeshProUGUI text, bool flash).
+  - [public] `WoundView.GenerateIcon(Vector2,Sprite)` -> `UnityEngine.UI.Image` — Returns `Image` (Vector2 pos, Sprite image).
+  - [non-public, reflection/Harmony only] `WoundView.LayerTimerDisplay()` -> `void` — Returns `void`.
+  - [public] `WoundView.SetCharDetails(int,int,int,int)` -> `void` — Returns `void` (int height, int age, int id, int ver).
+  - [non-public, reflection/Harmony only] `WoundView.Start()` -> `void` — Returns `void`.
+  - [public] `WoundView.TakeANap()` -> `void` — Returns `void`.
+  - [public] `WoundView.ToggleMode()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WoundView.Update()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `WoundView.UpdateSkillUI()` -> `void` — Returns `void`.
+  - [public] `WoundView.UpdateView()` -> `void` — Returns `void`.
+- **Связи:** `Body`, `FilledImagePP`, `Limb`, `Locale`, `PlayerCamera`, `Skills`, `UITooltip`, `Units`, `Utils`, `WorldGeneration`
+
+### `WoundView+LimbCondition` (`WoundView.cs`) [public]
+- **Роль:** Delegate (: `MulticastDelegate`); fields: 0, properties: 0, methods: 4.
+- **Поля:** нет.
+- **Harmony-точки:**
+  - [public] `WoundView+LimbCondition.#ctor(object,IntPtr)` -> `void` — Returns `void` (object object, IntPtr method).
+  - [public] `WoundView+LimbCondition.BeginInvoke(Limb,AsyncCallback,object)` -> `IAsyncResult` — Returns `IAsyncResult` (Limb limb, AsyncCallback callback, object object).
+  - [public] `WoundView+LimbCondition.EndInvoke(IAsyncResult)` -> `bool` — Returns `bool` (IAsyncResult result).
+  - [public] `WoundView+LimbCondition.Invoke(Limb)` -> `bool` — Returns `bool` (Limb limb).
+- **Связи:** `Limb`
+
+### `WoundViewLimb` (`WoundViewLimb.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 2.
+- **Поля:**
+  - [public] `limb` (`int`, `WoundViewLimb.limb`) — Field of type `int`.
+  - [public] `woundview` (`WoundView`, `WoundViewLimb.woundview`) — Field of type `WoundView`.
+- **Harmony-точки:**
+  - [public] `WoundViewLimb.#ctor()` -> `void` — Returns `void`.
+  - [public] `WoundViewLimb.OnPointerEnter(UnityEngine.EventSystems.PointerEventData)` -> `void` — Возвращает `void` (UnityEngine.EventSystems.PointerEventData eventData).
+- **Связи:** `PlayerCamera`, `WoundView`
+
+### `XalorisScript` (`XalorisScript.cs`) [public]
+- **Роль:** Class (: `MonoBehaviour`); fields: 2, properties: 0, methods: 4.
+- **Поля:**
+  - [non-public, reflection/Harmony only] `lastTime` (`float`, `XalorisScript.lastTime`) — Field of type `float`.
+  - [non-public, reflection/Harmony only] `sys` (`ParticleSystem`, `XalorisScript.sys`) — Field of type `ParticleSystem`.
+- **Harmony-точки:**
+  - [public] `XalorisScript.#ctor()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `XalorisScript.OnDestroy()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `XalorisScript.OnWillRenderObject()` -> `void` — Returns `void`.
+  - [non-public, reflection/Harmony only] `XalorisScript.Start()` -> `void` — Returns `void`.
+- **Связи:** `PlayerCamera`
