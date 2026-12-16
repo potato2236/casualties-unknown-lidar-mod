@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Registers the 5 crafting recipes for the LiDAR progression tree (Upgraded Scanner,

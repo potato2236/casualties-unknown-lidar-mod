@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Odradek-exclusive smart Threat Tracker. When worn with the Threat Tracker Chip and powered,

@@ -2,7 +2,7 @@ using System;
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Binds the scanner settings from BepInEx config and lets the in-game overlay write the current
@@ -214,7 +214,7 @@ namespace MyCoolMod69.Features.LidarScanner
             if (_trackerUpkeepPerSec != null) _trackerUpkeepPerSec.Value = LidarSettings.TrackerUpkeepPerSec;
 
             _file.Save();
-            Debug.Log("[MyCoolMod69] LiDAR scanner settings saved to config.");
+            Debug.Log("[CU_LiDAR_Blackout] LiDAR scanner settings saved to config.");
         }
 
         public static void ResetToDefaults()

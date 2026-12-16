@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// In-game IMGUI overlay with the live scanner settings (<see cref="LidarSettings.OverlayKey"/>)
@@ -8,7 +8,7 @@ namespace MyCoolMod69.Features.LidarScanner
     /// </summary>
     public sealed class LidarOverlay : MonoBehaviour
     {
-        private const string RootName = "MyCoolMod69_LidarOverlay";
+        private const string RootName = "CU_LiDAR_Blackout_LidarOverlay";
 
         private static LidarOverlay _instance;
         private static string _hintText;

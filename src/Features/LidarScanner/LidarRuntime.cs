@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Persistent helper that advances the gradual sweep, handles the F7 debug blackout/vision
@@ -20,7 +20,7 @@ namespace MyCoolMod69.Features.LidarScanner
             if (_instance != null)
                 return;
 
-            var go = new GameObject("MyCoolMod69_LidarRuntime");
+            var go = new GameObject("CU_LiDAR_Blackout_LidarRuntime");
             Object.DontDestroyOnLoad(go);
             go.hideFlags = HideFlags.HideAndDontSave;
             _instance = go.AddComponent<LidarRuntimeBehaviour>();

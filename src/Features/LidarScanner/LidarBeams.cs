@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Short-lived laser beams drawn from the emitter to every scanned hit point (Scanner Sombre
@@ -84,7 +84,7 @@ namespace MyCoolMod69.Features.LidarScanner
             if (_root != null)
                 return;
 
-            _root = new GameObject("MyCoolMod69_LidarBeams");
+            _root = new GameObject("CU_LiDAR_Blackout_LidarBeams");
             Object.DontDestroyOnLoad(_root);
             _root.hideFlags = HideFlags.HideAndDontSave;
 

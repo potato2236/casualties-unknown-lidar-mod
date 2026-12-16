@@ -11,9 +11,9 @@ game:
   bepinex_hide_manager: true # recommended true in BepInEx/config/BepInEx.cfg
 
 mod:
-  project_name: "MyCoolMod69"
-  assembly_name: "MyCoolMod69"
-  plugin_guid: "com.palim.mycoolmod69"
+  project_name: "CU_LiDAR_Blackout"
+  assembly_name: "CU_LiDAR_Blackout"
+  plugin_guid: "com.potato2236.cu_lidar_blackout"
   target_framework: "netstandard2.1"  # net35 | netstandard2.0 | netstandard2.1
   src_dir: "src"
 

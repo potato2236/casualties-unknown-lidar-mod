@@ -1,15 +1,15 @@
 using BepInEx;
 using HarmonyLib;
-using MyCoolMod69.Features.LidarScanner;
+using CU_LiDAR_Blackout.Features.LidarScanner;
 
-namespace MyCoolMod69
+namespace CU_LiDAR_Blackout
 {
     [BepInPlugin(PLUGIN_GUID, PLUGIN_NAME, PLUGIN_VERSION)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string PLUGIN_GUID = "com.palim.mycoolmod69";
-        public const string PLUGIN_NAME = "MyCoolMod69";
-        public const string PLUGIN_VERSION = "0.5.0";
+        public const string PLUGIN_GUID = "com.potato2236.cu_lidar_blackout";
+        public const string PLUGIN_NAME = "CU_LiDAR_Blackout";
+        public const string PLUGIN_VERSION = "1.0.0";
 
         private Harmony _harmony;
 

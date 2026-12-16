@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Attached to <see cref="LidarSettings.OdradekItemId"/>. Ticks the dropped emergency beacon

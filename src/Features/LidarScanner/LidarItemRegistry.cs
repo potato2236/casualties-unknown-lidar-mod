@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Registers all 6 custom LiDAR items (3 scanner tiers + 3 upgrade chips) in
@@ -254,7 +254,7 @@ namespace MyCoolMod69.Features.LidarScanner
             var basePrefab = Resources.Load(baseId) as GameObject;
             if (basePrefab == null)
             {
-                Debug.LogError("[MyCoolMod69] Could not load base item prefab '" + baseId + "' for '" + id + "'.");
+                Debug.LogError("[CU_LiDAR_Blackout] Could not load base item prefab '" + baseId + "' for '" + id + "'.");
                 return null;
             }
 
@@ -267,7 +267,7 @@ namespace MyCoolMod69.Features.LidarScanner
             Item item = template.GetComponent<Item>();
             if (item == null)
             {
-                Debug.LogError("[MyCoolMod69] Base prefab '" + baseId + "' has no Item component.");
+                Debug.LogError("[CU_LiDAR_Blackout] Base prefab '" + baseId + "' has no Item component.");
                 UnityEngine.Object.Destroy(template);
                 return null;
             }
@@ -291,7 +291,7 @@ namespace MyCoolMod69.Features.LidarScanner
             if (_prefabHolder != null)
                 return _prefabHolder;
 
-            _prefabHolder = new GameObject("MyCoolMod69_PrefabHolder");
+            _prefabHolder = new GameObject("CU_LiDAR_Blackout_PrefabHolder");
             _prefabHolder.SetActive(false);
             _prefabHolder.hideFlags = HideFlags.HideAndDontSave;
             UnityEngine.Object.DontDestroyOnLoad(_prefabHolder);

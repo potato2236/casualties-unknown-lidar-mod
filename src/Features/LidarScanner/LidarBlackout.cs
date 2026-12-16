@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// URP 2D blackout mode: disables <see cref="Light2D"/> sources (including
@@ -189,7 +189,7 @@ namespace MyCoolMod69.Features.LidarScanner
             SuppressAmbientAndWwmr();
             if (SuppressTraps)
                 SuppressFog();
-            Debug.Log($"[MyCoolMod69] Blackout enabled (suppressed {SavedLights.Count} Light2D sources).");
+            Debug.Log($"[CU_LiDAR_Blackout] Blackout enabled (suppressed {SavedLights.Count} Light2D sources).");
         }
 
         private static void DisableBlackout()
@@ -208,7 +208,7 @@ namespace MyCoolMod69.Features.LidarScanner
             DeadKeys.Clear();
             RestoreGlowRenderers();
             RestoreFog();
-            Debug.Log("[MyCoolMod69] Blackout disabled; restored original Light2D states.");
+            Debug.Log("[CU_LiDAR_Blackout] Blackout disabled; restored original Light2D states.");
         }
 
         private static void SuppressFog()
@@ -279,7 +279,7 @@ namespace MyCoolMod69.Features.LidarScanner
                     continue;
                 if (sr.gameObject.layer == 5) // UI layer
                     continue;
-                if (sr.gameObject.name.StartsWith("MyCoolMod69_", System.StringComparison.Ordinal))
+                if (sr.gameObject.name.StartsWith("CU_LiDAR_Blackout_", System.StringComparison.Ordinal))
                     continue;
 
                 Material mat = sr.sharedMaterial;

@@ -3,7 +3,7 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Builds and synchronizes the "[ ] Blackout Mode" toggle on the top-left of the Run Settings
@@ -13,7 +13,7 @@ namespace MyCoolMod69.Features.LidarScanner
     /// </summary>
     public static class LidarMenuUI
     {
-        public const string RootObjectName = "MyCoolMod69_BlackoutModeToggle";
+        public const string RootObjectName = "CU_LiDAR_Blackout_BlackoutModeToggle";
         private const string TooltipTitle = "Blackout Mode";
         private const string TooltipDescription =
             "Start blind in absolute darkness with a Basic LiDAR Scanner. Upgrade it with chips into an Odradek.";

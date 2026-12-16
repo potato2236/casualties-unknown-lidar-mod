@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Manages the Blackout Mode run setting: registration in <see cref="RunSettings"/>,

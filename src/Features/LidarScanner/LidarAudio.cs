@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Procedural LiDAR sound effects using a 5-source 2D stereo pool (<c>spatialBlend = 0f</c>),
@@ -73,7 +73,7 @@ namespace MyCoolMod69.Features.LidarScanner
             if (_host != null && _pool != null && _pool.Length == PoolSize && _pool[0] != null)
                 return;
 
-            _host = new GameObject("MyCoolMod69_LidarAudio");
+            _host = new GameObject("CU_LiDAR_Blackout_LidarAudio");
             Object.DontDestroyOnLoad(_host);
             _host.hideFlags = HideFlags.HideAndDontSave;
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Renders a subtle body limb proprioception constellation while in blackout/blindness,
@@ -11,7 +11,7 @@ namespace MyCoolMod69.Features.LidarScanner
     /// </summary>
     public static class LidarProprioception
     {
-        private const string RootName = "MyCoolMod69_LidarProprioception";
+        private const string RootName = "CU_LiDAR_Blackout_LidarProprioception";
         private const int MaxLimbQuads = 32;
         private const float StepEchoDistance = 1.05f;
         private const float StepEchoLifetime = 0.55f;

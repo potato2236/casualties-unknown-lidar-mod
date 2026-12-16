@@ -32,6 +32,7 @@ saves_backup_meta.json
 LogOutput.log
 crash.dmp
 *.png
+!assets/*.png
 reports/
 
 # Python

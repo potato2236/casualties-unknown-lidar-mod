@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>MyCoolMod69</AssemblyName>
-    <RootNamespace>MyCoolMod69</RootNamespace>
+    <AssemblyName>CU_LiDAR_Blackout</AssemblyName>
+    <RootNamespace>CU_LiDAR_Blackout</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

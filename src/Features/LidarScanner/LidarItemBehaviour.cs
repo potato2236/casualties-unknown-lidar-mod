@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Per-item behaviour for handheld LiDAR scanners: ticks the dropped emergency beacon even

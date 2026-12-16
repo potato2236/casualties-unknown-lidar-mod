@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Gradual 360-degree pulse scan. Starting at the player's cursor direction, two ray fronts

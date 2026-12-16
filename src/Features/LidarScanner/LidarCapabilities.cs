@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>Hardware tier of a LiDAR scanner item.</summary>
     public enum LidarTier

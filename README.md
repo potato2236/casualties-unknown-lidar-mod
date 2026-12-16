@@ -1,14 +1,16 @@
 # Casualties: Unknown — LiDAR Scanner & Blackout Mode
 
-A BepInEx 5 mod for **Casualties: Unknown** that adds a pitch-black **Blackout Mode** and a full 3-tier **LiDAR Scanner** progression system (from a hand-cranked monochrome scanner to a hands-free kinetic Odradek backpack rig with modular upgrade chips).
+A BepInEx 5 mod for **Casualties: Unknown** that adds a pitch-black **Blackout Mode** and a 3-tier **LiDAR Scanner** system with upgrade chips.
+
+![LiDAR Scanner & Blackout Mode](assets/preview.png)
 
 ## Installation
 
 1. Make sure **BepInEx 5** is installed in your *Casualties: Unknown* game folder.
-2. Download **`MyCoolMod69.dll`** from the [Latest Release](https://github.com/potato2236/casualties-unknown-lidar-mod/releases/latest).
-3. Place `MyCoolMod69.dll` into:
+2. Download **`CU_LiDAR_Blackout.dll`** from the [Latest Release](https://github.com/potato2236/casualties-unknown-lidar-mod/releases/latest).
+3. Place `CU_LiDAR_Blackout.dll` into:
    ```text
-   <CasualtiesUnknown>/BepInEx/plugins/MyCoolMod69.dll
+   <CasualtiesUnknown>/BepInEx/plugins/CU_LiDAR_Blackout.dll
    ```
 4. Launch the game, open **Run Settings**, and enable the **Blackout Mode** checkbox in the top-right corner.
 
@@ -25,40 +27,40 @@ A BepInEx 5 mod for **Casualties: Unknown** that adds a pitch-black **Blackout M
 - **Indestructible Gear & Emergency Beacon**
   - All scanners are indestructible, use sealed internal batteries, and emit a low-power ground beacon when dropped even at 0% charge.
 - **In-Game Config Overlay (`F8`)**
-  - Tune scan range, fan rays, wave speed, ricochets, battery drain, and keybinds live, and save directly to `BepInEx/config/com.palim.mycoolmod69.cfg`.
+  - Tune scan range, fan rays, wave speed, ricochets, battery drain, and keybinds live, and save directly to `BepInEx/config/com.potato2236.cu_lidar_blackout.cfg`.
 
 ## Controls
 
 | Input | Action |
 |---|---|
 | **LMB (hold)** | Fan scan toward cursor (handheld tiers; Odradek scans hands-free automatically) |
-| **Mouse Wheel** | Adjust fan cone angle (`2°`–`100°`) with fixed ray count — narrow to focus detail |
+| **Mouse Wheel** | Adjust fan cone angle (`2°`–`100°`) with fixed ray count — narrow to focus detail (**Upgraded LiDAR Scanner** and above) |
 | **MMB (`Mouse2`)** | Trigger 360° rock-penetrating pulse wave (requires **Pulse Scan Chip**) |
 | **Use scanner on self** | Open vanilla **Hand-Crank Minigame** to wind the internal battery (Basic & Upgraded) |
 | **`F`** | Clear all LiDAR dots and beams |
 | **`F8`** | Toggle live configuration overlay |
 | **`F7`** | Toggle debug vision (temporarily pauses Blackout & restores eyes) |
 
-## Progression & Crafting
+## Item IDs (`spawn` command)
 
-| Item | Description | Recipe | INT (100%) |
-|---|---|---|---|
-| **Basic LiDAR Scanner** (`lidar`) | Monochrome handheld scanner, acoustic trap micro-hint, hand-crank battery | Starting gear in Blackout Mode | — |
-| **Upgraded LiDAR Scanner** (`lidar_upgraded`) | Color-classifying scanner, 150-unit cell, chip bay for Terrain & Pulse chips | `lidar` + `circuitboard` (≥90%) + `bundleofwires` + `plasticchunk` + 2× `scrappanel` | 10 |
-| **Terrain Analysis Chip** (`lidar_chip_terrain`) | Enables slope and hazard terrain analysis | `circuitboard` (≥90%) + `bundleofwires` + `flexiglass` | 10 |
-| **Pulse Scan Chip** (`lidar_chip_pulse`) | Unlocks 360° rock-penetrating wave pulses (`MMB`) | `circuitboard` (≥90%) + 2× `bundleofwires` + 2× `smallbattery` | 10 |
-| **Odradek LiDAR Rig** (`lidar_odradek`) | Back-mounted kinetic rig + full backpack; charges from movement, scans hands-free, runs chips carried inside | `lidar_upgraded` + `bigpack` + `scraptube` + `scrapcube` + 2× `bundleofwires` + 2× `nails` | 12 |
-| **Threat Tracker Chip** (`lidar_chip_tracker`) | Odradek-exclusive chip; continuously tracks nearby hostile threats | `circuitboard` (≥90%) + `bundleofwires` + `lightbulb` | 11 |
+You can spawn any mod item directly using the in-game `spawn <id>` command:
+
+- `lidar` — Basic LiDAR Scanner
+- `lidar_upgraded` — Upgraded LiDAR Scanner
+- `lidar_odradek` — Odradek LiDAR Rig
+- `lidar_chip_terrain` — Terrain Analysis Chip
+- `lidar_chip_pulse` — Pulse Scan Chip
+- `lidar_chip_tracker` — Threat Tracker Chip
 
 ## Building from Source
 
 Requires .NET SDK (`netstandard2.1`) and a local copy of *Casualties: Unknown* with BepInEx 5 installed:
 
 ```powershell
-dotnet build src/MyCoolMod69.csproj -c Release -p:PalimGameDir="<path-to-game-folder>"
+dotnet build src/CU_LiDAR_Blackout.csproj -c Release -p:PalimGameDir="<path-to-game-folder>"
 ```
 
-The compiled plugin will be placed at `src/bin/Release/MyCoolMod69.dll`.
+The compiled plugin will be placed at `src/bin/Release/CU_LiDAR_Blackout.dll`.
 
 ## License
 

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>
     /// Persistent world-space marks and short-lived transient marks (water ripples, airborne dust,
@@ -10,7 +10,7 @@ namespace MyCoolMod69.Features.LidarScanner
     /// </summary>
     public static class LidarDots
     {
-        private const string RootName = "MyCoolMod69_LidarDots";
+        private const string RootName = "CU_LiDAR_Blackout_LidarDots";
         private const int VertexLimit = 60000;
         private const int MaxCapacity = VertexLimit / 6;
         private const int MaxTransientDots = 1600;

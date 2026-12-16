@@ -3,7 +3,7 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace MyCoolMod69.Features.LidarScanner
+namespace CU_LiDAR_Blackout.Features.LidarScanner
 {
     /// <summary>Registers the Blackout Mode run setting before <see cref="PreRunScript"/> copies preset values.</summary>
     [HarmonyPatch(typeof(PreRunScript), "Awake")]
